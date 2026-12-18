@@ -27,6 +27,33 @@ Các lượt dưới đây chạy ở repo cũ khi RQ và search string chưa ch
 | 2026-12-13 | ACM Digital Library | String A (RQ audit cũ) | All fields, Full-Text Collection | 1.730 | Thuộc RQ cũ |
 | 2026-12-13 | ACM Digital Library | String B (có khối C) | All fields, Full-Text Collection | 4.960 | Quá rộng; chuỗi chứa khối C; chưa export đủ |
 
+### Lượt 2026-12-18 ~20:05 (ACM Digital Library, String B′) — lượt thử, chưa đúng trường
+
+- Ngày: 2026-12-18 (sau commit protocol 5e58fb3 lúc 19:58)
+- Nguồn: ACM Digital Library, Full-Text Collection (870.582 record), ô tìm kiếm nhanh (AllField)
+- Chuỗi đã chạy (nguyên văn):
+  ```
+  ("YouTube" OR "YouNiverse") AND ("machine learning" OR "deep learning" OR "neural network" OR "gradient boosting" OR "regression model") AND ("view count" OR "video views" OR "video popularity" OR "popularity prediction" OR "video performance")
+  ```
+- Bộ lọc: không lọc trường (All fields), không lọc năm
+- Số kết quả: 513
+- Người thực hiện: Lê Tuấn Kiệt
+- Lý do quyết định: lệch protocol (trường Title/Abstract/Keyword, năm từ 2017). Trước đó đã thử dán chuỗi cú pháp `[Title: ...]` vào Advanced Search, ACM tự bọc `[All: ]` và trả 0 kết quả. Chạy lại theo Title/Abstract + năm 2017–2026; nếu ACM không cho, dùng lượt này kèm lọc năm và ghi điều chỉnh.
+
+### Lượt 2026-12-18 20:13 (ACM Digital Library, String B′) — LƯỢT CHÍNH THỨC
+
+- Ngày: 2026-12-18, 20:13 (+07), sau commit protocol 5e58fb3 (19:58)
+- Nguồn: ACM Digital Library, Full-Text Collection (870.582 record). Bản Basic không cho mở rộng sang ACM Guide (tính năng trả phí).
+- Chuỗi đã chạy (nguyên văn như ACM hiển thị):
+  ```
+  [[[Title: "youtube"] OR [Title: "youniverse"]] AND [[Title: "machine learning"] OR [Title: "deep learning"] OR [Title: "neural network"] OR [Title: "gradient boosting"] OR [Title: "regression model"]] AND [[Title: "view count"] OR [Title: "video views"] OR [Title: "video popularity"] OR [Title: "popularity prediction"] OR [Title: "video performance"]]] OR [[[Abstract: "youtube"] OR [Abstract: "youniverse"]] AND [[Abstract: "machine learning"] OR [Abstract: "deep learning"] OR [Abstract: "neural network"] OR [Abstract: "gradient boosting"] OR [Abstract: "regression model"]] AND [[Abstract: "view count"] OR [Abstract: "video views"] OR [Abstract: "video popularity"] OR [Abstract: "popularity prediction"] OR [Abstract: "video performance"]]] AND [E-Publication Date: (01/01/2017 TO 31/12/2026)]
+  ```
+- Cách chạy: link doSearch với `AllField=Title:(B′) OR Abstract:(B′)`, `AfterYear=2017`, `BeforeYear=2026`. Ba khối P, I, O phải cùng nằm trong tiêu đề hoặc cùng nằm trong tóm tắt.
+- Bộ lọc: Title/Abstract (ACM không có trường Keyword trong cú pháp này), năm 2017–2026
+- Số kết quả: 5. Đã đưa đủ 5 record vào 01_all_records.csv (ACM-0001 đến ACM-0005), lấy metadata từ trang kết quả.
+- Người thực hiện: Lê Tuấn Kiệt (Claude thao tác trong Chrome của Kiệt, theo yêu cầu)
+- Lý do quyết định: lượt chính thức theo protocol. Số kết quả nhỏ; báo PL/nhóm khi gộp nếu tổng dưới 12 paper.
+
 ## Seed và snowballing
 
 Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citation 10–200. Hòa thì ưu tiên khớp cả I và O, rồi citation/năm.
@@ -43,6 +70,7 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 
 | Ngày | Tool | Câu hỏi nguyên văn | Số paper đã mở | Số giữ lại và vì sao |
 |---|---|---|---|---|
+| 2026-12-18 | Claude (Claude in Chrome) | "Bạn giúp tôi tìm kiếm": chạy String B′ trên ACM và ghi record | 0 | Không quyết định nhận/loại; chỉ chạy chuỗi đã khóa và chép metadata 5 kết quả |
 
 ## Lịch sử điều chỉnh
 
