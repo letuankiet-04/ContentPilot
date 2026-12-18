@@ -4,8 +4,8 @@ Số phải khớp số dòng trong 01_all_records.csv, 02_after_screening_v1.cs
 
 | Bước | Số |
 |---|---|
-| Record tìm được (theo nguồn, kể cả snowball) | 5 (ACM, search) |
-| Trùng lặp bị loại | |
+| Record tìm được (theo nguồn, kể cả snowball) | 110 = ACM 5 + OpenAlex 105 (search) |
+| Trùng lặp bị loại | 5 (ACM trùng OpenAlex theo DOI; còn 105 sau bỏ trùng) |
 | Sàng vòng 1 (title/abstract) | |
 | Loại vòng 1 | |
 | Đọc full text (INCLUDE + Unsure) | |

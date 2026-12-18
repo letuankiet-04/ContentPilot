@@ -54,6 +54,22 @@ Các lượt dưới đây chạy ở repo cũ khi RQ và search string chưa ch
 - Người thực hiện: Lê Tuấn Kiệt (Claude thao tác trong Chrome của Kiệt, theo yêu cầu)
 - Lý do quyết định: lượt chính thức theo protocol. Số kết quả nhỏ; báo PL/nhóm khi gộp nếu tổng dưới 12 paper.
 
+### Lượt 2026-12-18 20:17 (OpenAlex, String B′) — LƯỢT CHÍNH THỨC, nguồn bổ sung
+
+- Ngày: 2026-12-18, 20:17 (+07), sau commit protocol 5e58fb3; trước khi hết ngày dừng tìm
+- Nguồn: OpenAlex API (không dùng API key), gọi qua Chrome của Kiệt
+- Chuỗi đã chạy (nguyên văn):
+  ```
+  filter=title_and_abstract.search:("YouTube" OR "YouNiverse") AND ("machine learning" OR "deep learning" OR "neural network" OR "gradient boosting" OR "regression model") AND ("view count" OR "video views" OR "video popularity" OR "popularity prediction" OR "video performance"),publication_year:2017-2026
+  ```
+- Cách OpenAlex hiểu chuỗi: tìm theo gốc từ (stemmed) trong tiêu đề hoặc tóm tắt, năm 2017–2026.
+- Bộ lọc: Title/Abstract, năm 2017–2026
+- Số kết quả: 105 (lấy đủ trong 1 trang, per-page 200). File export gốc: `raw_openalex_stringB_2026-12-18.csv`.
+- Đưa vào 01_all_records.csv: OA-0001 đến OA-0105 (105 dòng). 5 record trùng DOI với ACM-0001..0005, đã ghi chú ở cột notes để bỏ trùng ở bước 4. 9 record không có DOI (dùng link OpenAlex ở cột url).
+- Loại bản ghi theo OpenAlex: article 53, conference-paper 36, dissertation 5, preprint 4, dataset 3, book-chapter 2, review 1, software 1 (thesis, preprint, dataset, software sẽ xét theo IC-T ở vòng 1).
+- Người thực hiện: Lê Tuấn Kiệt (Claude thao tác trong Chrome của Kiệt, theo yêu cầu)
+- Lý do quyết định: ACM chỉ cho 5 kết quả trong Full-Text Collection (bản Basic không mở rộng được sang ACM Guide); thêm OpenAlex (cơ sở dữ liệu chính theo RBL-0: chạy được chuỗi Boolean, xuất được toàn bộ) để tăng độ phủ.
+
 ## Seed và snowballing
 
 Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citation 10–200. Hòa thì ưu tiên khớp cả I và O, rồi citation/năm.
@@ -71,9 +87,11 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 | Ngày | Tool | Câu hỏi nguyên văn | Số paper đã mở | Số giữ lại và vì sao |
 |---|---|---|---|---|
 | 2026-12-18 | Claude (Claude in Chrome) | "Bạn giúp tôi tìm kiếm": chạy String B′ trên ACM và ghi record | 0 | Không quyết định nhận/loại; chỉ chạy chuỗi đã khóa và chép metadata 5 kết quả |
+| 2026-12-18 | Claude (Claude in Chrome) | "Chạy trên OpenAlex thêm giúp tôi": chạy String B′ trên OpenAlex API, xuất CSV | 0 | Không quyết định nhận/loại; tạo CSV từ đúng kết quả API (105 dòng) |
 
 ## Lịch sử điều chỉnh
 
 | Ngày | Nguồn | Chuỗi trước | Chuỗi sau | Lý do | Người thực hiện |
 |---|---|---|---|---|---|
 | 2026-12-18 | Mọi nguồn | String B (có khối C `(heuristic OR baseline)`), trường All fields | String B′ (P AND I AND O), trường Title/Abstract/Keyword, từ 2017 | RBL-1 bước 2: C không đưa vào search string; All fields cho 4.960 kết quả, quá rộng để sàng | Lê Tuấn Kiệt (team chốt) |
+| 2026-12-18 | Nguồn của Kiệt | ACM Digital Library | ACM Digital Library + OpenAlex (bổ sung) | ACM bản Basic chỉ tìm trong Full-Text Collection, ra 5 kết quả; OpenAlex chạy cùng String B′, Title/Abstract, 2017–2026 | Lê Tuấn Kiệt |

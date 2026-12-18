@@ -30,7 +30,7 @@ Bản chi tiết RQ: team-synthesis/rq-de-tai.md
 
 | Nguồn | Người phụ trách | File |
 |---|---|---|
-| ACM Digital Library | Lê Tuấn Kiệt | LeTuanKiet/SLR/01_all_records.csv |
+| ACM Digital Library; OpenAlex (bổ sung từ 2026-12-18, xem search-log của Kiệt) | Lê Tuấn Kiệt | LeTuanKiet/SLR/01_all_records.csv |
 | IEEE Xplore | Đặng Hồng Phước | DangHongPhuoc/SLR/01_all_records.csv |
 | Scopus | Cao Trần Anh Khoa | CaoTranAnhKhoa/SLR/01_all_records.csv |
 | Web of Science | Vũ Tiến Đơn | VuTienDon/SLR/01_all_records.csv |
@@ -140,3 +140,4 @@ Mỗi câu Có = 1 điểm. Cao: 4. Trung bình: 2–3. Thấp: 0–1. Chất l�
 |---|---|---|
 | 2026-12-18 | Tạo repo mới theo cây thư mục chuẩn; protocol v1 theo mẫu RBL-0/RBL-1, chờ team chốt IC-Y, trường tìm, search string, ngày dừng tìm | Lê Tuấn Kiệt |
 | 2026-12-18 | Team chốt: IC-Y từ 2017; trường tìm Title/Abstract/Keyword; String B′ (P/I/O) thay String B; ngày dừng tìm 2026-12-18 | Lê Tuấn Kiệt |
+| 2026-12-18 | Thêm OpenAlex làm nguồn bổ sung cho Kiệt (ACM bản Basic chỉ ra 5 kết quả); ghi ở search-log của Kiệt | Lê Tuấn Kiệt |
