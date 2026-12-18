@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# API keys & secrets: TUYỆT ĐỐI không commit
+.env
+*.env
+secrets.json
+api_key.txt
+config.py
+*.key
+secrets*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# LaTeX build
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.bbl
+*.blg
+
+# File lớn (bỏ dấu # nếu data > 100MB)
+# data/raw/
