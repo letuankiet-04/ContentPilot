@@ -48,3 +48,4 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 
 | Ngày | Nguồn | Chuỗi trước | Chuỗi sau | Lý do | Người thực hiện |
 |---|---|---|---|---|---|
+| 2026-12-18 | Mọi nguồn | String B (có khối C `(heuristic OR baseline)`), trường All fields | String B′ (P AND I AND O), trường Title/Abstract/Keyword, từ 2017 | RBL-1 bước 2: C không đưa vào search string; All fields cho 4.960 kết quả, quá rộng để sàng | Lê Tuấn Kiệt (team chốt) |

@@ -1,7 +1,7 @@
 # Protocol tổng quan hệ thống: dự đoán hiệu quả video kênh YouTube bằng học máy
 
 Ngày commit đầu tiên: [ghi ngày + hash khi commit, trước lượt search chính thức đầu tiên].
-Ngày dừng tìm: [chờ team].
+Ngày dừng tìm: 2026-12-18 (sau ngày này không thêm record từ search string; snowball vẫn làm theo mục 6).
 Từ sau commit đầu, mọi thay đổi (thêm từ khóa, đổi bộ lọc năm, thêm nguồn) ghi vào [ThanhVien]/SLR/search-log.md kèm lý do và ngày, và ghi ở mục 12. Không sửa lặng lẽ protocol để khớp kết quả.
 
 ## 1. Câu hỏi nghiên cứu
@@ -36,22 +36,29 @@ Bản chi tiết RQ: team-synthesis/rq-de-tai.md
 | Web of Science | Vũ Tiến Đơn | VuTienDon/SLR/01_all_records.csv |
 | arXiv; Google Scholar (nguồn bổ sung, không tính là cơ sở dữ liệu chính: chỉ xem 1000 kết quả đầu, không xuất hàng loạt) | Nguyễn Phan Huy Bách | NguyenPhanHuyBach/SLR/01_all_records.csv |
 
-Trường tìm: Title, Abstract, Keyword [chờ team xác nhận].
-Khoảng năm: theo IC-Y trong ie_criteria.md [chờ team].
+Trường tìm: Title, Abstract, Keyword cho mọi nguồn (team chốt 2026-12-18).
+Khoảng năm: từ 2017 đến ngày dừng tìm (IC-Y trong ie_criteria.md).
 
 String A (gốc, lấy từ thẻ RQ, không đổi):
 ```
 ("recommender system" OR "recommendation algorithm" OR personalization) AND (TikTok OR YouTube) AND (audit OR "sock puppet" OR "algorithmic auditing")
 ```
 
-String B (team xác nhận ngày 2026-12-15; có khối C, chờ team quyết giữ hay thay bằng chuỗi P/I/O):
+String B′ (chuỗi chính thức cho RQ hiện tại, team chốt 2026-12-18; dạng P AND I AND O):
+```
+("YouTube" OR "YouNiverse")
+AND ("machine learning" OR "deep learning" OR "neural network" OR "gradient boosting" OR "regression model")
+AND ("view count" OR "video views" OR "video popularity" OR "popularity prediction" OR "video performance")
+```
+
+String B′ thay String B (team xác nhận 2026-12-15) vì String B có khối C `(heuristic OR baseline)`, trái quy tắc RBL-1 bước 2. String B cũ để tham chiếu:
 ```
 ("YouTube" OR "YouNiverse") AND ("view count" OR "video views" OR popularity OR "video performance") AND ("machine learning" OR prediction) AND (heuristic OR baseline)
 ```
 
 Mỗi người điều chỉnh cú pháp cho nguồn của mình và ghi chuỗi đã điều chỉnh vào search-log.md của mình. Không đổi chuỗi gốc.
 
-Quy tắc search string (RBL-1 bước 2): dạng (P) AND (I) AND (O), mỗi khối chỉ một loại khái niệm; C không đưa vào string mà kiểm lúc đọc full-text (IC/EC, cột near_rq). Chỉ thêm C khi C là thuật ngữ cụ thể hay xuất hiện trong title/abstract và kết quả vẫn quá lớn sau khi giới hạn Title/Abstract, năm và bỏ từ đồng nghĩa quá chung. Mỗi người chạy thử trên nguồn của mình và ghi vào search-log.md. [Chờ team: String B hiện có khối C `(heuristic OR baseline)`; quyết định giữ (ghi lý do theo hai điều kiện trên) hay thay bằng chuỗi P/I/O.]
+Quy tắc search string (RBL-1 bước 2): dạng (P) AND (I) AND (O), mỗi khối chỉ một loại khái niệm; C không đưa vào string mà kiểm lúc đọc full-text (IC/EC, cột near_rq). Chỉ thêm C khi C là thuật ngữ cụ thể hay xuất hiện trong title/abstract và kết quả vẫn quá lớn sau khi giới hạn Title/Abstract, năm và bỏ từ đồng nghĩa quá chung. Mỗi người chạy thử trên nguồn của mình và ghi vào search-log.md.
 
 ## 4. Tiêu chí IC/EC
 
@@ -132,3 +139,4 @@ Mỗi câu Có = 1 điểm. Cao: 4. Trung bình: 2–3. Thấp: 0–1. Chất l�
 | Ngày | Thay đổi | Người thực hiện |
 |---|---|---|
 | 2026-12-18 | Tạo repo mới theo cây thư mục chuẩn; protocol v1 theo mẫu RBL-0/RBL-1, chờ team chốt IC-Y, trường tìm, search string, ngày dừng tìm | Lê Tuấn Kiệt |
+| 2026-12-18 | Team chốt: IC-Y từ 2017; trường tìm Title/Abstract/Keyword; String B′ (P/I/O) thay String B; ngày dừng tìm 2026-12-18 | Lê Tuấn Kiệt |

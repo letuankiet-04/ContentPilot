@@ -16,10 +16,10 @@
 | Ký hiệu | Vai trò | Thành viên |
 |---|---|---|
 | PL | Project Lead | Lê Tuấn Kiệt |
-| DG | Data & Ground Truth | [chờ team] |
-| LR | LLM Runner (chạy thực nghiệm) | [chờ team] |
-| MS | Metrics & Stats | [chờ team] |
-| RW | Report Writer | [chờ team] |
+| DG | Data & Ground Truth | Đặng Hồng Phước (đề xuất) |
+| LR | LLM Runner (chạy thực nghiệm) | Cao Trần Anh Khoa (đề xuất) |
+| MS | Metrics & Stats | Vũ Tiến Đơn (đề xuất) |
+| RW | Report Writer | Nguyễn Phan Huy Bách (đề xuất) |
 
 LR và MS không được là cùng một người.
 
@@ -34,10 +34,10 @@ Chi tiết: team-synthesis/review-protocol.md
 | Thành viên | Vai trò | Thư mục | Nguồn tìm | Người sàng vòng 1 |
 |---|---|---|---|---|
 | Lê Tuấn Kiệt | PL | LeTuanKiet/ | ACM Digital Library | Đặng Hồng Phước |
-| Đặng Hồng Phước | | DangHongPhuoc/ | IEEE Xplore | [chờ team] |
-| Cao Trần Anh Khoa | | CaoTranAnhKhoa/ | Scopus | [chờ team] |
-| Vũ Tiến Đơn | | VuTienDon/ | Web of Science | [chờ team] |
-| Nguyễn Phan Huy Bách | | NguyenPhanHuyBach/ | arXiv, Google Scholar | [chờ team] |
+| Đặng Hồng Phước | | DangHongPhuoc/ | IEEE Xplore | Cao Trần Anh Khoa |
+| Cao Trần Anh Khoa | | CaoTranAnhKhoa/ | Scopus | Vũ Tiến Đơn |
+| Vũ Tiến Đơn | | VuTienDon/ | Web of Science | Nguyễn Phan Huy Bách |
+| Nguyễn Phan Huy Bách | | NguyenPhanHuyBach/ | arXiv (Google Scholar bổ sung) | Lê Tuấn Kiệt |
 
 ## Cấu trúc
 

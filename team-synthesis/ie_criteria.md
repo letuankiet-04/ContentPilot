@@ -18,7 +18,7 @@ RQ: xem review-protocol.md mục 1. Mọi thay đổi sau commit protocol ghi v�
 
 | Mã | Nội dung | Lấy từ đâu |
 |---|---|---|
-| IC-Y | Từ năm [chờ team chốt] trở đi. Lý do: [chờ team]. Gợi ý để team chọn: (a) từ 2013, năm có các mô hình dự đoán lượt xem YouTube từ chuỗi lượt xem sớm làm baseline kinh điển; (b) từ 2021, năm công bố dataset YouNiverse. | Thống nhất với GVHD |
+| IC-Y | Từ năm 2017 trở đi (team chốt 2026-12-18). Lý do: [Kiệt ghi lý do nhóm đã thống nhất]. | Thống nhất với GVHD |
 | IC-P | Task: dự đoán lượt xem hoặc hiệu quả (popularity) của video YouTube, ở cấp video hoặc kênh. Loại dữ liệu: metadata video/kênh và chuỗi thời gian lượt xem hoặc số người đăng ký (ví dụ YouNiverse, dữ liệu thu qua YouTube Data API). | PICO.P trên thẻ RQ |
 | IC-I | Mô hình học máy có giám sát (phân lớp hoặc hồi quy, ví dụ cây quyết định tăng cường, mạng nơ-ron) huấn luyện trên dữ liệu nhiều kênh hoặc nhiều video, được đánh giá trên dữ liệu không dùng khi huấn luyện. | PICO.I trên thẻ RQ |
 | EC-O | Loại các task hay bị nhầm với IC-P: (1) hệ thống đề xuất và xếp hạng (CTR, watch-time trong recommender, audit thuật toán đề xuất); (2) phát hiện nội dung trên YouTube (misinformation, hate speech, quảng cáo không phù hợp); (3) dự đoán độ phổ biến để cache hoặc tối ưu mạng/QoE streaming; (4) dự đoán độ phổ biến trên nền tảng khác (TikTok, Kuaishou, Weibo, Twitter) mà không có dữ liệu YouTube. | Thống nhất với GVHD |
