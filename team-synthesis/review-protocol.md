@@ -1,6 +1,6 @@
 # Protocol tổng quan hệ thống: dự đoán hiệu quả video kênh YouTube bằng học máy
 
-Ngày commit đầu tiên: [ghi ngày + hash khi commit, trước lượt search chính thức đầu tiên].
+Ngày commit đầu tiên: 2026-12-18 19:58 (+07), commit 5e58fb3 (khóa protocol và IC/EC trước lượt search chính thức đầu tiên).
 Ngày dừng tìm: 2026-12-18 (sau ngày này không thêm record từ search string; snowball vẫn làm theo mục 6).
 Từ sau commit đầu, mọi thay đổi (thêm từ khóa, đổi bộ lọc năm, thêm nguồn) ghi vào [ThanhVien]/SLR/search-log.md kèm lý do và ngày, và ghi ở mục 12. Không sửa lặng lẽ protocol để khớp kết quả.
 
