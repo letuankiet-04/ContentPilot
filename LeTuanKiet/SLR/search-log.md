@@ -74,13 +74,14 @@ Các lượt dưới đây chạy ở repo cũ khi RQ và search string chưa ch
 
 Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citation 10–200. Hòa thì ưu tiên khớp cả I và O, rồi citation/năm.
 
-- Seed đã chọn:
-- Lý do chọn:
+- Seed đã chọn: ACM-0001 LARM (Ma, Yan, Chen, CIKM'17, 10.1145/3132847.3132997; OpenAlex W2768073091; 37 citation, 28 reference)
+- Lý do chọn: không bài INCLUDE vòng 2 nào đạt cả hai điều kiện. OA-0089 khớp 3/4 (I C O) nhưng có 215 citation (> 200). Theo luật hòa, chọn bài khớp cả I và O, có citation trong 10–200 và đọc được full text: LARM (near_rq "I O"). Ghi rõ đây là ngoại lệ so với điều kiện ≥ 3/4.
+- Cách lấy: OpenAlex API qua Chrome của Kiệt, ngày 2026-12-19. Lùi: `filter=cited_by:W2768073091`; tiến: `filter=cites:W2768073091`. File gốc: snowball_LARM_openalex.json (64 dòng).
 
 | Hướng | Seed | Số record mới | Sau loại trùng | INCLUDE vòng 1 | Ghi chú |
 |---|---|---|---|---|---|
-| Lùi (references) | | | | | |
-| Tiến (citing) | | | | | |
+| Lùi (references) | ACM-0001 | 28 | 28 | 0 | Đều trước 2017 trừ 1 bài 2017 (IC-P), nên loại IC-Y |
+| Tiến (citing) | ACM-0001 | 36 | 31 | 3 (+ 8 Unsure) | 5 bài trùng record search (EC-D). Vòng 2: 3 INCLUDE (SB-0037, SB-0040, SB-0049), 8 chờ full text |
 
 ## Dùng tool AI
 
@@ -88,6 +89,8 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 |---|---|---|---|---|
 | 2026-12-18 | Claude (Claude in Chrome) | "Bạn giúp tôi tìm kiếm": chạy String B′ trên ACM và ghi record | 0 | Không quyết định nhận/loại; chỉ chạy chuỗi đã khóa và chép metadata 5 kết quả |
 | 2026-12-18 | Claude (Claude in Chrome) | "Chạy trên OpenAlex thêm giúp tôi": chạy String B′ trên OpenAlex API, xuất CSV | 0 | Không quyết định nhận/loại; tạo CSV từ đúng kết quả API (105 dòng) |
+| 2026-12-19 | Claude (Claude in Chrome, WebFetch) | "Bạn hãy thay tôi làm hoàn chỉnh trừ commit và push": đọc full text vòng 2, đề xuất v2_decision/near_rq, lập evidence table, chạy snowball | 20 (17 bài search, 3 bài snowball; PDF gốc: LARM, F7NML; còn lại qua trang mở, arXiv, PMC) | Đề xuất 11 INCLUDE, 13 EXCLUDE vòng 2; 37 chờ full text. Kiệt duyệt lại trước khi nộp. Số liệu đọc qua công cụ tóm tắt cần đối chiếu PDF |
+| 2026-12-19 | Claude | Thử lấy full text các bài bị khoá | 0 | OpenAlex: 24 bài closed; Semantic Scholar API: 429; IEEE Xplore qua Chrome: không có quyền tổ chức; ScienceDirect, Wiley: CAPTCHA (không vượt). Chưa thử thư viện trường, email tác giả |
 
 ## Lịch sử điều chỉnh
 
