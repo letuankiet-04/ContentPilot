@@ -61,6 +61,6 @@ ContentPilot/
 
 - Commit message (một quy ước duy nhất): xong một bước `[RBL-1A] add evidence-table - nguyen-van-a`; cuối giai đoạn `[Phase 1] merge evidence tables + evidence map`; sửa nhỏ `[fix] ...`. Không dùng `update`, `final`, `done`.
 - Không commit API key, `.env`, file > 100 MB, file tạm.
-- CSV trong SLR/ dùng chung cột: record_id, title, authors, year, venue, doi, url, abstract, source, seed, screen_v1, reason_v1, v2_decision, reason_v2, near_rq, notes.
+- CSV trong SLR/ dùng chung cột: record_id, database, title, authors, year, venue, doi, url, abstract, source, query, retrieved_date, seed, screen_v1, reason_v1, v2_decision, reason_v2, near_rq, notes. `database` = tên nguồn (ACM Digital Library, IEEE Xplore, Scopus, Web of Science, arXiv, OpenAlex...); `query` = chuỗi tìm nguyên văn đã chạy (khớp search-log.md); `retrieved_date` = ngày lấy record (YYYY-MM-DD).
 - Người sàng vòng 1 không phải người tìm record đó.
 - Số trong PRISMA phải khớp số dòng CSV.
