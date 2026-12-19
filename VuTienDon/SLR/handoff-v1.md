@@ -1,25 +1,40 @@
 # Bàn giao Screening V1 · VTD-OA-S01 · 19/12/2026
 
-Nguyễn Phan Huy Bách nhận dữ liệu từ Vũ Tiến Đơn trên nhánh `rbl1/vu-tien-don`. [01_all_records.csv](01_all_records.csv) chứa đủ 93 record tìm trên OpenAlex Web, Title/Abstract, 2017–2026. PL đã duyệt lượt tìm thay WoS theo xác nhận của Đơn. Xem [nhật ký](search-log.md) để tra chuỗi và phạm vi tìm.
+**Phạm vi V1 gồm 93 dòng trong [02_after_screening_v1.csv](02_after_screening_v1.csv).** File đã có metadata từ [01](01_all_records.csv). Các ô quyết định còn trống khi bàn giao. Giữ nguyên 01 và raw.
 
-## Bước 4 · Bảng làm việc cho Bách
+Theo phân công mới nhất của PL, Nguyễn Phan Huy Bách phụ trách sàng V1 cho 93 record của Vũ Tiến Đơn. Lê Tuấn Kiệt kiểm chéo độc lập.
 
-- [Danh sách đọc trước](staging/v1-prep/reading-list.csv) có 53 ID chưa thấy trùng, gồm 30 có abstract và 23 thiếu. Dùng để đọc, giữ ID gốc khi ghi kết quả vào 02. Không coi đây là số chốt sau dedup.
-- [Bảng đối chiếu cho PL](staging/v1-prep/overlap.csv) có 40 ID của Đơn, tương ứng 50 cặp khớp DOI hoặc tiêu đề + tác giả + năm. Chờ phân công bản giữ và người sàng. Chỉ trùng với Kiệt 29 ID, chỉ với Phước 2 ID (VTD-OA-0039, VTD-OA-0088), trùng cả hai 9 ID. VTD-OA-0074 khớp hai dòng của Kiệt. Không trừ 50 khỏi 93.
-- Đã so 01 của Kiệt (8bdfb1c, 110 dòng), Phước (9e2534c, 42 dòng), Bách (263f8d7, 4 dòng). Chưa có tập Scopus của Khoa để so. Kiểm tra lại nếu nhánh thay đổi và rà các phiên bản hội nghị/tạp chí. Các file staging chưa ghi quyết định screening.
+[Phiếu đọc 7 đợt](staging/v1-review.md) gồm 93 ID, trong đó 66 bài có abstract gốc và 27 bài thiếu abstract. Đếm record bằng trình đọc CSV vì query chứa xuống dòng.
 
-Sau khi Bách hoàn tất 02, Lê Tuấn Kiệt kiểm chéo độc lập khoảng 20% record V1 của Đơn, gồm cả nhận và loại. Ghi seed, tỷ lệ đồng thuận và bất đồng trong [crosscheck.md](crosscheck.md).
+## Cách ghi V1
 
-## Trước khi sàng
+1. Đọc title và abstract theo [IC/EC](../../team-synthesis/ie_criteria.md) và [protocol mục 5](../../team-synthesis/review-protocol.md). Ghi vào hai cột screen_v1 và reason_v1 theo mẫu nhóm. Giữ nguyên record_id, metadata và thứ tự dòng. Để trống các cột V2 và near_rq.
+2. Ghi INCLUDE hoặc EXCLUDE kèm mã tiêu chí và lý do ngắn. Khi thiếu abstract hoặc chưa rõ phương pháp, ghi Unsure và nêu điểm cần kiểm tra. Thiếu DOI hay PDF riêng lẻ chưa đủ căn cứ loại.
+3. Tìm toàn văn cho các bài INCLUDE và Unsure theo từng đợt. Khi hoàn tất, kiểm tra đủ 93 ID, mỗi dòng có quyết định và lý do. Không xóa dòng EXCLUDE.
 
-1. Dùng 01 làm bản gốc của bước thu thập. Đối chiếu [mapping](staging/openalex-string01/mapping.csv) theo record_id. Không có trùng nội bộ theo Work ID, DOI hoặc tiêu đề + tác giả + năm chuẩn hóa. Có 38 ID chung với Kiệt (35 khớp DOI, 3 thiếu DOI) và 55 ID ngoài tập OpenAlex của Kiệt. Thống nhất với PL bản giữ và người xử lý trước V1, kể cả trường hợp conference/journal mở rộng. Giữ dấu vết EC-D. Chưa chốt số dòng vào V1.
-2. Đọc title và abstract theo [IC/EC](../../team-synthesis/ie_criteria.md) và [protocol mục 5](../../team-synthesis/review-protocol.md). Ghi screen_v1 và reason_v1 trong [02_after_screening_v1.csv](02_after_screening_v1.csv), giữ nguyên record_id. Thiếu abstract hoặc phương pháp không rõ thì ghi Unsure theo quy định. Thiếu DOI/PDF chưa đủ căn cứ loại.
-3. Bàn giao quyết định và lý do cho nhóm để kiểm chéo độc lập khoảng 20% cả nhận và loại. Ghi seed và bất đồng vào [crosscheck.md](crosscheck.md). Chưa có quyết định V1, V2 hoặc điểm near_rq trong 01.
+## Phạm vi và kiểm chéo
+
+- OpenAlex Web, Title/Abstract, 2017–2026. PL duyệt thay WoS. Xem [nhật ký](search-log.md) và [mapping theo ID](staging/mapping.csv) để tra nguồn, PDF URL và Open access URL.
+- Sàng đủ 93 dòng, kể cả 40 ID trong [overlap](staging/overlap.csv). 50 cặp đối chiếu với Kiệt (8bdfb1c), Phước (9e2534c) và Bách (263f8d7) chưa bao gồm dữ liệu Khoa. PL gộp liên nguồn ở bước 11 theo RBL-1 của GVHD.
+- Khi chốt V1, lấy mẫu ngẫu nhiên khoảng 20% gồm cả nhận và loại, ghi seed. Kiệt dùng metadata từ 01 cho các ID được chọn, quyết định độc lập trước khi xem 02. Ghi seed, số kiểm, bất đồng và tỷ lệ đồng thuận vào [nhật ký](search-log.md) và [crosscheck](crosscheck.md). Kiểm chéo Evidence Table thực hiện riêng sau trích xuất.
+
+## Đường dẫn hỗ trợ tra cứu
+
+Kết quả tra cứu công khai ngày 19/12/2026. Đối chiếu bản gốc trước khi dùng. Chưa thay metadata trong CSV.
+
+| VTD-OA | Cần kiểm tra | Nguồn đối chiếu |
+|---|---|---|
+| 0008 | Thiếu venue | [Kỷ yếu Computer Science & Information Technology, DOI 10.5121/csit.2021.110807](https://aircconline.com/csit/csit1108.pdf#page=84) |
+| 0044 | Thiếu DOI | [Vilnius University](https://epublications.vu.lt/object/elaba%3A107250928/MAIN#page=1) |
+| 0059 | Thiếu DOI | [Bản trên trang tạp chí](https://ijdim.com/journal/index.php/ijdim/article/download/952/907/1960#page=1) |
+| 0073 | Thiếu DOI | [URL trong raw](https://ijecom.org/IJECOM/article/view/78), chưa xác minh |
+| 0082 | Thiếu venue | [DOI trong raw](https://doi.org/10.47749/t/unicamp.2022.1258611), raw liệt kê UNICAMP Digital Library là nơi lưu, chưa xác minh venue |
+| 0089 | Thiếu DOI | [DiVA, 4th International Symposium on Digital Transformation](https://diva-portal.org/smash/get/diva2%3A2040593/FULLTEXT01.pdf#page=1) |
 
 ## Dữ liệu cần lưu ý
 
 - 66 dòng có abstract, 27 còn trống. Thiếu 4 DOI và 2 venue. Tiêu đề, tác giả, năm và URL có đủ. Trong raw có 62 dòng thiếu PDF URL. URL trong 01 dẫn đến DOI hoặc Work ID, không đảm bảo có PDF.
-- Bản trung gian cục bộ và mapping phản ánh 52 abstract gốc. 14 dòng dưới đây nhận thêm văn bản nguyên gốc từ file của Kiệt, không thêm record. Đã khớp Work ID, DOI, tiêu đề, tác giả, năm và venue. Nguồn `8bdfb1c:LeTuanKiet/SLR/raw_openalex_stringB_2026-12-18.csv` trên nhánh `origin/rbl1/le-tuan-kiet`.
+- Mapping phản ánh 52 abstract gốc. 14 dòng dưới đây nhận thêm văn bản nguyên gốc từ file của Kiệt, không thêm record. Đã khớp Work ID, DOI, tiêu đề, tác giả, năm và venue. Nguồn `8bdfb1c:LeTuanKiet/SLR/raw_openalex_stringB_2026-12-18.csv` trên nhánh `origin/rbl1/le-tuan-kiet`.
 
 | ID của Đơn | Work ID | ID của Kiệt |
 |---|---|---|

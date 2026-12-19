@@ -1,5 +1,17 @@
 # Kiểm chứng WoS theo từng công trình · VTD-OA-S01
 
+## Vì sao chọn 10 trong 93 record?
+
+VTD-OA-S01 có 93 record từ một cơ sở dữ liệu là OpenAlex. Cả 93 đã được kiểm tra metadata và trùng nội bộ. Do tài khoản không có quyền WoS Document Search, Đơn tra bổ sung qua hồ sơ tác giả. Danh sách ban đầu ưu tiên các bài có tiêu đề hoặc abstract gần bài toán dự báo lượt xem, độ phổ biến hoặc trending trên YouTube bằng ML, có tên tác giả và DOI để đối chiếu.
+
+Mười bài là phạm vi tra thủ công ban đầu theo cách chọn có chủ đích. Nhóm chưa xác lập cỡ mẫu thống kê cho việc này. Có thể bỏ sót bài do tên tác giả mơ hồ hoặc hồ sơ chưa hiển thị đủ công bố. 83 record còn lại nằm ngoài đợt tra thủ công này. Không dùng kết quả 2/10 để ước lượng tỷ lệ lập chỉ mục của 93 record.
+
+### Phạm vi và cách dùng kết quả
+
+- Lần đối chiếu 6 bài qua nguồn công khai bên dưới trùng 5 bài với danh sách thủ công. Tổng cộng có 11 ID riêng biệt qua hai hoạt động. Chỉ 10 ID thuộc lượt Researcher Search của Đơn.
+- Hai mã trong notes của 01 và 02 lấy từ URL do Đơn cung cấp. Chỉ đổi sang DIRECT_VERIFIED sau khi đối chiếu trực tiếp tiêu đề, DOI và mã trên WoS. Tám lượt chưa tìm được Full Record vẫn giữ bằng chứng riêng nếu có.
+- Khi chốt INCLUDE V2, dự kiến đối chiếu từng bài với DOI hoặc URL gốc, nơi công bố và bản toàn văn đã đọc. Ghi sai khác và nguồn đối chiếu theo ID. Tình trạng WoS không phải tiêu chí sàng và không làm tăng số record PRISMA.
+
 ## Researcher Search thủ công · 19/12/2026
 
 Vũ Tiến Đơn báo tìm được **2 đường dẫn WoS Full Record trong 10 bài**. Tám bài còn lại chưa tìm được qua hồ sơ tác giả. Cả 10 DOI đều khớp tiêu đề trong Crossref. Chưa tìm thấy qua Researchers không đủ để kết luận bài không tồn tại hoặc không được lập chỉ mục.

@@ -1,1 +1,1 @@
-record_id,title,authors,year,venue,doi,url,abstract,source,seed,screen_v1,reason_v1,v2_decision,reason_v2,near_rq,notes
+record_id,database,title,authors,year,venue,doi,url,abstract,source,query,retrieved_date,seed,screen_v1,reason_v1,v2_decision,reason_v2,near_rq,notes
