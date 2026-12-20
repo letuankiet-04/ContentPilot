@@ -80,8 +80,8 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 
 | Hướng | Seed | Số record mới | Sau loại trùng | INCLUDE vòng 1 | Ghi chú |
 |---|---|---|---|---|---|
-| Lùi (references) | ACM-0001 | 28 | 28 | 0 | Đều trước 2017 trừ 1 bài 2017 (IC-P), nên loại IC-Y |
-| Tiến (citing) | ACM-0001 | 36 | 31 | 3 (+ 8 Unsure) | 5 bài trùng record search (EC-D). Vòng 2: 3 INCLUDE (SB-0037, SB-0040, SB-0049), 8 chờ full text |
+| Lùi (references) | 10.1145/3132847.3132997 (ACM-0001) | 28 | 28 | 0 | Đều trước 2017 trừ 1 bài 2017 (IC-P), nên loại IC-Y |
+| Tiến (citing) | 10.1145/3132847.3132997 (ACM-0001) | 36 | 31 | 3 (+ 8 Unsure) | 5 bài trùng record search (EC-D). Vòng 2: 3 INCLUDE (SB-0037, SB-0040, SB-0049), 8 chờ full text |
 
 ## Dùng tool AI
 
@@ -91,6 +91,7 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 | 2026-12-18 | Claude (Claude in Chrome) | "Chạy trên OpenAlex thêm giúp tôi": chạy String B′ trên OpenAlex API, xuất CSV | 0 | Không quyết định nhận/loại; tạo CSV từ đúng kết quả API (105 dòng) |
 | 2026-12-19 | Claude (Claude in Chrome, WebFetch) | "Bạn hãy thay tôi làm hoàn chỉnh trừ commit và push": đọc full text vòng 2, đề xuất v2_decision/near_rq, lập evidence table, chạy snowball | 20 (17 bài search, 3 bài snowball; PDF gốc: LARM, F7NML; còn lại qua trang mở, arXiv, PMC) | Đề xuất 11 INCLUDE, 13 EXCLUDE vòng 2; 37 chờ full text. Kiệt duyệt lại trước khi nộp. Số liệu đọc qua công cụ tóm tắt cần đối chiếu PDF |
 | 2026-12-19 | Claude | Thử lấy full text các bài bị khoá | 0 | OpenAlex: 24 bài closed; Semantic Scholar API: 429; IEEE Xplore qua Chrome: không có quyền tổ chức; ScienceDirect, Wiley: CAPTCHA (không vượt). Chưa thử thư viện trường, email tác giả |
+| 2026-12-19 | Claude (arXiv API, Claude in Chrome) | "Tải PDF các bài bị khoá giúp tôi": tìm bản preprint trên arXiv cho 37 bài chờ full text; tải PDF bài mở | 1 (OA-0003, MJCS, PDF mở) | arXiv: 0/37 bài có bản preprint. Tải được OA-0003 → INCLUDE. OA-0013 (IJSRST) và ACM-0002 (ACM, mở) Chrome không lưu được file, Kiệt cần tải tay |
 
 ## Lịch sử điều chỉnh
 
