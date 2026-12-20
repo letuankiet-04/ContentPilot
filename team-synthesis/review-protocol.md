@@ -30,7 +30,7 @@ Bản chi tiết RQ: team-synthesis/rq-de-tai.md
 
 | Nguồn | Người phụ trách | File |
 |---|---|---|
-| ACM Digital Library | Lê Tuấn Kiệt | LeTuanKiet/SLR/01_all_records.csv |
+| ACM Digital Library; OpenAlex (bổ sung từ 2026-12-18, xem search-log của Kiệt) | Lê Tuấn Kiệt | LeTuanKiet/SLR/01_all_records.csv |
 | IEEE Xplore | Đặng Hồng Phước | DangHongPhuoc/SLR/01_all_records.csv |
 | Scopus | Cao Trần Anh Khoa | CaoTranAnhKhoa/SLR/01_all_records.csv |
 | Web of Science | Vũ Tiến Đơn | VuTienDon/SLR/01_all_records.csv |
@@ -76,7 +76,7 @@ Xem ie_criteria.md (IC/EC cố định và IC-Y, IC-P, IC-I, EC-O theo RQ).
 - Mỗi người chọn một seed độc lập theo tiêu chí: khớp ≥ 3/4 yếu tố P/I/C/O (cột near_rq), citation 10–200.
 - Nếu hòa: ưu tiên bài khớp cả I và O, rồi citation/năm = citation ÷ (năm hiện tại − năm xuất bản + 1).
 - Ghi lý do chọn vào search-log.md.
-- Mỗi người snowball một lượt lùi (references) và một lượt tiến (citing), không lặp. Record mới ghi source = snowball-back / snowball-fwd (record từ search string ghi source = search) và cột seed = record_id của seed, qua cùng hai vòng lọc; PRISMA tách nhánh riêng cho snowball.
+- Mỗi người snowball một lượt lùi (references) và một lượt tiến (citing), không lặp. Record mới ghi source = snowball-back / snowball-fwd (record từ search string ghi source = search) và cột seed = DOI của seed (theo bảng metadata tối thiểu của GVHD), qua cùng hai vòng lọc; PRISMA tách nhánh riêng cho snowball.
 
 ## 7. Kiểm chéo
 
@@ -140,3 +140,5 @@ Mỗi câu Có = 1 điểm. Cao: 4. Trung bình: 2–3. Thấp: 0–1. Chất l�
 |---|---|---|
 | 2026-12-18 | Tạo repo mới theo cây thư mục chuẩn; protocol v1 theo mẫu RBL-0/RBL-1, chờ team chốt IC-Y, trường tìm, search string, ngày dừng tìm | Lê Tuấn Kiệt |
 | 2026-12-18 | Team chốt: IC-Y từ 2017; trường tìm Title/Abstract/Keyword; String B′ (P/I/O) thay String B; ngày dừng tìm 2026-12-18 | Lê Tuấn Kiệt |
+| 2026-12-18 | Thêm OpenAlex làm nguồn bổ sung cho Kiệt (ACM bản Basic chỉ ra 5 kết quả); ghi ở search-log của Kiệt | Lê Tuấn Kiệt |
+| 2026-12-20 | Cột `seed` ghi DOI của seed thay cho record_id, cho khớp bảng metadata tối thiểu của GVHD (cột seed: "DOI của seed đã dẫn tới paper này") | Lê Tuấn Kiệt |
