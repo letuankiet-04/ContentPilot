@@ -1,6 +1,7 @@
 # Search log: CaoTranAnhKhoa
 
 Mỗi lượt tìm một khối. Chuỗi gốc (String A, String B) nằm ở team-synthesis/review-protocol.md mục 3, không đổi.
+Các chỗ ghi [Khoa điền] là thông tin mình chưa có, Khoa tự điền trước khi commit.
 
 ## Mẫu
 
@@ -16,6 +17,63 @@ Mỗi lượt tìm một khối. Chuỗi gốc (String A, String B) nằm ở te
 - Lý do quyết định:
 
 ## Lượt tìm
+
+### Scopus (nguồn được giao) — KHÔNG TRUY CẬP ĐƯỢC
+
+- Ngày: [Khoa điền]
+- Nguồn: Scopus
+- Chuỗi: không chạy
+- Số kết quả: 0
+- Người thực hiện: Cao Trần Anh Khoa
+- Lý do: trang đăng nhập Elsevier không có FPT University trong danh sách tổ chức; thử email trường khác (@hcmut.edu.vn) cũng báo "No institutions found". Không mượn tài khoản của người hoặc trường khác. Cần PL quyết định nguồn thay thế.
+
+### Lượt 2026-12-20 (Semantic Scholar, String B′) — chờ PL xác nhận nguồn thay thế
+
+- Ngày: 2026-12-20, khoảng 00:30 (+07). Lưu ý: sau ngày dừng tìm 2026-12-18 của protocol.
+- Nguồn: Semantic Scholar Graph API (bulk search)
+- Chuỗi đã chạy (nguyên văn, cú pháp S2):
+  ```
+  ("youtube" | "youniverse") + ("machine learning" | "deep learning" | "neural network" | "gradient boosting" | "regression model") + ("view count" | "video views" | "video popularity" | "popularity prediction" | "video performance")
+  ```
+- Bộ lọc: year=2017-2026. Semantic Scholar tìm theo tiêu đề và tóm tắt.
+- Số kết quả: 68 bản ghi (67 bài khác nhau; 65 bài đã có trong dữ liệu của các thành viên khác lúc 20/12).
+- Người thực hiện: Cao Trần Anh Khoa (Claude chạy API theo yêu cầu)
+- Lý do quyết định: Scopus không truy cập được. File: 01_all_records_S2_2026-12-20.csv (chưa đưa vào 01_all_records.csv, chờ PL đồng ý).
+
+### Lượt 2026-12-20 (Semantic Scholar, bảy chuỗi mở rộng S02a đến S02g) — chờ PL xác nhận, KHÔNG thuộc String B′
+
+- Ngày: 2026-12-20
+- Nguồn: Semantic Scholar Graph API (bulk search), year=2017-2026
+- Chuỗi đã chạy (nguyên văn, cú pháp S2):
+  ```
+  S02a
+  "youtube" + (predict* | forecast*) + (view* | viewership | popularity | engagement)
+
+  S02b
+  youniverse
+
+  S02c
+  "youtube" + (viewership | "view count*" | "view growth" | "view dynamics" | "popularity dynamics" | "popularity growth" | "popularity distribution" | lifespan | "life span") + (predict* | forecast* | model*) -sentiment* -recommend* -patient* -medical -health* -surgery -clinical -disease* -student*
+
+  S02d
+  "youtube" + (viral | virality | trending) + (predict* | forecast* | classif*) -sentiment* -recommend* -patient* -medical -health* -surgery -clinical -disease* -student*
+
+  S02e
+  "youtube" + (engagement | "click-through" | "watch time" | retention) + (predict* | "machine learning" | "deep learning" | regression) -sentiment* -recommend* -patient* -medical -health* -surgery -clinical -disease* -student*
+
+  S02f
+  "youtube" + ("time series" | arima | prophet | lstm | "growth curve*" | "epidemic model*" | hawkes) + (views | viewership | popularity | subscribers) -sentiment* -recommend* -patient* -medical -health* -surgery -clinical -disease* -student*
+
+  S02g
+  ("youtube viewership"~4 | "youtube popularity"~4 | "youtube engagement"~4 | "youtube views"~4 | "youtube subscribers"~4 | "youtube virality"~4) + (model* | "machine learning" | regression | "time series" | "deep learning" | analytic*) -sentiment* -recommend* -patient* -medical -health* -surgery -clinical -disease* -student* -"view count" -"video views" -"video popularity" -"popularity prediction" -"video performance"
+  ```
+- Số kết quả: 1741 bản ghi (S02a 813, S02b 15, S02c 94, S02d 212, S02e 280, S02f 76, S02g 251), chưa gộp trùng giữa chuỗi. Sau lọc và loại trùng với dữ liệu team: 61 bài mới, rút còn 23 bài.
+- Người thực hiện: Cao Trần Anh Khoa (Claude chạy API theo yêu cầu)
+- Lý do quyết định: tìm thêm bài khi String B′ cho ít kết quả; trùng với team tối đa 10%. Bỏ khối I và khối O của B′. Chưa đưa vào 01_all_records.csv; PL quyết định có dùng hay không và ghi vào mục 15 của protocol.
+
+### Lens.org — CHƯA CHẠY
+
+- Lens yêu cầu bước xác minh người dùng (CAPTCHA) mà Khoa chưa thực hiện. Chưa có dữ liệu.
 
 ## Seed và snowballing
 
@@ -33,8 +91,14 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 
 | Ngày | Tool | Câu hỏi nguyên văn | Số paper đã mở | Số giữ lại và vì sao |
 |---|---|---|---|---|
+| 2026-12-19 | Claude | "giúp tôi sàng vòng 1 cho phước, làm chi tiết nhất" | [Khoa điền] | Đề xuất screen_v1 và reason_v1 cho 42 record IEEE của Phước: 16 INCLUDE, 17 EXCLUDE, 9 Unsure, dựa trên tiêu đề và tóm tắt. Khoa duyệt rồi nộp (commit 951e4e9). |
+| 2026-12-20 | Claude | "thử chạy String B′ trên Semantic Scholar và Lens.org đi hãy tìm tầm 60 bài" | 0 | Chạy String B′ trên Semantic Scholar (68 bản ghi). Lens không chạy được (cần CAPTCHA). Chưa quyết định nhận/loại. |
+| 2026-12-20 | Claude | "tim kiếm bài mới, hạn chế việc trùng lăp, tối đa chỉ được trùng 10% trên tổng số" | [Khoa điền] | Chạy bảy chuỗi S02a đến S02g, loại trùng với dữ liệu team, còn 61 bài. Chưa quyết định nhận/loại. |
+| 2026-12-20 | Claude | "kiểm duyêt lại chất lượng và rút thành 23 bài tinh túy và thỏa mãn các yêu cầu đề ra nhất" | 7 bài đọc chi tiết; 3 trang nhà xuất bản mở để lấy tóm tắt | Chấm 61 bài theo IC/EC và bốn câu hỏi chất lượng, đề xuất 23 bài xếp hạng. Chỉ là gợi ý; nhóm quyết định nhận/loại. |
 
 ## Lịch sử điều chỉnh
 
 | Ngày | Nguồn | Chuỗi trước | Chuỗi sau | Lý do | Người thực hiện |
 |---|---|---|---|---|---|
+| 2026-12-20 | Scopus thay bằng Semantic Scholar | Scopus (không truy cập được) | String B′ cú pháp S2, 2017–2026 | FPT không có trong danh sách tổ chức Elsevier; chờ PL xác nhận | Cao Trần Anh Khoa |
+| 2026-12-20 | Semantic Scholar | String B′ (68 bản ghi) | Bảy chuỗi mở rộng S02a đến S02g | Tìm bài mới, trùng tối đa 10%; bỏ khối I và O của B′; chờ PL xác nhận | Cao Trần Anh Khoa |
