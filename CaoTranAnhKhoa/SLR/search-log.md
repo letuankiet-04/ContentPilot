@@ -94,6 +94,7 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 | 2026-12-20 | Claude | "thử chạy String B′ trên Semantic Scholar và Lens.org đi hãy tìm tầm 60 bài" | 0 | Chạy String B′ trên Semantic Scholar (68 bản ghi). Lens không chạy được (cần CAPTCHA). Chưa quyết định nhận/loại. |
 | 2026-12-20 | Claude | "tim kiếm bài mới, hạn chế việc trùng lăp, tối đa chỉ được trùng 10% trên tổng số" | 87 | Chạy bảy chuỗi S02a đến S02g, loại trùng với dữ liệu team, còn 61 bài. Chưa quyết định nhận/loại; PL không dùng kết quả này. |
 | 2026-12-20 | Claude | "kiểm duyêt lại chất lượng và rút thành 23 bài tinh túy và thỏa mãn các yêu cầu đề ra nhất" | 7 bài đọc chi tiết; 3 trang nhà xuất bản mở để lấy tóm tắt | Chấm 61 bài theo IC/EC và bốn câu hỏi chất lượng, đề xuất 23 bài xếp hạng. Chỉ là gợi ý; nhóm quyết định nhận/loại. |
+| 2026-12-20 | Claude | "Sàng vòng 1 cho 15 bài snowball của Phước" | [Khoa điền] | Đề xuất screen_v1 và reason_v1 cho IEEE-SB-0001 đến 0015 (DangHongPhuoc/SLR/01_all_records.csv): 2 INCLUDE, 5 EXCLUDE, 8 Unsure, dựa trên tiêu đề và abstract. Khoa duyệt lại rồi nộp. |
 
 ## Lịch sử điều chỉnh
 
