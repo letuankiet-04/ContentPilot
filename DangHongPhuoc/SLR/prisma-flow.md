@@ -8,7 +8,7 @@ Số phải khớp số dòng trong 01_all_records.csv, 02_after_screening_v1.cs
 | Trùng lặp bị loại | 0 |
 | Sàng vòng 1 (title/abstract) | 42 |
 | Loại vòng 1 | 17 |
-| Đọc full text (INCLUDE + Unsure) | 25 (17 INCLUDE + 8 Unsure) |
+| Đọc full text (INCLUDE + Unsure) | 25 (16 INCLUDE + 9 Unsure; IEEE-0015 giữ Unsure theo quyết định vòng 1 của Khoa) |
 | Loại vòng 2 | 12 (EC-A 4, IC-P 3, IC-I 2, EC-D 1, EC-O(1) 1, IC-E 1) |
 | INCLUDE cuối (03_final_included.csv) | 13 |
 

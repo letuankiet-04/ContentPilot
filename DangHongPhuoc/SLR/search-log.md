@@ -74,6 +74,14 @@ Mỗi lượt tìm một khối. Chuỗi gốc (String A, String B) nằm ở te
   - IEEE-0038 (IC-E): ban đầu INCLUDE, Đặng Hồng Phước đổi thành EXCLUDE cùng ngày. Độ chính xác dự đoán view 72% chỉ nằm trong lời văn; Table 4 chỉ có tham số mô hình lan truyền.
 - Đổi quyết định vòng 1 của IEEE-0015 (Đặng Hồng Phước, 2026-12-20): từ Unsure thành INCLUDE trong cả 01, 02 và 03. Ban đầu ghi Unsure vì abstract không nêu nền tảng (IC-P?); full text cho thấy dữ liệu là video trending của YouTube. Vẫn 25 bài vào vòng 2, nay gồm 17 INCLUDE và 8 Unsure. Quyết định vòng 2 không đổi.
 
+## Sửa trước khi merge (2026-12-20, Lê Tuấn Kiệt làm thay Đặng Hồng Phước)
+
+- Gộp nhánh rbl1/cao-tran-anh-khoa vào nhánh này, giải quyết xung đột ở 01_all_records.csv và 02_after_screening_v1.csv.
+- Vòng 1 giữ quyết định của người sàng (Cao Trần Anh Khoa): IEEE-0015 trở lại Unsure (vòng 2 vẫn INCLUDE sau khi đọc full text, nên kết quả cuối không đổi); IEEE-0036 giữ reason_v1 = EC-O(4).
+- Chép v2_decision, reason_v2, near_rq từ 02_after_screening_v1.csv sang 01_all_records.csv để 03 khớp với 01.
+- Thêm query và retrieved_date cho 15 dòng snowball (IEEE-SB-0001..0015). screen_v1 của 15 dòng này để Khoa sàng.
+- Soạn evidence-table.md cho 13 bài INCLUDE từ PDF trong papers/ (Kiệt, soạn cùng Claude). Phước cần đối chiếu các ô ghi "chưa trích được số".
+
 ## Seed và snowballing
 
 Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citation 10–200. Hòa thì ưu tiên khớp cả I và O, rồi citation/năm.
