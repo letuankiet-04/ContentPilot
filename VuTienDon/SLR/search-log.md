@@ -52,7 +52,7 @@ get works with (
 - Sau lọc năm có 93 dòng. Trước và sau kiểm trùng nội bộ đều có 93 dòng, 93 Work ID và 93 record_id riêng biệt. Hash raw khớp giá trị trên. Đã đối chiếu từng dòng theo mapping, tiêu đề, tác giả, năm và DOI nếu có.
 - Không phát hiện trùng DOI khác rỗng hay tiêu đề chuẩn hóa. Rà các cặp chung tên tác giả 0017/0056, 0022/0032, 0060/0062 và 0074/0092 theo tiêu đề và danh sách tác giả. Chủ đề hoặc mục tiêu khác nhau, chưa đủ căn cứ gộp bản hội nghị và tạp chí. Giữ cả 93 cho V1.
 - Trong 01 thiếu 0 năm, 4 DOI, 27 abstract, 2 venue. Mapping có 55 dòng có PDF URL hoặc Open access URL, chưa xác nhận khả năng tải. Không dùng độ đầy đủ metadata để tự động loại.
-- [02](02_after_screening_v1.csv) khởi tạo từ 01 theo phân công ban đầu, chưa có quyết định khi bàn giao. 40 ID giao với các tập đã đối chiếu vẫn nằm trong V1. PL xử lý trùng liên nguồn ở bước 11. Chưa tính PRISMA.
+- Ghi quyết định V1 trên [01](01_all_records.csv). [02](02_after_screening_v1.csv) chỉ chứa các bài INCLUDE và Unsure sau khi sàng. 40 ID giao với các tập đã đối chiếu vẫn nằm trong V1. PL xử lý trùng liên nguồn ở bước 11. Chưa tính PRISMA.
 
 ## Seed và snowballing
 
@@ -75,11 +75,11 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 | 19/12/2026 | Codex (web công khai) | “Áp dụng phương pháp kiểm chứng tương tự thông qua các nguồn công khai được phép truy cập.” | 0 toàn văn dùng cho screening. Kiểm tra metadata của 6 bài, mở được 4 trang bài của publisher, 2 trang IEEE hạn chế hiển thị. | Không quyết định giữ/loại. Không thêm record. |
 | 19/12/2026 | Codex, web công khai, ORCID, Crossref | “bạn có thể tìm kiếm và làm giùm mình được ko?” | 0 toàn văn, đối chiếu metadata 6 bài | Không sàng lọc. Tìm thêm 4 ResearcherID, WoS yêu cầu xác minh người dùng nên dừng. Chưa có UT. |
 | 19/12/2026 | Codex và web công khai | “ok vậy hoàn thành theo thứ tự từng cái giúp mình nhé” | 0 bài mở để screening. Tra metadata 6 dòng thiếu DOI hoặc venue, ghi 4 đường dẫn để đối chiếu trong handoff-v1.md. | 0 record mới. Chỉ chuẩn bị dữ liệu, chưa quyết định nhận hoặc loại. |
-| 19/12/2026 | Codex | “PL đã xác nhận rồi nhé bạn hãy làm ý mình nhé” | 0 toàn văn mở. [Xếp thứ tự đọc 93 ID và tóm tắt 15 abstract đợt đầu](staging/v1-review.md) từ 02. | 0 bản ghi mới. Chưa quyết định giữ hoặc loại. |
-| 19/12/2026 | Codex, web công khai | “rồi làm đi nhé” | 0 toàn văn dùng để sàng. Tóm tắt thêm 51 abstract từ 02. Tra 27 tiêu đề thiếu abstract theo tiêu đề và DOI, [phiếu đọc](staging/v1-review.md) ghi 21 nguồn trích đoạn và 6 bài chỉ diễn giải từ tiêu đề. | 0 bản ghi mới. Hỗ trợ đọc, chưa quyết định sàng hoặc thay metadata. |
+| 19/12/2026 | Codex | “PL đã xác nhận rồi nhé bạn hãy làm ý mình nhé” | 0 toàn văn mở. [Xếp thứ tự đọc 93 ID và tóm tắt 15 abstract đợt đầu](https://github.com/letuankiet-04/ContentPilot/blob/08285037e7c8d074175401e7c552cfd2f518bc96/VuTienDon/SLR/staging/v1-review.md) từ 02. | 0 bản ghi mới. Chưa quyết định giữ hoặc loại. |
+| 19/12/2026 | Codex, web công khai | “rồi làm đi nhé” | 0 toàn văn dùng để sàng. Tóm tắt thêm 51 abstract từ 02. Tra 27 tiêu đề thiếu abstract theo tiêu đề và DOI, [phiếu đọc](https://github.com/letuankiet-04/ContentPilot/blob/08285037e7c8d074175401e7c552cfd2f518bc96/VuTienDon/SLR/staging/v1-review.md) ghi 21 nguồn trích đoạn và 6 bài chỉ diễn giải từ tiêu đề. | 0 bản ghi mới. Hỗ trợ đọc, chưa quyết định sàng hoặc thay metadata. |
 | 19/12/2026 | Codex | “vậy giúp mình hoàn thành cho đầy đủ nhé.” | 0 toàn văn. Đối chiếu 10 ID, tiêu đề và DOI với CSV. Hai URL WoS chưa mở được bằng công cụ web. | 0 record mới. Ghi nguồn mã WoS vào notes của 01 và 02. |
 
-## Điều chỉnh phân công V1 · 19/12/2026
+## Chuẩn bị dữ liệu V1 · 19/12/2026
 
 Theo phân công mới nhất của PL, Nguyễn Phan Huy Bách phụ trách sàng V1 cho 93 record của Vũ Tiến Đơn. Lê Tuấn Kiệt kiểm chéo độc lập.
 

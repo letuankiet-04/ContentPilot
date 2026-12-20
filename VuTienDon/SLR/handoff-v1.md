@@ -1,22 +1,22 @@
 # Bàn giao Screening V1 · VTD-OA-S01 · 19/12/2026
 
-**Phạm vi V1 gồm 93 dòng trong [02_after_screening_v1.csv](02_after_screening_v1.csv).** File đã có metadata từ [01](01_all_records.csv). Các ô quyết định còn trống khi bàn giao. Giữ nguyên 01 và raw.
+**Sàng đủ 93 record trong [01_all_records.csv](01_all_records.csv).** Ghi quyết định và lý do trên 01. Trước khi sàng, [02_after_screening_v1.csv](02_after_screening_v1.csv) chỉ có dòng tiêu đề 19 cột.
 
 Theo phân công mới nhất của PL, Nguyễn Phan Huy Bách phụ trách sàng V1 cho 93 record của Vũ Tiến Đơn. Lê Tuấn Kiệt kiểm chéo độc lập.
 
-[Phiếu đọc 7 đợt](staging/v1-review.md) gồm 93 ID, trong đó 66 bài có abstract gốc và 27 bài thiếu abstract. Đếm record bằng trình đọc CSV vì query chứa xuống dòng.
+Trong 93 record của 01, 66 bài có abstract và 27 bài thiếu abstract. Đếm record bằng trình đọc CSV vì query chứa xuống dòng.
 
 ## Cách ghi V1
 
 1. Đọc title và abstract theo [IC/EC](../../team-synthesis/ie_criteria.md) và [protocol mục 5](../../team-synthesis/review-protocol.md). Ghi vào hai cột screen_v1 và reason_v1 theo mẫu nhóm. Giữ nguyên record_id, metadata và thứ tự dòng. Để trống các cột V2 và near_rq.
 2. Ghi INCLUDE hoặc EXCLUDE kèm mã tiêu chí và lý do ngắn. Khi thiếu abstract hoặc chưa rõ phương pháp, ghi Unsure và nêu điểm cần kiểm tra. Thiếu DOI hay PDF riêng lẻ chưa đủ căn cứ loại.
-3. Tìm toàn văn cho các bài INCLUDE và Unsure theo từng đợt. Khi hoàn tất, kiểm tra đủ 93 ID, mỗi dòng có quyết định và lý do. Không xóa dòng EXCLUDE.
+3. Kiểm tra đủ 93 quyết định và lý do trong 01, giữ cả các dòng EXCLUDE. Sao chép sang 02 chỉ các dòng INCLUDE và Unsure, giữ nguyên 19 cột và record_id. Đơn dùng 02 để tìm toàn văn ở bước 5.
 
 ## Phạm vi và kiểm chéo
 
 - OpenAlex Web, Title/Abstract, 2017–2026. PL duyệt thay WoS. Xem [nhật ký](search-log.md) và [mapping theo ID](staging/mapping.csv) để tra nguồn, PDF URL và Open access URL.
 - Sàng đủ 93 dòng, kể cả 40 ID trong [overlap](staging/overlap.csv). 50 cặp đối chiếu với Kiệt (8bdfb1c), Phước (9e2534c) và Bách (263f8d7) chưa bao gồm dữ liệu Khoa. PL gộp liên nguồn ở bước 11 theo RBL-1 của GVHD.
-- Khi chốt V1, lấy mẫu ngẫu nhiên khoảng 20% gồm cả nhận và loại, ghi seed. Kiệt dùng metadata từ 01 cho các ID được chọn, quyết định độc lập trước khi xem 02. Ghi seed, số kiểm, bất đồng và tỷ lệ đồng thuận vào [nhật ký](search-log.md) và [crosscheck](crosscheck.md). Kiểm chéo Evidence Table thực hiện riêng sau trích xuất.
+- Khi chốt V1, lấy mẫu ngẫu nhiên khoảng 20% gồm cả nhận và loại, ghi seed. Kiệt nhận bản chỉ có metadata của các ID được chọn, tự đánh giá trước khi đối chiếu với quyết định trong 01. Ghi seed, số kiểm, bất đồng và tỷ lệ đồng thuận vào [nhật ký](search-log.md) và [crosscheck](crosscheck.md). Kiểm chéo Evidence Table thực hiện riêng sau trích xuất.
 
 ## Đường dẫn hỗ trợ tra cứu
 
