@@ -78,6 +78,7 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 | 19/12/2026 | Codex | “PL đã xác nhận rồi nhé bạn hãy làm ý mình nhé” | 0 toàn văn mở. [Xếp thứ tự đọc 93 ID và tóm tắt 15 abstract đợt đầu](https://github.com/letuankiet-04/ContentPilot/blob/08285037e7c8d074175401e7c552cfd2f518bc96/VuTienDon/SLR/staging/v1-review.md) từ 02. | 0 bản ghi mới. Chưa quyết định giữ hoặc loại. |
 | 19/12/2026 | Codex, web công khai | “rồi làm đi nhé” | 0 toàn văn dùng để sàng. Tóm tắt thêm 51 abstract từ 02. Tra 27 tiêu đề thiếu abstract theo tiêu đề và DOI, [phiếu đọc](https://github.com/letuankiet-04/ContentPilot/blob/08285037e7c8d074175401e7c552cfd2f518bc96/VuTienDon/SLR/staging/v1-review.md) ghi 21 nguồn trích đoạn và 6 bài chỉ diễn giải từ tiêu đề. | 0 bản ghi mới. Hỗ trợ đọc, chưa quyết định sàng hoặc thay metadata. |
 | 19/12/2026 | Codex | “vậy giúp mình hoàn thành cho đầy đủ nhé.” | 0 toàn văn. Đối chiếu 10 ID, tiêu đề và DOI với CSV. Hai URL WoS chưa mở được bằng công cụ web. | 0 record mới. Ghi nguồn mã WoS vào notes của 01 và 02. |
+| 21–22/12/2026 | Codex | “bạn hãy đọc đối chiếu và ra quyết định kèm lý do luôn để mình hoàn thánh task của PL á” | 68 tiêu đề, 67 abstract, 0 toàn văn của Khoa. AI đề xuất nhãn và lý do từng dòng, vượt phạm vi hỗ trợ theo mục 14. Đơn xác nhận duyệt toàn bộ đề xuất trước khi ghi CSV. | 4 INCLUDE, 32 Unsure, 32 EXCLUDE. Chuyển 36 bài sang V2. Cần PL xem xét cách sử dụng AI trước khi chốt. |
 
 ## Chuẩn bị dữ liệu V1 · 19/12/2026
 
