@@ -74,12 +74,25 @@ Mỗi lượt tìm một khối. Chuỗi gốc (String A, String B) nằm ở te
 
 - Lens yêu cầu bước xác minh người dùng (CAPTCHA) mà Khoa chưa thực hiện. Chưa có dữ liệu.
 
+## Vòng 2: Tìm full-text và sàng lọc (2026-12-25)
+
+- **Nguồn đầu vào:** 36 bài (`4 INCLUDE` + `32 Unsure`) trong `02_after_screening_v1.csv` sau khi Vũ Tiến Đơn hoàn thành sàng vòng 1 và PL merge vào `main`.
+- **Các nguồn hợp pháp đã thử để lấy full-text PDF:**
+  1. Đối chiếu PDF đã có sẵn trong repo nhóm (`LeTuanKiet/SLR/papers/`, `DangHongPhuoc/SLR/papers/`): khớp chính xác **12/36 bài** (xác thực DOI và tiêu đề trang 1–2).
+  2. Tra cứu Open Access qua OpenAlex API, Unpaywall API, Semantic Scholar API, arXiv API, Europe PMC, Figshare API và tải trực tiếp từ trang NXB Open Access: tải được thêm **8/36 bài** (`CTAK-S2-0012`, `0036`, `0042`, `0050`, `0060`, `0062`, `0065`, `0066`).
+  3. Tải tay qua trình duyệt từ trang NXB Open Access chính thức (do NXB chặn script tự động): tải được thêm **7/36 bài** (`CTAK-S2-0021`, `0032`, `0034`, `0044`, `0047`, `0051`, `0057`).
+  - **Tổng đã đọc và xác thực qua PDF gốc:** **27/36 bài** → **14 `INCLUDE`** (giữ 14 file PDF trong `papers/`) và **13 `EXCLUDE`** (xóa 13 PDF bị loại khỏi `papers/` để giữ repo gọn).
+- **9/36 bài chưa lấy được full-text (giữ `v2_decision = Unsure`, chưa ghi `EC-A`):**
+  - 7 bài Closed Access (paywall, không có bản OA trên OpenAlex/Unpaywall/Semantic Scholar/arXiv/PMC): `CTAK-S2-0018` (Springer), `0024` (Taylor & Francis), `0025` (IEEE ICERA 2026), `0027` (ACM BDCA 2017), `0029` (IEEE AIDE 2026), `0045` (IEEE ICITR 2024), `0059` (IEEE BDICN 2022).
+  - 2 bài OA chưa tải được file: `CTAK-S2-0041` (SSRN 3611735 lỗi SSL khi tải tự động; bản đăng sau ở *Decision Support Systems* 2022), `CTAK-S2-0056` (IJCISIM Diamond OA nhưng server `cspub-ijcisim.org` timeout).
+  - Lý do chưa ghi `EC-A`: chưa thử tìm qua thư viện trường và chưa gửi email xin bản thảo từ tác giả (theo `team-synthesis/ie_criteria.md`).
+
 ## Seed và snowballing
 
 Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citation 10–200. Hòa thì ưu tiên khớp cả I và O, rồi citation/năm.
 
-- Seed đã chọn:
-- Lý do chọn:
+- Seed đã chọn: chưa thực hiện (cả 14 bài INCLUDE hiện đạt tối đa 2/4 yếu tố `I O` trong `near_rq`, chưa có bài đạt ≥ 3/4 yếu tố để làm seed theo tiêu chí).
+- Lý do chọn: N/A
 
 | Hướng | Seed | Số record mới | Sau loại trùng | INCLUDE vòng 1 | Ghi chú |
 |---|---|---|---|---|---|
@@ -95,6 +108,7 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 | 2026-12-20 | Claude | "tim kiếm bài mới, hạn chế việc trùng lăp, tối đa chỉ được trùng 10% trên tổng số" | 87 | Chạy bảy chuỗi S02a đến S02g, loại trùng với dữ liệu team, còn 61 bài. Chưa quyết định nhận/loại; PL không dùng kết quả này. |
 | 2026-12-20 | Claude | "kiểm duyêt lại chất lượng và rút thành 23 bài tinh túy và thỏa mãn các yêu cầu đề ra nhất" | 7 bài đọc chi tiết; 3 trang nhà xuất bản mở để lấy tóm tắt | Chấm 61 bài theo IC/EC và bốn câu hỏi chất lượng, đề xuất 23 bài xếp hạng. Chỉ là gợi ý; nhóm quyết định nhận/loại. |
 | 2026-12-20 | Claude | "Sàng vòng 1 cho 15 bài snowball của Phước" | [Khoa điền] | Đề xuất screen_v1 và reason_v1 cho IEEE-SB-0001 đến 0015 (DangHongPhuoc/SLR/01_all_records.csv): 2 INCLUDE, 5 EXCLUDE, 8 Unsure, dựa trên tiêu đề và abstract. Khoa duyệt lại rồi nộp. |
+| 2026-12-25 | Gemini (Antigravity) | "làm bước 2, kiểm kĩ càng" / "làm bước 3 đi" / "giữ unsure, ở điểm 1 và điểm 2. còn điểm 3 ok" | 27 file PDF đọc toàn văn (12 từ repo nhóm, 8 tải Open Access, 7 tải tay) + 9 bài rà metadata/abstract | Hỗ trợ đối chiếu PDF, trích xuất nội dung Table/Figure và tổng hợp đề xuất vòng 2 cho 36 bài theo `ie_criteria.md`. Khoa tự quyết định giữ `Unsure` cho 2 bài chưa có PDF (`CTAK-S2-0041`, `0056`), chốt 14 `INCLUDE`, 13 `EXCLUDE`, 9 `Unsure` và duyệt ghi file. |
 
 ## Lịch sử điều chỉnh
 
