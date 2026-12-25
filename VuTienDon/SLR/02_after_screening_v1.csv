@@ -116,19 +116,6 @@ VTD-OA-0019,OpenAlex,Honey Badger Algorithm with Voting Ensemble Based Computati
    OR ""popularity forecasting""
    OR ""video performance"")
 ) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4390045428; type conference-paper; lang en; PL 8bdfb1c OA-0005; abstract: 8bdfb1c:LeTuanKiet/SLR/raw_openalex_stringB_2026-12-18.csv OA-0005 | V1 (Bách, 21/12): Có đề cập validation trên dữ liệu YouTube nhưng chưa rõ phương pháp đánh giá ngoài tập huấn luyện."
-VTD-OA-0020,OpenAlex,YouTube Comment Analysis Using Lexicon Based Techniques,Mohan Sai Dinesh Boddapati; Madhavi Sai Chatradi; Sridevi Bonthu; Abhinav Dayal,2023,"Lecture notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering",10.1007/978-3-031-28975-0_7,https://doi.org/10.1007/978-3-031-28975-0_7,,search,"get works with (
-  (""YouTube"" OR ""YouNiverse"")
-  AND
-  (""machine learning"" OR ""supervised learning""
-   OR ""transfer learning"" OR ""cross-channel""
-   OR ""classification"" OR ""predictive model""
-   OR ""ensemble learning"")
-  AND
-  (""video popularity"" OR ""view prediction""
-   OR ""view count"" OR ""viewership""
-   OR ""popularity forecasting""
-   OR ""video performance"")
-) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4360919224; type conference-paper; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): không có abstract (cả CSV lẫn OpenAlex) → Unsure theo protocol; tiêu đề gợi ý phân tích bình luận (đề xuất EXCLUDE IC-I nếu xác nhận)"
 VTD-OA-0021,OpenAlex,Quantifying the Dominant Role of Channel Audience in Predicting YouTube Success with Machine Learning,Nevita Cahaya Ramadani,2025,Journal of Digital Society,10.63913/jds.v1i4.10,https://doi.org/10.63913/jds.v1i4.10,"This study investigates the determinants of YouTube video virality by quantifying the relative influence of audience capital and metadata optimization using machine-learning techniques. Employing a quantitative, cross-sectional design, metadata from the top 100 YouTube music videos of 2025 was analyzed to predict video popularity, measured by view count. After data preprocessing and feature engineering, two supervised regression models, Multiple Linear Regression and Random Forest Regressor were trained and evaluated. The linear model performed poorly (R² = –0.0680; RMSE = 1.0970), indicating that linear assumptions failed to capture the complex relationships among features. In contrast, the Random Forest model achieved strong predictive performance (R² = 0.7157; RMSE = 0.5660; OOB = 0.7051) and provided interpretable feature-importance metrics. Results revealed that channel_follower_count overwhelmingly dominated all other predictors, accounting for over 80% of the total importance score, while metadata-related variables such as description_length, tag_count, and categories contributed marginally. These findings empirically support the thesis that a creator’s accumulated audience capital is the primary determinant of virality, reflecting the self-reinforcing dynamics of the digital attention economy. The study highlights the limitations of content-level optimization strategies and underscores the structural advantages enjoyed by established creators in algorithmic ecosystems. Implications extend to platform governance, creator strategy, and digital inequality, emphasizing the need for more transparent and equitable recommendation systems.",search,"get works with (
   (""YouTube"" OR ""YouNiverse"")
   AND
@@ -181,19 +168,6 @@ VTD-OA-0025,OpenAlex,Popularity Prediction of Sinhala YouTube Videos,C.L. Gunawa
    OR ""popularity forecasting""
    OR ""video performance"")
 ) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4407129240; type conference-paper; lang en; PL 8bdfb1c OA-0009; abstract: 8bdfb1c:LeTuanKiet/SLR/raw_openalex_stringB_2026-12-18.csv OA-0009 | V1 (Bách, 21/12): Có mục tiêu dự đoán độ phổ biến video YouTube nhưng chưa rõ phương pháp học máy thực tế và cách đánh giá ngoài tập huấn luyện."
-VTD-OA-0026,OpenAlex,"AI in Media Advertising: Systemic Effects on Production, Innovation, Competition, Distribution, Technology, ROI, and Audience Viewership",Zvezdan Vukanović,2026,Springer eBooks,10.1007/978-3-032-28082-4_14,https://doi.org/10.1007/978-3-032-28082-4_14,,search,"get works with (
-  (""YouTube"" OR ""YouNiverse"")
-  AND
-  (""machine learning"" OR ""supervised learning""
-   OR ""transfer learning"" OR ""cross-channel""
-   OR ""classification"" OR ""predictive model""
-   OR ""ensemble learning"")
-  AND
-  (""video popularity"" OR ""view prediction""
-   OR ""view count"" OR ""viewership""
-   OR ""popularity forecasting""
-   OR ""video performance"")
-) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7204592422; type book-chapter; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): không có abstract (cả CSV lẫn OpenAlex) → Unsure theo protocol; tiêu đề về AI trong quảng cáo truyền thông"
 VTD-OA-0028,OpenAlex,Sentimental Analysis on YouTube Video Platform,Meda Rekha; L. Rajeswari; V. Parimala; B. Charitha; A. Chandana,2025,"International Conference on Research and Development in Information, Communication, and Computing Technologies",10.5220/0013874400004919,https://doi.org/10.5220/0013874400004919,"Due to its great success rate, YouTube is increasingly used as a platform for content creation and consumption. Now, it has become more of a necessity to identify user behavior, content trends, and engagement patterns. This study has a main feature which is a machine learning technique that uses YouTube data to provide deep insights into video performance, audience preferences, and the growth strategies of channels. The machine model is then used through which various features such as views, likes; comments, watch time, and video metadata are extracted to predict the key metrics of the success of the video, the engagement rates, and the audience retention. The system also makes use of some clustering techniques so as to define content categories and user behavior patterns. On the other hand, regression and classification models rely on data with a track record to assist them in predicting the success of a video. Similarly, the text analysis on comments completed by users allows them to know their feelings, which in turn, helps them improve their content strategies. And the deep learning methods of Natural Language Processing (NLP) are perfected for keyword optimization based on the video descriptions and titles. To confirm the validity of our approach, we run some experiments that actually show the models capability to be very useful for content creators, advertisers, and platform admins. This take uses a data-driven framework that helps in the process of optimizing content creation, which in turn aims to enhance viewer engagement and improve the total user experience on YouTube.",search,"get works with (
   (""YouTube"" OR ""YouNiverse"")
   AND
@@ -311,32 +285,6 @@ VTD-OA-0043,OpenAlex,Predicting the Popularity of YouTube Videos: A Data-Driven 
    OR ""popularity forecasting""
    OR ""video performance"")
 ) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4391405747; type conference-paper; lang en; PL 8bdfb1c OA-0055 | V1 (Kiệt, soạn cùng Claude, 25/12): không có abstract (cả CSV lẫn OpenAlex) → Unsure theo protocol; tiêu đề về dự đoán độ phổ biến YouTube (khả năng liên quan); trùng OA-0055 của Kiệt"
-VTD-OA-0052,OpenAlex,Quantum-Enhanced Emotion Aware YouTube Recommender System for Child Safety,Bhawna Jain; Snehal Jain; Sunidhi Sharma; Swati Gupta; Yogya Chandna,2026,Lecture notes in networks and systems,10.1007/978-3-032-30957-0_27,https://doi.org/10.1007/978-3-032-30957-0_27,,search,"get works with (
-  (""YouTube"" OR ""YouNiverse"")
-  AND
-  (""machine learning"" OR ""supervised learning""
-   OR ""transfer learning"" OR ""cross-channel""
-   OR ""classification"" OR ""predictive model""
-   OR ""ensemble learning"")
-  AND
-  (""video popularity"" OR ""view prediction""
-   OR ""view count"" OR ""viewership""
-   OR ""popularity forecasting""
-   OR ""video performance"")
-) in the title or abstract",2026-12-19,,Unsure,EC-O(1),,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7213986136; type conference-paper; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): không có abstract (cả CSV lẫn OpenAlex) → Unsure theo protocol; tiêu đề là hệ khuyến nghị (đề xuất EXCLUDE EC-O(1) nếu xác nhận)"
-VTD-OA-0053,OpenAlex,Evaluating YouTube videos on oral potentially malignant disorders and oral cancer,Hülya Çerçi Akçay; Erdal Cem Kargu; Melisa Öçbe,2025,Oral Surgery Oral Medicine Oral Pathology and Oral Radiology,10.1016/j.oooo.2025.10.017,https://doi.org/10.1016/j.oooo.2025.10.017,,search,"get works with (
-  (""YouTube"" OR ""YouNiverse"")
-  AND
-  (""machine learning"" OR ""supervised learning""
-   OR ""transfer learning"" OR ""cross-channel""
-   OR ""classification"" OR ""predictive model""
-   OR ""ensemble learning"")
-  AND
-  (""video popularity"" OR ""view prediction""
-   OR ""view count"" OR ""viewership""
-   OR ""popularity forecasting""
-   OR ""video performance"")
-) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4415756829; type article; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): không có abstract (cả CSV lẫn OpenAlex) → Unsure theo protocol; tiêu đề đánh giá video y khoa (đề xuất EXCLUDE IC-I nếu xác nhận)"
 VTD-OA-0055,OpenAlex,Instant versus Sustained Diffusion of YouTube Videos: A Multimodal Analysis of Content Characteristics,Haihao Guo; Seethu Seetharaman,2025,SSRN Electronic Journal,10.2139/ssrn.5492026,https://doi.org/10.2139/ssrn.5492026,,search,"get works with (
   (""YouTube"" OR ""YouNiverse"")
   AND
@@ -376,19 +324,6 @@ VTD-OA-0059,OpenAlex,YOUTUBE CHANNEL CONTENT PERFORMANCE ANALYTICS AND AUDIENCE 
    OR ""popularity forecasting""
    OR ""video performance"")
 ) in the title or abstract",2026-12-19,,Unsure,IC-P; IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7217976161; type article; lang en; PL 8bdfb1c OA-0072 | V1 (Bách, 21/12): Có đề cập predictive modeling trong phân tích hiệu suất kênh YouTube nhưng chưa xác định rõ biến đích dự đoán và phương pháp đánh giá ngoài tập huấn luyện."
-VTD-OA-0060,OpenAlex,Digital health misinformation in low back pain youtube content: a cross-sectional analysis using the digital harm score,Vinit Kumar Singh; Gaurav Gupta; Shubham Jain; Pankaj Suresh Pattanshetti; Saurabh Gupta; Arjab Ajay Singh,2026,European Spine Journal,10.1007/s00586-026-10533-y,https://doi.org/10.1007/s00586-026-10533-y,,search,"get works with (
-  (""YouTube"" OR ""YouNiverse"")
-  AND
-  (""machine learning"" OR ""supervised learning""
-   OR ""transfer learning"" OR ""cross-channel""
-   OR ""classification"" OR ""predictive model""
-   OR ""ensemble learning"")
-  AND
-  (""video popularity"" OR ""view prediction""
-   OR ""view count"" OR ""viewership""
-   OR ""popularity forecasting""
-   OR ""video performance"")
-) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7242536094; type article; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): không có abstract (cả CSV lẫn OpenAlex) → Unsure theo protocol; tiêu đề đánh giá thông tin sai lệch y khoa (đề xuất EXCLUDE IC-I nếu xác nhận)"
 VTD-OA-0061,OpenAlex,A High-Frequency Snapshot Dataset and Benchmark for Early Prediction of YouTube Shorts Virality,Minh-Tri Truong; Hung-Nghiep Tran,2026,Communications in computer and information science,10.1007/978-981-92-8104-6_43,https://doi.org/10.1007/978-981-92-8104-6_43,,search,"get works with (
   (""YouTube"" OR ""YouNiverse"")
   AND
@@ -402,19 +337,6 @@ VTD-OA-0061,OpenAlex,A High-Frequency Snapshot Dataset and Benchmark for Early P
    OR ""popularity forecasting""
    OR ""video performance"")
 ) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7238855377; type conference-paper; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): không có abstract (cả CSV lẫn OpenAlex) → Unsure theo protocol; tiêu đề về benchmark dự đoán sớm độ viral YouTube Shorts (khả năng liên quan)"
-VTD-OA-0062,OpenAlex,Quantifying digital health misinformation in knee osteoarthritis: A cross-sectional analysis of YouTube content,Vinit Kumar Singh; Gaurav Gupta; Himanshu Bajpai; Prachi Rawat; Akshay Ramesh Gupta; Sunil Kumar Dhanger,2026,Journal of Clinical Orthopaedics and Trauma,10.1016/j.jcot.2026.103447,https://doi.org/10.1016/j.jcot.2026.103447,,search,"get works with (
-  (""YouTube"" OR ""YouNiverse"")
-  AND
-  (""machine learning"" OR ""supervised learning""
-   OR ""transfer learning"" OR ""cross-channel""
-   OR ""classification"" OR ""predictive model""
-   OR ""ensemble learning"")
-  AND
-  (""video popularity"" OR ""view prediction""
-   OR ""view count"" OR ""viewership""
-   OR ""popularity forecasting""
-   OR ""video performance"")
-) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7154496636; type article; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): không có abstract (cả CSV lẫn OpenAlex) → Unsure theo protocol; tiêu đề đánh giá thông tin sai lệch y khoa (đề xuất EXCLUDE IC-I nếu xác nhận)"
 VTD-OA-0071,OpenAlex,"Quality, reliability, and educational value of youtube videos on pediatric anesthesia: a cross-sectional study using quantile regression forest analysis",Sibel Önen Özdemir; Gökçe Çiçek Dal,2026,BMC Anesthesiology,10.1186/s12871-026-04428-0,https://doi.org/10.1186/s12871-026-04428-0,"Pediatric anesthesia requires particular care because of physiological and psychosocial differences, making accurate information essential for patients and parents. Although YouTube is widely used as an information source, the quality, reliability, and completeness of its content remain uncertain. We evaluated the quality, reliability, and educational value of YouTube videos on pediatric anesthesia and identified characteristics associated with popularity. This cross-sectional analysis included 120 eligible English-language YouTube videos exceeding 5,000 views, retrieved using predefined academic and parent-focused search terms. Two independent reviewers assessed videos using the Global Quality Scale (GQS), modified DISCERN (mDISCERN), and JAMA criteria. Popularity was measured using the Video Power Index (VPI). Analyses included non-parametric tests and Spearman correlation. A machine learning–based Quantile Regression Forest examined predictive patterns across popularity levels. Sensitivity analysis compared VPI with the dislike-independent daily view ratio. Overall, 66.7% of videos were classified as high quality (median GQS: 4 [3–5]). Median mDISCERN and JAMA scores were 3 (1–4) and 2 (2–3), respectively. Inter-rater agreement was excellent across all three instruments (ICC: 0.902–0.932). Critical topics such as complications (46.7%), postoperative recovery (37.5%), pain management (40.8%), and neurotoxicity (6.7%) were insufficiently addressed, and only 35.8% of videos used language understandable to the public. Video popularity showed weak-to-moderate negative correlations with quality and reliability scores (GQS: r = − 0.239; mDISCERN: r = − 0.387; JAMA: r = − 0.490; p < 0.01). Videos covering risks, complications, and pain management had significantly higher quality and reliability scores ( p < 0.001), whereas videos addressing risks and complications had lower VPI values. VPI was almost perfectly correlated with the daily view ratio (Spearman’s ρ = 0.999, p < 0.001). In the QRF analysis, video duration at τ = 0.75 and mDISCERN at τ = 0.90 showed the highest permutation importance. Although YouTube videos on pediatric anesthesia often achieve moderate-to-high scores on general quality measures, their content remains incomplete and unbalanced. Popularity should not be regarded as an indicator of educational quality or reliability. The limited coverage of complications, postoperative care, and patient-oriented explanations highlights an important gap in patient education. Healthcare professionals and academic institutions should contribute to accessible, balanced, and guideline-informed content, while viewers should use these videos as supplements rather than substitutes for professional counseling. Not applicable.",search,"get works with (
   (""YouTube"" OR ""YouNiverse"")
   AND
@@ -454,19 +376,6 @@ VTD-OA-0076,OpenAlex,View Count of Online Videos Prediction Using Clustering Vie
    OR ""popularity forecasting""
    OR ""video performance"")
 ) in the title or abstract",2026-12-19,,INCLUDE,,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W3082237945; type conference-paper; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): Dự đoán lượt xem bằng phân cụm mẫu lượt xem + hồi quy đa biến; trùng SB-0049 (F7NML) của Kiệt"
-VTD-OA-0077,OpenAlex,Empirical Analysis of Supervised Machine Learning Techniques for Cyberbullying Detection,Akshi Kumar; Shashwat Nayak; Navya Chandra,2018,Lecture notes in networks and systems,10.1007/978-981-13-2354-6_24,https://doi.org/10.1007/978-981-13-2354-6_24,,search,"get works with (
-  (""YouTube"" OR ""YouNiverse"")
-  AND
-  (""machine learning"" OR ""supervised learning""
-   OR ""transfer learning"" OR ""cross-channel""
-   OR ""classification"" OR ""predictive model""
-   OR ""ensemble learning"")
-  AND
-  (""video popularity"" OR ""view prediction""
-   OR ""view count"" OR ""viewership""
-   OR ""popularity forecasting""
-   OR ""video performance"")
-) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W2901379048; type book-chapter; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): không có abstract (cả CSV lẫn OpenAlex) → Unsure theo protocol; tiêu đề về phát hiện bắt nạt mạng (đề xuất EXCLUDE IC-I nếu xác nhận)"
 VTD-OA-0078,OpenAlex,Maximizing video popularity prediction: A holistic approach utilizing metadata and thumbnail analysis,Heba Al-Mamouri; Wadhah R. Baiee,2024,AIP conference proceedings,10.1063/5.0209439,https://doi.org/10.1063/5.0209439,"Online social media platforms such as YouTube have grown in popularity in recent years, providing as critical routes for content creators, advertisers, and platform administrators to access a large worldwide audience. Accurate video popularity prediction is critical for improving content strategy, increasing user engagement, and increasing video visibility. This study intends to improve video popularity prediction accuracy by presenting a fresh methodology that goes beyond traditional analysis. To construct a more effective prediction model, the suggested method combines examining metadata, such as title, description, and channel title, with thumbnail analysis. The project aims to dramatically increase prediction accuracy by extracting relevant information from both metadata and thumbnails. To do this, multiple classification techniques, including Support Vector Machine, Gradient Boosting, Random Forest, Extreme Gradient Boosting, and K-Nearest Neighbors, were used to train and forecast the model. Notably, when it came to feature extraction, the Gradient Boosting and Random Forest algorithms achieved amazing accuracy of 97% when using all extracted and original data, and 82% and 92% when using only extracted features. In comparison, previous studies employing simply extracted features obtained only 74% accuracy. These findings demonstrate the potential benefit of integrating metadata and thumbnail data research to get insights into the elements that drive video popularity and lead to more accurate predictions.",search,"get works with (
   (""YouTube"" OR ""YouNiverse"")
   AND
@@ -519,16 +428,3 @@ VTD-OA-0085,OpenAlex,A Framework to Predict the Quality of a Video for Popularit
    OR ""popularity forecasting""
    OR ""video performance"")
 ) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4411633223; type article; lang en; PL 8bdfb1c OA-0090 | V1 (Kiệt, soạn cùng Claude, 25/12): Khung phân lớp độ phổ biến kết hợp cảm xúc bình luận (Pakistan); cần xem nhãn có phải lượt xem không; trùng OA-0090 của Kiệt"
-VTD-OA-0086,OpenAlex,CHARACTERIZATION OF UNPLANNED HOSPITAL VISITS AFTER EGD AND COLONOSCOPY IN MARYLAND,Vorada Sakulsaengprapha; Samara B. Rifkin; Simon C. Mathews,2020,Gastroenterology,10.1016/s0016-5085(20)33762-8,https://doi.org/10.1016/s0016-5085(20)33762-8,,search,"get works with (
-  (""YouTube"" OR ""YouNiverse"")
-  AND
-  (""machine learning"" OR ""supervised learning""
-   OR ""transfer learning"" OR ""cross-channel""
-   OR ""classification"" OR ""predictive model""
-   OR ""ensemble learning"")
-  AND
-  (""video popularity"" OR ""view prediction""
-   OR ""view count"" OR ""viewership""
-   OR ""popularity forecasting""
-   OR ""video performance"")
-) in the title or abstract",2026-12-19,,Unsure,IC-P,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W3027063204; type conference-abstract; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): không có abstract (cả CSV lẫn OpenAlex) → Unsure theo protocol; tiêu đề về lần khám sau nội soi, có vẻ không liên quan YouTube (đề xuất EXCLUDE IC-P nếu xác nhận)"
