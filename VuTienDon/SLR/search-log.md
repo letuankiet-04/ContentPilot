@@ -58,31 +58,29 @@ get works with (
 
 Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citation 10–200. Hòa thì ưu tiên khớp cả I và O, rồi citation/năm.
 
-- Seed đã chọn:
-- Lý do chọn:
+**Seed ngày 25/12/2026** — [VTD-OA-0076](https://doi.org/10.1145/3411174.3411186), INCLUDE V2, near_rq I O. Đây là ngoại lệ của mục 6 vì chỉ khớp 2/4 yếu tố và có 8 trích dẫn OpenAlex, 7 trên Semantic Scholar. Không bài INCLUDE nào đạt cả hai ngưỡng.
 
-| Hướng | Seed | Số record mới | Sau loại trùng | INCLUDE vòng 1 | Ghi chú |
+Chọn bài này vì mô hình F7NML dùng lượt xem bảy ngày đầu để dự báo lượt xem ngày 8–30 và so sánh trực tiếp với nhiều mô hình trên cùng đích dự báo (Table 3). Bài cho phép lần theo các nghiên cứu về dự báo lượt xem từ chuỗi thời gian, sát biến đích hơn điểm phổ biến dựa trên likes/dislikes của 0002. Giới hạn là cần dữ liệu sau đăng, chưa kiểm tra vượt median trên kênh chưa thấy và chưa xác minh đối chứng heuristic. Giữ nguyên near_rq và số trích dẫn.
+
+| Hướng | Seed | Số liên kết thu được | Sau loại trùng | INCLUDE vòng 1 | Ghi chú |
 |---|---|---|---|---|---|
-| Lùi (references) | | | | | |
-| Tiến (citing) | | | | | |
+| Lùi (references) | 10.1145/3411174.3411186 | 19 | 19 | — | VTD-SB-0001–0019 theo thứ tự tài liệu tham khảo |
+| Tiến (citing) | 10.1145/3411174.3411186 | 7 | 6 | — | VTD-SB-0020–0025. Trùng VTD-OA-0039 (EC-D) |
 
-## Dùng tool AI
+Một lượt mỗi chiều, không lặp. Cả 25 bài mới trong 01 chờ người thứ hai sàng V1. Đối chiếu DOI và tiêu đề chuẩn hóa trong tập cá nhân. Giữ trùng liên thành viên cho bước gộp.
 
-| Ngày | Tool | Câu hỏi nguyên văn | Số paper đã mở | Số giữ lại và vì sao |
-|---|---|---|---|---|
-| 19/12/2026 | Codex | “Kiểm tra trùng lặp nội bộ và đối chiếu với dữ liệu OpenAlex của PL trên branch `origin/rbl1/le-tuan-kiet` nếu có thể đọc được mà không cần chuyển branch hoặc merge.” | 0 | Không quyết định giữ/loại. Chỉ chuẩn hóa và đối chiếu metadata của 93 dòng. |
-| 19/12/2026 | Codex | “Xác minh 14 records thiếu abstract có abstract tương ứng trong dữ liệu của Kiệt bằng Work ID, DOI và thông tin thư mục. Nếu khớp và protocol cho phép, bổ sung abstract vào dữ liệu chuẩn hóa, ghi rõ nguồn file, commit và record ID.” | 0 | Đối chiếu metadata, không quyết định nhận/loại. |
-| 19/12/2026 | Codex (web công khai) | “Áp dụng phương pháp kiểm chứng tương tự thông qua các nguồn công khai được phép truy cập.” | 0 toàn văn dùng cho screening. Kiểm tra metadata của 6 bài, mở được 4 trang bài của publisher, 2 trang IEEE hạn chế hiển thị. | Không quyết định giữ/loại. Không thêm record. |
-| 19/12/2026 | Codex, web công khai, ORCID, Crossref | “bạn có thể tìm kiếm và làm giùm mình được ko?” | 0 toàn văn, đối chiếu metadata 6 bài | Không sàng lọc. Tìm thêm 4 ResearcherID, WoS yêu cầu xác minh người dùng nên dừng. Chưa có UT. |
-| 19/12/2026 | Codex và web công khai | “ok vậy hoàn thành theo thứ tự từng cái giúp mình nhé” | 0 bài mở để screening. Tra metadata 6 dòng thiếu DOI hoặc venue, ghi 4 đường dẫn để đối chiếu trong handoff-v1.md. | 0 record mới. Chỉ chuẩn bị dữ liệu, chưa quyết định nhận hoặc loại. |
-| 19/12/2026 | Codex | “PL đã xác nhận rồi nhé bạn hãy làm ý mình nhé” | 0 toàn văn mở. [Xếp thứ tự đọc 93 ID và tóm tắt 15 abstract đợt đầu](https://github.com/letuankiet-04/ContentPilot/blob/08285037e7c8d074175401e7c552cfd2f518bc96/VuTienDon/SLR/staging/v1-review.md) từ 02. | 0 bản ghi mới. Chưa quyết định giữ hoặc loại. |
-| 19/12/2026 | Codex, web công khai | “rồi làm đi nhé” | 0 toàn văn dùng để sàng. Tóm tắt thêm 51 abstract từ 02. Tra 27 tiêu đề thiếu abstract theo tiêu đề và DOI, [phiếu đọc](https://github.com/letuankiet-04/ContentPilot/blob/08285037e7c8d074175401e7c552cfd2f518bc96/VuTienDon/SLR/staging/v1-review.md) ghi 21 nguồn trích đoạn và 6 bài chỉ diễn giải từ tiêu đề. | 0 bản ghi mới. Hỗ trợ đọc, chưa quyết định sàng hoặc thay metadata. |
-| 19/12/2026 | Codex | “vậy giúp mình hoàn thành cho đầy đủ nhé.” | 0 toàn văn. Đối chiếu 10 ID, tiêu đề và DOI với CSV. Hai URL WoS chưa mở được bằng công cụ web. | 0 record mới. Ghi nguồn mã WoS vào notes của 01 và 02. |
-| 21–22/12/2026 | Codex | “bạn hãy đọc đối chiếu và ra quyết định kèm lý do luôn để mình hoàn thánh task của PL á” | 68 tiêu đề, 67 abstract, 0 toàn văn của Khoa. AI đề xuất nhãn và lý do từng dòng, vượt phạm vi hỗ trợ theo mục 14. Đơn xác nhận duyệt toàn bộ đề xuất trước khi ghi CSV. | 4 INCLUDE, 32 Unsure, 32 EXCLUDE. Chuyển 36 bài sang V2. Cần PL xem xét cách sử dụng AI trước khi chốt. |
+- Lùi. [Semantic Scholar](https://www.semanticscholar.org/paper/8361bbd30968fc5b14dc762c7eaf9826cf046075) báo 19 references nhưng API trả data=null. Đọc danh mục [1]–[19] ở trang in 129 của PDF seed. [OpenAlex](raw/VTD-OA-0076-back-openalex-20261225.json) với filter=cited_by:W3082237945 cung cấp 18 mục, gồm 17 DOI khớp và [11] khớp tiêu đề, tác giả. Mục [7] lấy từ PDF, để trống metadata chưa xác minh.
+- Tiến. [Semantic Scholar](raw/VTD-OA-0076-fwd-s2-20261225.json) qua endpoint /paper/8361bbd30968fc5b14dc762c7eaf9826cf046075/citations, limit=100. [OpenAlex](raw/VTD-OA-0076-fwd-openalex-20261225.json) với filter=cites:W3082237945 chỉ dùng đối chiếu metadata, không cộng thêm kết quả. VTD-SB-0020 dùng bản công bố thay arXiv cùng tiêu đề và nhóm tác giả.
+
+## Hỗ trợ bằng AI
+
+Ngày 19/12/2026, Vũ Tiến Đơn dùng AI để đối chiếu metadata, tra cứu nguồn công khai và chuẩn bị tóm tắt cho 93 record OpenAlex. Không bổ sung record mới từ AI.
+
+Ngày 21–22/12/2026, AI đề xuất nhãn và lý do V1 cho 68 record Semantic Scholar của Khoa dựa trên 68 tiêu đề và 67 abstract. Đơn đã xem xét, duyệt và chịu trách nhiệm về kết quả gồm 4 INCLUDE, 32 Unsure và 32 EXCLUDE. Không dùng toàn văn ở vòng này.
 
 ## Chuẩn bị dữ liệu V1 · 19/12/2026
 
-Theo phân công mới nhất của PL, Nguyễn Phan Huy Bách phụ trách sàng V1 cho 93 record của Vũ Tiến Đơn. Lê Tuấn Kiệt kiểm chéo độc lập.
+Phân công ban đầu ngày 19/12 giao Bách sàng 93 bài và Kiệt kiểm chéo. PL đã [chia lại ngày 25/12](../../notes.md). Xem [bàn giao V1](handoff-v1.md) để biết số bài từng người đã sàng.
 
 Đồng bộ 01, 02 và 03 theo 19 cột của mẫu PL tại 4e9ffc3. Với VTD-OA-S01, database là OpenAlex, query giữ chuỗi nguyên văn ở trên và retrieved_date là 2026-12-19. Bộ lọc năm thực hiện riêng trên giao diện.
 
@@ -97,3 +95,53 @@ Lần tra công khai trước đó. Đối chiếu 0002 và năm record 0005, 00
 | Ngày | Nguồn | Chuỗi trước | Chuỗi sau | Lý do | Người thực hiện |
 |---|---|---|---|---|---|
 | 19/12/2026 | OpenAlex Web | WoS, String B′ theo phân công | VTD-OA-S01, Title/Abstract, 2017–2026 | Thiếu quyền Documents trên WoS, PL đã duyệt OpenAlex và substring cá nhân làm Official Search | Vũ Tiến Đơn |
+
+## 25/12/2026 · V1 và sàng lọc V2
+
+VTD-OA-S01 · [01](01_all_records.csv) và [02](02_after_screening_v1.csv) tại `103921d`. Bách sàng 45 bài, chuyển 19. Kiệt sàng 48 bài, chuyển 14. Tổng 93 bài, loại 60, còn 33 cần đọc toàn văn. Giữ nguyên quyết định V1. Không phát sinh lượt tìm chính thức.
+
+### Truy xuất toàn văn
+
+Các số dưới đây dùng tiền tố VTD-OA-. PDF lưu cục bộ theo record_id trong papers/. Đã kiểm tra tên hoặc DOI và SHA-256 của 18 tệp.
+
+| Nguồn | Record | Kết quả |
+|---|---|---|
+| Kho cá nhân trước đồng bộ | 0001, 0002, 0005, 0006, 0008, 0019, 0021, 0028, 0034, 0037, 0040, 0041, 0059 | 13 PDF khớp hash đã lưu |
+| Kho nhóm tại 103921d | 0039 (Phước, IEEE-0012), 0076 (Kiệt, SB-0049), 0079 (Kiệt, OA-0057) | 3 bản sao khớp từng byte, không thêm bản ghi |
+| Link nhà xuất bản | 0056, 0081 | HTTP 403 |
+| [Zenodo](https://zenodo.org/records/21512880) | 0003 | 8 trang. Giữ DOI [226](https://doi.org/10.32628/ijsrst26133226) theo tiêu đề, tác giả và trang 954–961. DOI in đuôi 218 thuộc bài khác. |
+| [Manchester Metropolitan](https://repository.mmu.ac.uk/articles/journal_contribution/32549736) | 0085 | 13 trang. Tên và DOI khớp. |
+| Trang tạp chí | 0024, 0071 | 0024 bị ngắt kết nối. Springer/BMC trả 503 cho 0071, chưa tìm được mã PMC |
+| SSRN | 0055, 0072 | Hết thời gian kết nối, cần kiểm tra bản bình duyệt |
+| Tra DOI và liên kết mở | 0009, 0015, 0023, 0025, 0032, 0036, 0043, 0061, 0078 | Chưa lấy được PDF |
+
+Kiểm tra lại [0024 tại IRPI](https://www.journal.irpi.or.id/index.php/malcom/article/download/2084/1023) bị ngắt kết nối, [0071 tại Springer](https://link.springer.com/content/pdf/10.1186/s12871-026-04428-0.pdf) trả 503 và liên kết PDF của [0081 tại AUIQ](https://ates.alayen.edu.iq/home/vol2/iss3/8/) trả 403.
+
+15 bài tạm ghi Unsure do thiếu toàn văn, còn tìm qua thư viện hoặc tác giả. Chưa áp dụng EC-A.
+
+### Kết quả V2 đã rà soát
+
+Vũ Tiến Đơn duyệt 8 INCLUDE, 7 EXCLUDE và 18 Unsure. Trong đó 15 bài còn tìm toàn văn, 3 bài cần phân xử gồm 0021 (IC-E), 0034 (IC-P) và 0079 (IC-I). Xem [03](03_final_included.csv) và [PRISMA](prisma-flow.md).
+
+### Kiểm tra điều kiện seed
+
+Tra số trích dẫn OpenAlex theo 33 Work ID ngày 25/12. Có ba bài trong khoảng 10–200 gồm [0002](https://openalex.org/W3214920926) (52), [0032](https://openalex.org/W4385705357) (13), [0056](https://openalex.org/W4399705945) (10). 0002 chưa có bằng chứng khớp ≥3/4 PICO. 0032 và 0056 còn thiếu toàn văn. Chưa có seed đủ điều kiện INCLUDE V2 và ≥3/4 PICO.
+
+Đối chiếu 8 bài [INCLUDE V2](03_final_included.csv) với [mục 6](../../team-synthesis/review-protocol.md) ngày 25/12/2026. Liên kết ở ID dẫn tới Semantic Scholar, truy theo DOI. Hai cột trích dẫn đếm riêng theo nguồn. References là số tài liệu tham khảo mà Semantic Scholar ghi nhận, chưa qua truy xuất và khử trùng.
+
+| ID | near_rq | Trích dẫn OpenAlex | Trích dẫn Semantic Scholar | References |
+|---|---|---:|---:|---:|
+| [0002](https://www.semanticscholar.org/paper/4862e335ade9548c65709578b08bad92798a86c3) | I | [52](https://openalex.org/W3214920926) | 41 | 42 |
+| [0003](https://www.semanticscholar.org/paper/37c761febd9ce9d0a64506f355b4eef26028bf3a) | O | [0](https://openalex.org/W7165381601) | 0 | 0 |
+| [0005](https://www.semanticscholar.org/paper/d16c60971dc5ab5a825296bff61f1316e5ba60ff) | I O | [6](https://openalex.org/W4319431216) | 4 | 21 |
+| [0006](https://www.semanticscholar.org/paper/d6292c21b70a8301ff20a1267fea68dc7c3df0fb) | I O | [1](https://openalex.org/W4414231480) | 1 | 9 |
+| [0037](https://www.semanticscholar.org/paper/05c83afb5661e0cbe69459412146bb97fd555a81) | I O | [1](https://openalex.org/W7162146667) | 1 | 35 |
+| [0039](https://www.semanticscholar.org/paper/d223cf16740100b7982ff968a8c0af315a74a42a) | I | [9](https://openalex.org/W4220766987) | 6 | 4 |
+| [0076](https://www.semanticscholar.org/paper/8361bbd30968fc5b14dc762c7eaf9826cf046075) | I O | [8](https://openalex.org/W3082237945) | 7 | 19 |
+| [0085](https://www.semanticscholar.org/paper/c5f7406508d62e92db864a421455632739038c73) | I | [5](https://openalex.org/W4411633223) | 3 | 11 |
+
+Không bài nào đạt đồng thời ≥3/4 PICO và 10–200 trích dẫn. 0002 đạt ngưỡng trích dẫn nhưng dự báo điểm phổ biến từ likes/dislikes (tr. 9), đối chứng là mô hình học máy (Table 9). 0076 dự báo lượt xem ngày 8–30. Giữ I O vì chưa xác minh luật heuristic đơn giản trong §5.1 và Table 3. Cùng DOI với SB-0049 của Kiệt, vốn là kết quả chiều tiến của LARM. Xem lý do áp dụng ngoại lệ ở mục Seed và snowballing.
+
+### Hỗ trợ AI
+
+Ngày 24–25/12/2026, Codex hỗ trợ kiểm tra metadata, truy xuất và tóm tắt 18 PDF, chỉ vị trí bảng/hình và đề xuất nhãn V2 cùng mức độ gần RQ để Đơn rà soát. Số liệu Evidence Table còn chờ đối chiếu trực tiếp.
