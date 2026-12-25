@@ -118,6 +118,51 @@ Full text còn thiếu (chưa ghi EC-A vì chưa thử đủ các cách):
 - Thêm query và retrieved_date cho 15 dòng snowball (IEEE-SB-0001..0015). screen_v1 của 15 dòng này để Khoa sàng.
 - Soạn evidence-table.md cho 13 bài INCLUDE từ PDF trong papers/ (Kiệt, soạn cùng Claude). Phước cần đối chiếu các ô ghi "chưa trích được số".
 
+## Đối chiếu evidence table (2026-12-25)
+
+- Phạm vi: hai ô ghi "chưa trích được số" (IEEE-0024, IEEE-0039) và hai dòng cũng còn để ngỏ số (IEEE-0012 ghi "cần đối chiếu cột Table I", IEEE-0030 chỉ ghi "MAPE theo mô hình ở Table II–III").
+- Trạng thái: Claude Code đọc bảng trong PDF và ghi vào evidence-table.md, chờ Đặng Hồng Phước xác nhận.
+
+| record_id | Trước | Sau | Chỗ cần xem trong PDF |
+|---|---|---|---|
+| IEEE-0024 | "MAPE < 5%", không có số từng mô hình | MAPE train và test của 5 mô hình | Trang 7, Table VI (bảng là hình vẽ nên pdftotext không đọc được) |
+| IEEE-0039 | Không có số; dataset N/A | Accuracy, F1, AUC của 6 mô hình; dataset là USvideos.csv, bài không báo số video | Trang 4, Table II; trang 3, mục III.1 |
+| IEEE-0012 | "ROC AUC tới 91.12%" | 91.12% là accuracy 10-fold CV; ROC AUC của RF là 89.69% | Trang 4, Table I |
+| IEEE-0030 | "11 mô hình, Gradient Boost accuracy 79.7%", 2 tập A/B | 5 mô hình, 3 tập A/B/C, RF tốt nhất. Con số 79.7% và 11 mô hình là của một bài khác được nhắc ở phần Introduction | Trang 5–6, Table II–IV; trang 2 (chỗ lấy nhầm) |
+
+- Số cần thận trọng khi dùng:
+  - IEEE-0039: confusion matrix ở Fig. 3 cho accuracy 0.75 (metadata-only) và 0.92 (Fusion + TCN), còn Table II ghi 0.83 và 0.93. Bài cũng nói nhãn trending nhị phân có sẵn trong USvideos.csv, nhưng hai mô tả công khai của file ([CMU](https://stat.cmu.edu/capstoneresearch/spring2022/315files_s22/team14.html), [cybertraining-dsc](https://cybertraining-dsc.github.io/report/fa20-523-327/project/project/)) không có cột này và cho biết file chỉ gồm video đã trending. Chưa mở file gốc để kiểm.
+  - IEEE-0024: công thức (1) không nhân 100 nhưng Table VI ghi %. Fig. 5 cho thấy mô hình dự đoán lượt xem gốc (trục 1e7), nên MAPE 1.055 có thể là tỉ lệ (105,5%) chứ không phải 1,055%. Đây là suy luận, bài không nói rõ.
+  - IEEE-0012: nhãn tính bằng likes/views trong khi likes và views đều là đặc trưng đầu vào. Table II (KNN) và Table IV (RF) giống hệt nhau, có F1 = 0.99 không khớp với precision 0.86 và recall 0.94.
+- Chín dòng còn lại: số ở cột Kết quả khớp PDF. Hai chỗ thiếu ở IEEE-0001 và IEEE-0026 đã bổ sung, xem mục dưới.
+
+### Thêm IEEE-SB-0009 và viết lại cột Hạn chế (2026-12-25)
+
+- Trạng thái: Claude Code ghi vào evidence-table.md theo yêu cầu của Đặng Hồng Phước, chờ Phước xác nhận.
+- Thêm dòng IEEE-SB-0009, bài INCLUDE duy nhất còn thiếu. Bảng nay đủ 14 dòng như 03_final_included.csv. Số lấy từ Table 7–10 trên trang web MDPI; PDF chưa có trong papers/.
+- Viết lại cột Hạn chế của 13 dòng cũ theo lời tác giả (hướng dẫn RBL-1, bước 9). Đã tìm trong toàn văn từng bài, không chỉ phần kết luận.
+  - Tác giả có nêu hạn chế hoặc giới hạn phạm vi (8 bài): IEEE-0005, 0011, 0012, 0024, 0026, 0033, 0039, IEEE-SB-0009.
+  - Tác giả không nêu, nên ghi hướng nghiên cứu tiếp (6 bài): IEEE-0001, 0004, 0015, 0016, 0022, 0030.
+- Nhận xét của người đọc (cách chia, rò rỉ, cỡ mẫu) chuyển từ cột Hạn chế sang phần trong ngoặc của cột Tin cậy. Mức tin cậy của 13 dòng cũ giữ nguyên.
+- Các chỗ bổ sung và sửa khác:
+
+| record_id | Trước | Sau | Chỗ cần xem trong PDF |
+|---|---|---|---|
+| IEEE-0001 | Thiếu mô hình GBR | GBR R² = 75.9% | Trang 4, Table 1 |
+| IEEE-0026 | Không ghi nguồn số; thiếu MAE và đối chứng FC-ANN | RMSE và MAE của 3 mô hình | Trang 7, Table 3 |
+| IEEE-0026 | "attention RNN" | Mạng attention không hồi quy (attention-based non-recursive neural network) | Trang 1 và trang 3 |
+| IEEE-0001, IEEE-0016 | Ghi là chia ngẫu nhiên | Bài không nêu cách chia: IEEE-0001 chỉ ghi "train-test split", IEEE-0016 chỉ ghi test 20% | Trang 4 của mỗi bài |
+
+- Số cần thận trọng khi dùng:
+  - IEEE-SB-0009, Avg-F1 ở Table 9 không cùng cách tính. Hai dòng FUSEPOP là trung bình cộng F1 của hai lớp; các bài khác gần với trung bình có trọng số theo cỡ lớp. Tính lại theo trung bình cộng thì AMPS là 0.680, không phải 0.812. Khi so với AMPS nên dùng F1 lớp phổ biến: 0.939 so với 0.486.
+  - IEEE-SB-0009, accuracy: 84.0% video thuộc lớp không phổ biến, nên luôn đoán lớp này đã được 0.840, cao hơn mọi bài trước trong Table 9 (0.712–0.797).
+  - IEEE-SB-0009, tập test: bài nói dùng 5-fold CV, nhưng confusion matrix ở Fig. 4 và Fig. 5 chỉ có 2,518 video (20% của 12,589) và khớp với Table 7, Table 8. Vậy số là của một tập test, không phải trung bình 5 fold.
+  - IEEE-0015: bài loại video ngoài khoảng 0.1–10 triệu view (trang 6), nên không có kết quả cho video dưới 100,000 view. Cần lưu ý vì P của RQ là kênh 10.000–100.000 người đăng ký.
+- Mức Tin cậy cần Phước quyết (protocol mục 9):
+  - IEEE-SB-0009: đề xuất Trung bình (3/4, không đạt câu thiết kế vì nghi rò rỉ và không tách theo kênh).
+  - IEEE-0012, IEEE-0030: đang ghi "Thấp–trung bình", không có trong thang Cao / Trung bình / Thấp. Chấm theo bốn câu thì mỗi bài được 2/4, tức Trung bình: đạt baseline (so giữa các mô hình, có đủ số) và metric; không đạt thiết kế (dùng likes, dislikes hoặc views sau đăng, không tách theo kênh) và dataset (không nêu thời gian thu, không công khai dữ liệu).
+  - IEEE-0011, IEEE-0015: đang ghi Cao (4/4), nhưng câu thiết kế có hỏi việc tránh rò rỉ theo kênh. IEEE-0015 chia ngẫu nhiên theo video; IEEE-0011 dùng 10-fold CV và không nói có tách theo kênh. Nếu tính chặt thì mỗi bài còn 3/4, tức Trung bình. Cần Kiệt (PL) chốt cách tính để cả nhóm chấm giống nhau.
+
 ## Seed và snowballing
 
 Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citation 10–200. Hòa thì ưu tiên khớp cả I và O, rồi citation/năm.
@@ -168,6 +213,8 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 | 2026-12-20 | Claude Code (Claude Opus 5.5) | Gửi ảnh hướng dẫn "Bước 6 · Lọc vòng 2 và ghi near_rq"; sau đó "đồng ý hết, ghi vào 02 và tạo 03" | 21 (trích chữ từ PDF trong SLR/papers/, đọc các đoạn về dữ liệu, phương pháp, kết quả; không đọc trọn từng bài) | Đề xuất giữ 14, loại 7 kèm lý do; Đặng Hồng Phước duyệt cả 21, sau đó loại thêm IEEE-0038 (còn 13). 4 bài EC-A do Đặng Hồng Phước quyết trước đó. |
 | 2026-12-20 | Claude Code (Claude Opus 5.5) | Gửi ảnh hướng dẫn "Bước 7 · Chọn seed và snowball một lượt"; "làm kỹ"; "tại sao lại chọn 15 làm seed"; "v chuyển nó sang include đi"; "xong bước 7 rồi đk"; gửi ảnh checklist Bước 7 | 15 (mức title/abstract, DOI đều mở được; chưa đọc full text). Lướt 43 tiêu đề (31 lùi, 12 tiến); đọc lại vài đoạn trong PDF của IEEE-0015 và IEEE-0012 | 15, thêm vào 01 để sàng vì tiêu đề nói về độ phổ biến, lượt xem hoặc tương tác. Bỏ 2 bài trùng; không thêm 26 mục (9 bài trước 2017, 17 mục ngoài chủ đề hoặc không phải paper). Đề xuất seed IEEE-0015. Nhận hay loại do người sàng vòng 1 quyết. |
 | 2026-12-24 | Claude Code (Claude Opus 5.6) | "Vòng 2 cho 10 bài snowball" | 6 (5 bài đọc các đoạn về dữ liệu, phương pháp, kết quả trong toàn văn: IEEE-SB-0001, 0002, 0004, 0005, 0009; 1 bài đọc abstract trên trang nhà xuất bản: IEEE-SB-0008). IEEE-SB-0003 quyết theo abstract có sẵn trong 01. | Đề xuất giữ 1 (IEEE-SB-0009, P I O), loại 6 theo EC-O(4) vì không có dữ liệu YouTube, để Unsure 3 bài chưa có full text. Chờ Đặng Hồng Phước duyệt. |
+| 2026-12-25 | Claude Code (Claude Opus 5.6) | "Đối chiếu các ô “chưa trích được số” trong evidence table" | 13 (bảng kết quả trong PDF của cả 13 bài ở evidence-table.md) | Không dùng để tìm hay sàng paper. Điền số cho IEEE-0024, IEEE-0039, sửa IEEE-0012, IEEE-0030, xem mục "Đối chiếu evidence table". Chờ Đặng Hồng Phước xác nhận. |
+| 2026-12-25 | Claude Code (Claude Opus 5.6) | "xong hết chưa"; "có, làm luôn đi" (trả lời câu hỏi có thêm dòng IEEE-SB-0009, viết lại cột Hạn chế, bổ sung IEEE-0001 và IEEE-0026 không) | 14 (PDF của 13 bài: đọc phần kết luận và hạn chế, tìm từ khóa về hạn chế trong toàn văn; IEEE-SB-0009: đọc các mục dữ liệu, phương pháp, kết quả, hạn chế trên web MDPI) | Không dùng để tìm hay sàng paper. Nội dung đã sửa: xem mục "Thêm IEEE-SB-0009 và viết lại cột Hạn chế". Chờ Đặng Hồng Phước xác nhận. |
 
 ## Lịch sử điều chỉnh
 
