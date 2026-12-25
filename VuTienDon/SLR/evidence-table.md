@@ -1,6 +1,18 @@
-# Evidence table
+# Evidence Table · Vũ Tiến Đơn
 
-Chỉ paper INCLUDE. Số liệu lấy từ Table/Figure, không chép abstract. Ô mà paper không báo số liệu thì ghi N/A (không đoán, không bịa số). Bảng không có ô N/A nào là dấu hiệu bịa số liệu.
+**Chờ nhóm xác nhận số liệu và kiểm chéo trước khi gộp.** Bảng đối chiếu 8 bài trong [03](03_final_included.csv) ngày 25/12/2026. Số trang tính từ trang đầu của PDF. Dấu chấm trong kết quả là dấu thập phân.
 
 | Paper (DOI/URL) | Tool/LLM | Dataset | Metric | Đối chứng | Kết quả (số, Table/Figure) | Code | Hạn chế | Gắn RQ (P/I/C/O) | Tin cậy |
 |---|---|---|---|---|---|---|---|---|---|
+| [VTD-OA-0002](https://doi.org/10.3390/electronics10232962) · tr. 14 | XGBoost tinh chỉnh | 5.000 video YouTube | Accuracy, F1 | XGBoost, cây quyết định | Table 9. Accuracy 88% so với 86% và 80%. F1 72% so với 63% và 63%. | N/A | §3.6 ghi hai cách chia không khớp. Chưa xác nhận tách kênh. | I | Trung bình (0011) |
+| [VTD-OA-0003](https://doi.org/10.32628/ijsrst26133226) · tr. 7 | RF–XGBoost–Trend | YouTube Data API, dự báo 7 ngày. Cỡ mẫu N/A | R², RMSE | XGBoost, RF | Table II. R² 0.962, RMSE 447. XGBoost 0.951 và 512, RF 0.943 và 588. | N/A | Chia 80/20. Chưa rõ quy mô, tách kênh. DOI in khác metadata. | O | Thấp (0010) |
+| [VTD-OA-0005](https://doi.org/10.1109/icacrs55517.2022.10029277) · tr. 4 | RFR, DTR, XGB, GBR | Kaggle trending, 575.728 dòng, 5 nước | R², RMSE | MLR | Table 1. RFR có R² 94.6, RMSE 1438052.691. MLR có R² 71.3, RMSE 3332695.446. Giữ thang R² gốc. | N/A | Chưa rõ tỷ lệ chia, trùng video giữa ngày và thời điểm đo tương tác. | I O | Trung bình (0011) |
+| [VTD-OA-0006](https://doi.org/10.1109/gem66882.2025.11155646) · tr. 3 | XGBoost | 34.129 video sau làm sạch, 370 kênh Đài Loan, 2024 | Accuracy, AUC | Gradient Boosting | Table V. XGBoost 0.99238 và 0.99978 so với 0.98550 và 0.99932. | N/A | Mốc 1 triệu views. avg_day_views có thể làm lộ nhãn. Chia 80/20. | I O | Trung bình (0110) |
+| [VTD-OA-0037](https://doi.org/10.3389/fhumd.2026.1814966) · tr. 8 | Random Forest | 895 phim ngắn Trung Quốc, 01/04–01/10/2025 | R² test, RMSE, MAE trên log views | OLS, MLP | Table 3. RF đạt R² 0.666, RMSE 1.889, MAE 1.471. R² của OLS 0.588 và MLP 0.603. | N/A | Chia ngẫu nhiên 80/20. Chưa thấy kiểm thử kênh mới riêng. | I O | Trung bình (0110) |
+| [VTD-OA-0039](https://doi.org/10.1109/confluence52989.2022.9734220) · tr. 4 | Random Forest | YouTube Entertainment, 1.577 video trước làm sạch | Accuracy, accuracy CV 10-fold, ROC AUC | Gradient Boosting | Table I. RF 87.3%, 91.12%, 89.69%. Gradient Boosting 89.41%, 88.60%, 85.98%. | N/A | Likes và views vừa tạo nhãn vừa làm đặc trưng. Phân biệt accuracy và accuracy CV. | I | Thấp (0010) |
+| [VTD-OA-0076](https://doi.org/10.1145/3411174.3411186) · tr. 6 | F7NML, k-means kết hợp DBSCAN | 10.234 video, dùng ngày 1–7 dự báo ngày 8–30 | MRSE ngày 30 | Multivariate Linear (ML), LARM | Table 3. MRSE 0.0304 so với 0.0459 và 0.0418. | N/A | Cần dữ liệu sau đăng. Đối chứng hồi quy chưa chứng minh khớp C. | I O | Trung bình (0011) |
+| [VTD-OA-0085](https://doi.org/10.1002/eng2.70250) · tr. 10 | XGBoost | PAK_VIDEOS, 15.531 video huấn luyện và 6.657 kiểm thử, 4 lớp | Accuracy, F1 | Random Forest | Table 2. XGBoost 84.3% và 84.1%, RF 83.6% và 83.4%. Xem thêm Table 3 tr. 11. | N/A | Văn bản ghi accuracy 83.4% khác bảng. Luật tạo nhãn chưa chứng minh khớp C. Chia phân tầng 70/30. | I | Trung bình (0110) |
+
+Tin cậy tạm tính theo mục 9 của [protocol](../../team-synthesis/review-protocol.md). Bốn chữ số lần lượt ứng với thiết kế, dữ liệu, đối chứng và metric. 1 là có căn cứ, 0 là chưa đủ căn cứ cộng điểm. N/A ở cột Code nghĩa là chưa tìm thấy liên kết mã nguồn của nghiên cứu trong PDF.
+
+Các ký hiệu P/I/C/O theo cột near_rq. Đối chứng giữa các mô hình học máy chưa đủ để xác nhận C. Không so sánh trực tiếp các điểm số giữa những bài dùng biến đích khác nhau.
