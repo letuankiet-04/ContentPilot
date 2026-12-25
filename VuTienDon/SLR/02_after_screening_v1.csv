@@ -1,1 +1,430 @@
-record_id,title,authors,year,venue,doi,url,abstract,source,seed,screen_v1,reason_v1,v2_decision,reason_v2,near_rq,notes
+record_id,database,title,authors,year,venue,doi,url,abstract,source,query,retrieved_date,seed,screen_v1,reason_v1,v2_decision,reason_v2,near_rq,notes
+VTD-OA-0001,OpenAlex,Statistical Analysis on the Correlation between YouTube Video Title Length and Viewership,Junghyun Kim,2026,Zenodo (CERN European Organization for Nuclear Research),10.5281/zenodo.18454192,https://doi.org/10.5281/zenodo.18454192,"This study investigates the statistical significance of video title length on YouTube viewership. Using a global dataset of trending videos ( after preprocessing), we analyzed the relationship between the number of characters in a title and the video's view count. Given the non-normality of the large-scale dataset, a Kruskal-Wallis test was conducted, followed by machine learning-based feature importance analyses using TabPFN and CatBoost. The statistical results (Kruskal-Wallis statistic=399.08, ) indicate differences across groups, but further feature importance analysis revealed that title length has a negligible impact on viewership compared to engagement metrics. Specifically, 'Likes' were identified as the predominant predictor of views, suggesting that the platform's recommendation algorithm heavily weights user engagement signals over metadata optimization such as title length.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7127076359; type article; lang en; PL 8bdfb1c OA-0060 | V1 (Bách, 21/12): Có sử dụng TabPFN và CatBoost để phân tích đặc trưng nhưng chưa rõ cách đánh giá khả năng dự đoán trên dữ liệu ngoài tập huấn luyện."
+VTD-OA-0002,OpenAlex,Optimizing Prediction of YouTube Video Popularity Using XGBoost,Meher UN Nisa; Danish Mahmood; Ghufran Ahmed; Suleman Khan; Mazin Abed Mohammed; Robertas Damaševičius,2021,Electronics,10.3390/electronics10232962,https://doi.org/10.3390/electronics10232962,"YouTube is a source of income for many people, and therefore a video’s popularity ultimately becomes the top priority for sustaining a steady income, provided that the popularity of videos remains the highest. Analysts and researchers use different algorithms and models to predict the maximum viewership of popular videos. This study predicts the popularity of such videos using the XGBoost model, considering features selection, fusion, min-max normalization and some precision parameters such as gamma, eta, learning_rate etc. The XGBoost gives 86% accuracy and 64% precision. Moreover, the Tuned XGboost also shows enhanced accuracy and precision. We have also analyzed the classification of unpopular videos for a comparison with our results. Finally, cross-validation methods are also used to evaluate certain combination of parameter’s values to validate our claims. Based on the obtained results, it can be said that our proposed models and techniques are very useful and can precisely and accurately predict the popularity of YouTube videos.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W3214920926; type article; lang en; WoS Full Record URL (Đơn 2026-12-19) WOS:000734565400001; SECONDARY_VERIFIED (OUCI) - chưa đối chiếu DOI trực tiếp trên WoS | V1 (Bách, 21/12): Có cross-validation khi tinh chỉnh siêu tham số nhưng chưa rõ quy trình đánh giá hiệu năng cuối cùng trên dữ liệu ngoài tập huấn luyện."
+VTD-OA-0003,OpenAlex,YouTube Video Performance Prediction System Using Machine Learning and YouTube Data API,Sohan S. Nagale; Rushali B. Chavan; Tejas V. Joshi,2026,International Journal of Scientific Research in Science and Technology,10.32628/ijsrst26133226,https://doi.org/10.32628/ijsrst26133226,"This paper presents an intelligent system designed to predict the performance of YouTube videos after publication. Most creators do not have a good way to determine how well their uploaded videos will perform because most of the tools available provide you with statistics of past performance but do not provide you with statistics of future performance that are reasonably accurate in order to assist these creators with estimating how their video or videos will do. The way this problem will be solved is by using the YouTube Data API to collect real-time data from YouTube in conjunction with using historical performance data from already uploaded videos so that the system will use machine learning to predict key performance indicators (KPI) such as views, likes, comments, virality score, and audience retention in the first seven days after being posted. The algorithms which will be used for predicting performance will be Random Forest and XGBoost. Also, trend analysis will be used to increase the accuracy of the data collected. Other techniques such as data pre-processing and feature engineering will be applied to improve the quality of the predicted performance. An interface has been developed using Flask to enable user interaction and visual representation of results from predicted performances. The performance of the algorithm proposed will be assessed based on the following performance indicators: MAE, RMSE, MAPE and R². Results obtained from the experimental evaluation have shown that the hybrid ensemble model provides more stable performance and produces more accurate predictions as compared to any of the single machine learning models used in the hybrid ensemble algorithm. This proposed framework will be useful for digital marketing and for content creators on YouTube.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7165381601; type article; lang en; PL 8bdfb1c OA-0013 | V1 (Bách, 21/12): Có mô tả mô hình học máy và đánh giá thực nghiệm nhưng chưa rõ cách đánh giá trên dữ liệu ngoài tập huấn luyện."
+VTD-OA-0005,OpenAlex,Prediction of YouTube View Count using Supervised and Ensemble Machine Learning Techniques,P Manikandan; A. Manimuthu; Sharmila Rajam J; Sathya Narayana Sharma K,2022,"International Conference on Automation, Computing and Renewable Systems (ICACRS)",10.1109/icacrs55517.2022.10029277,https://doi.org/10.1109/icacrs55517.2022.10029277,"The social media platform named YouTube is an American based online video sharing and it is headquartered in California. It also provides various services to users such as watching and uploading their own videos through their laptop, mobile and PC’s. The goal of this research work is to analyze the YouTube view count for five different countries namely India, Britain, Russia, Canada and United states. The key goal is to investigate the view count of the video with influencing factors up on YouTube such as likes, dislikes, published date, trending date, Country, Category of the video and other ten variables. This has also indicated the relationship between dependent variable ""view count ""with all other independent variable by the regression analysis. This data analysis helps the users for better understand of their video, channel performance and reports in YouTube. Through the results of YouTube analysis, it is helpful for the users to identify the key metrics such as video content, duration of the video and liked or disliked. These metrics helps the users to make their video trending. The data is collected from the Kaggle repository, where the data will be updated on the daily basis. Various machine learning regression models such as Multiple Linear Regression (MLR), Random Forest Regressor (RFR), Decision Tree Regressor (DTR), XGBoost Regressor (XGB), Gradient Boost Regressor (GBR) has been used to predict the view count of the video. The results of each of these algorithms are noted and compared in order to determine which method is best suited for the view count prediction. The experimental results inferred that the Random Forest technique performs better than the other machine learning models.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4319431216; type conference-paper; lang en; PL 8bdfb1c OA-0007; abstract: 8bdfb1c:LeTuanKiet/SLR/raw_openalex_stringB_2026-12-18.csv OA-0007 | V1 (Bách, 21/12): Có so sánh các mô hình hồi quy nhưng chưa rõ cách đánh giá trên dữ liệu chưa dùng huấn luyện."
+VTD-OA-0006,OpenAlex,Predicting YouTube Video Popularity Using Machine Learning: A Comprehensive Analysis of Engagement Metrics,Shu-Chen Chang; Yu-Tai Chien,2025,"IEEE Gaming, Entertainment, and Media Conference (GEM)",10.1109/gem66882.2025.11155646,https://doi.org/10.1109/gem66882.2025.11155646,"With the widespread adoption of social media platforms, user-generated content dominates online activities, and YouTube, as the most widely used video-sharing platform, continues to expand its influence. This study collected 52,867 videos published in 2024 from 370 YouTube channels, retaining 34,129 videos after data cleaning for analysis. The research employed various machine learning models, including Adaptive Boosting, Decision Tree, KNN, Multi-Layer Perceptron, Quadratic Discriminant Analysis, Random Forest, and Extreme Gradient Boosting, to investigate the predictive power of factors such as average view count, average comment count, average like count, video length, and publication time on video popularity. Results showed that the Extreme Gradient Boosting model performed best with 99.24% accuracy, while average daily views, comment count, and time since publication emerged as key predictors of video popularity. This study provides practical recommendations for content creators and marketers, emphasizing the importance of sustained audience engagement and interaction in enhancing video visibility and success rate.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4414231480; type conference-paper; lang en; PL 8bdfb1c OA-0006; abstract: 8bdfb1c:LeTuanKiet/SLR/raw_openalex_stringB_2026-12-18.csv OA-0006 | V1 (Bách, 21/12): Có báo cáo accuracy nhưng chưa rõ cách chia tập huấn luyện và kiểm thử."
+VTD-OA-0008,OpenAlex,Data-Driven Intelligent Application for Youtube Video Popularity Analysis using Machine Learning and Statistics,Wenxi Gao; Ishmael Rico; Yu Sun,2021,,10.5121/csit.2021.110807,https://doi.org/10.5121/csit.2021.110807,"People now prefer to follow trends. Since the time is moving, people can only keep themselves from being left behind if they keep up with the pace of time. There are a lot of websites for people to explore the world, but websites for those who show the public something new are uncommon. This paper proposes an web application to help YouTuber with recommending trending video content because they sometimes have trouble in thinking of the video topic. Our method to solve the problem is basically in four steps: YouTube scraping, data processing, prediction by SVM and the webpage. Users input their thoughts on our web app and computer will scrap the trending page of YouTube and process the data to do prediction. We did some experiments by using different data, and got the accuracy evaluation of our method. The results show that our method is feasible so people can use it to get their own recommendation.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-P; IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W3174863573; type conference-paper; lang en; PL 8bdfb1c OA-0012 | V1 (Bách, 21/12): Chưa rõ SVM dự đoán độ phổ biến video hay phục vụ gợi ý chủ đề nội dung, chưa xác định cách đánh giá ngoài mẫu."
+VTD-OA-0009,OpenAlex,A Comparative Study of Machine Learning and Ensemble Methods for YouTube Video Popularity Prediction,Ananya Shetty; Asher Pinto; Rashmi P. Shetty; Mathew T. Mathew; Adarsh Rai,2026,International Conference on Artificial Intelligence and Data Engineering (AIDE),10.1109/aide69088.2026.11544851,https://doi.org/10.1109/aide69088.2026.11544851,"This paper presents a comparative study of machine learning and ensemble regression models for estimating YouTube video popularity using engagement-based features. For evaluation, a dataset of about 15,000 popular videos gathered from various nations is utilized. Mean Squared Error (MSE) and the coefficient of determination (R2) are used to systematically compare the performance of six regression models, such as Multi-Layer Perceptron (MLP), Extreme Gradient Boosting (XGBoost), Extreme Learning Machine (ELM), Gradient Boosting with Radial Basis Function (RBF), Linear Regression with RBF, and Support Vector Regression (SVR) with RBF and a Stacking Ensemble model. The Stacking Ensemble, which is built from the highest-performing regressors achieves a test-set R2score of 0.8305 with minimal computational overhead taking only 0.0314(s), however among the individual models XGBoost outperforms other models with a test-set R2score of 0.8298 and reduced computation period of 0.8197. The proposed stacking ensemble marginally outperformed the XGBoost model in predictive accuracy, achieving a 0.076% improvement in R2, while demonstrating a 96.17% reduction in computation time, this highlights its superior efficiency for real-time deployment.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,INCLUDE,,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7163655195; type conference-paper; lang en; PL 8bdfb1c OA-0001; abstract: 8bdfb1c:LeTuanKiet/SLR/raw_openalex_stringB_2026-12-18.csv OA-0001 | V1 (Bách, 21/12): Dự đoán độ phổ biến video YouTube bằng mô hình hồi quy và học tổ hợp, có báo cáo R² trên tập kiểm thử."
+VTD-OA-0015,OpenAlex,Youtube Trending Videos: Boosting Machine Learning Results Using Exploratory Data Analysis,Sana Khanam; Safdar Tanweer; Syed Sibtain Khalid,2021,The Computer Journal,10.1093/comjnl/bxab142,https://doi.org/10.1093/comjnl/bxab142,,search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4213105758; type article; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): Phân tích dữ liệu trending + ML; abstract chưa rõ có dự đoán lượt xem/trending không"
+VTD-OA-0019,OpenAlex,Honey Badger Algorithm with Voting Ensemble Based Computational Linguistics Enabled YouTube Video Popularity Prediction,Mohammed Kadhim Obaid; Hanaa Ali Abed; Salima Baji Abdullah; Hassan Mohmmed Al-Jawahry; Aymen Mohammed; Ahmed R. Hassan,2023,International Conference on Engineering Technology and its Applications (IICETA),10.1109/iiceta57613.2023.10351441,https://doi.org/10.1109/iiceta57613.2023.10351441,"Computational linguistics dealing with or designing models for language for precise machine translation of language or looking at the ways that machine treats natural language, or the simulation of artificial intelligence. YouTube is an income source for several people, and so video's popularity eventually develops the high importance to sustaining a stable income, offered that the eminence of videos remains at the maximum. Researchers and analysts utilize distinct approaches and techniques for predicting the maximal viewers of famous videos. The significance of identifying the celebrity of online videos and predicting the achievement of videos or conversely is an undeniable detail. Researchers and analysts utilize distinct techniques and models for predicting the maximal viewers of famous videos. In this aspect, a new Honey Badger Algorithm with Voting Ensemble based Machine Learning (HBA-VEML) model for YouTube Video Popularity Prediction is proposed in this study. The goal of the presented HBA-VEML technique is the prediction of YouTube video popularity accurately and promptly. It encompasses a series of processes such as pre-processing, feature extraction, prediction, and parameter optimization. Initially, the HBA-VEML technique undergoes data pre-processing and feature extraction. Next, a voting ensemble classifier is derived using three machine learning (ML) models such as logistic regression (LR), Naïve Bayes (NB), and support vector machine (SVM). To enhance the classification outcomes, the HBA is utilized as parameter optimizer. The performance validation of HBA-VEML technique is assessed on YouTube dataset. An extensive set of comparison results demonstrate the enhanced outcomes of the HBA-VEML method over other recent approaches.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4390045428; type conference-paper; lang en; PL 8bdfb1c OA-0005; abstract: 8bdfb1c:LeTuanKiet/SLR/raw_openalex_stringB_2026-12-18.csv OA-0005 | V1 (Bách, 21/12): Có đề cập validation trên dữ liệu YouTube nhưng chưa rõ phương pháp đánh giá ngoài tập huấn luyện."
+VTD-OA-0021,OpenAlex,Quantifying the Dominant Role of Channel Audience in Predicting YouTube Success with Machine Learning,Nevita Cahaya Ramadani,2025,Journal of Digital Society,10.63913/jds.v1i4.10,https://doi.org/10.63913/jds.v1i4.10,"This study investigates the determinants of YouTube video virality by quantifying the relative influence of audience capital and metadata optimization using machine-learning techniques. Employing a quantitative, cross-sectional design, metadata from the top 100 YouTube music videos of 2025 was analyzed to predict video popularity, measured by view count. After data preprocessing and feature engineering, two supervised regression models, Multiple Linear Regression and Random Forest Regressor were trained and evaluated. The linear model performed poorly (R² = –0.0680; RMSE = 1.0970), indicating that linear assumptions failed to capture the complex relationships among features. In contrast, the Random Forest model achieved strong predictive performance (R² = 0.7157; RMSE = 0.5660; OOB = 0.7051) and provided interpretable feature-importance metrics. Results revealed that channel_follower_count overwhelmingly dominated all other predictors, accounting for over 80% of the total importance score, while metadata-related variables such as description_length, tag_count, and categories contributed marginally. These findings empirically support the thesis that a creator’s accumulated audience capital is the primary determinant of virality, reflecting the self-reinforcing dynamics of the digital attention economy. The study highlights the limitations of content-level optimization strategies and underscores the structural advantages enjoyed by established creators in algorithmic ecosystems. Implications extend to platform governance, creator strategy, and digital inequality, emphasizing the need for more transparent and equitable recommendation systems.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,INCLUDE,,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7123680013; type article; lang en; PL 8bdfb1c OA-0024 | V1 (Bách, 21/12): Dự đoán lượt xem của 100 video YouTube bằng các mô hình hồi quy có giám sát, có báo cáo đánh giá ngoài mẫu bằng OOB."
+VTD-OA-0023,OpenAlex,Machine Learning-Based Prediction of Video Views and Engagement Analysis on YouTube Channels,Sugiyatno; Yuli Praptomo Pamungkas Hari Sungkowo,2026,International Conference on Electronics Representation and Algorithm (ICERA),10.1109/icera72709.2026.11666734,https://doi.org/10.1109/icera72709.2026.11666734,"The increasing growth of digital content on YouTube has encouraged content creators to understand the factors that influence video viewership. Accurate prediction of video views can assist creators in evaluating content performance and developing more effective content strategies. This study aims to predict the number of YouTube video views using the Random Forest Regression algorithm based on performance metrics available in YouTube Analytics. The dataset used in this study was obtained from the YouTube channel Pepep Andromeda and consisted of variables including likes, comments, watch time, subscriber gains, impressions, and click-through rate (CTR), with views as the target variable. The data were divided into 80% training data and 20% testing data. The Random Forest Regression model was implemented using 100 decision trees and evaluated using Mean Absolute Error (MAE), Mean Squared Error (MSE), Root Mean Squared Error (RMSE), and the coefficient of determination (R2). The experimental results showed that the proposed model achieved an MAE of 933.50, an MSE of 4,402,409.42, an RMSE of 2,098.19, and an R2value of 0.9214. These results indicate that the model is capable of explaining approximately 92.14% of the variance in video view counts and provides a high level of predictive accuracy. Feature importance analysis revealed that subscriber gains (22.13%) and likes (22.00%) were the most influential factors in predicting video views, while CTR contributed the least (0.52%). The findings demonstrate that Random Forest Regression is an effective method for predicting YouTube video views and identifying the key factors affecting video performance.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,INCLUDE,,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7204766497; type conference-paper; lang en; PL 8bdfb1c OA-0010; abstract: 8bdfb1c:LeTuanKiet/SLR/raw_openalex_stringB_2026-12-18.csv OA-0010 | V1 (Bách, 21/12): Dự đoán lượt xem YouTube bằng Random Forest Regression, có chia tập huấn luyện và kiểm thử theo tỷ lệ 80/20."
+VTD-OA-0024,OpenAlex,Harnessing Machine Learning to Decode YouTube Subscriber Dynamics: Regression Predictive Models and Correlations,Sri Mulyati; Samidi Samidi,2025,MALCOM: Indonesian Journal of Machine Learning and Computer Science,10.57152/malcom.v5i3.2084,https://doi.org/10.57152/malcom.v5i3.2084,"YouTube has grown and become a digital media giant. Content creators continue to struggle with predicting subscriber growth. Due to viewers' changing interests and the vast amount of information, it is challenging to determine which factors most influence subscription behavior. Optimizing content strategy and ensuring channel growth need an understanding of these traits. This study uses linear regression models (LR), neural networks (NN), and Gaussian processes (GP) to predict YouTube subscribers and examine category correlations using video data from various topics. The study of correlation matrix analysis was performed with an absolute root mean square error (RMSE) of 26256351, and the NN prediction model outperformed the LR and GP models. The correlation matrix indicates a slight positive correlation of 0.067 among the YouTube categories. Specifically, the correlation coefficients for population, unemployment rate, and urban population are 0.080, -0.012, and 0.082, respectively. These findings suggest future research to create more intentional content and search for significant factors that increase viewership and marketing audience growth.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-P; IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4412948466; type article; lang en | V1 (Bách, 21/12): Nghiên cứu dự đoán số người đăng ký YouTube, cần làm rõ phạm vi biến đích theo IC-P và phương pháp đánh giá ngoài tập huấn luyện."
+VTD-OA-0025,OpenAlex,Popularity Prediction of Sinhala YouTube Videos,C.L. Gunawardana; K.D. Thamarasee,2024,International Conference on Information Technology Research (ICITR),10.1109/icitr64794.2024.10857802,https://doi.org/10.1109/icitr64794.2024.10857802,"YouTube, as a digital platform for sharing videos, has evolved into a powerful medium for content creators aiming to engage with a global audience. Among the Sinhala-speaking community, the platform's popularity has risen significantly, both among creators producing content in the Sinhala language and viewers consuming it. However, for content creators, the challenge of producing viral videos that resonate with their target audience persists. Identifying the factors that contribute to the popularity of a YouTube video remains complex, as several variables, such as the nature of the content, the timing of its release, and audience engagement, all play crucial roles. The objective of this project is to develop a machine learning model capable of predicting the popularity of Sinhala YouTube videos, providing valuable insights to marketers and content creators in the region. Recent studies on predicting YouTube video popularity have employed various machine learning (ML) techniques to examine temporal patterns, social interactions, and content quality as indicators of success.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4407129240; type conference-paper; lang en; PL 8bdfb1c OA-0009; abstract: 8bdfb1c:LeTuanKiet/SLR/raw_openalex_stringB_2026-12-18.csv OA-0009 | V1 (Bách, 21/12): Có mục tiêu dự đoán độ phổ biến video YouTube nhưng chưa rõ phương pháp học máy thực tế và cách đánh giá ngoài tập huấn luyện."
+VTD-OA-0028,OpenAlex,Sentimental Analysis on YouTube Video Platform,Meda Rekha; L. Rajeswari; V. Parimala; B. Charitha; A. Chandana,2025,"International Conference on Research and Development in Information, Communication, and Computing Technologies",10.5220/0013874400004919,https://doi.org/10.5220/0013874400004919,"Due to its great success rate, YouTube is increasingly used as a platform for content creation and consumption. Now, it has become more of a necessity to identify user behavior, content trends, and engagement patterns. This study has a main feature which is a machine learning technique that uses YouTube data to provide deep insights into video performance, audience preferences, and the growth strategies of channels. The machine model is then used through which various features such as views, likes; comments, watch time, and video metadata are extracted to predict the key metrics of the success of the video, the engagement rates, and the audience retention. The system also makes use of some clustering techniques so as to define content categories and user behavior patterns. On the other hand, regression and classification models rely on data with a track record to assist them in predicting the success of a video. Similarly, the text analysis on comments completed by users allows them to know their feelings, which in turn, helps them improve their content strategies. And the deep learning methods of Natural Language Processing (NLP) are perfected for keyword optimization based on the video descriptions and titles. To confirm the validity of our approach, we run some experiments that actually show the models capability to be very useful for content creators, advertisers, and platform admins. This take uses a data-driven framework that helps in the process of optimizing content creation, which in turn aims to enhance viewer engagement and improve the total user experience on YouTube.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-P; IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7117644468; type conference-paper; lang en; PL 8bdfb1c OA-0054 | V1 (Bách, 21/12): Có đề cập dự đoán video success nhưng chưa rõ định nghĩa biến đích và phương pháp đánh giá ngoài tập huấn luyện."
+VTD-OA-0032,OpenAlex,Trending or not? Predictive analysis for youtube videos,Mohammed Shahid Irshad; Adarsh Anand; Mangey Ram,2023,International Journal of Systems Assurance Engineering and Management,10.1007/s13198-023-02034-8,https://doi.org/10.1007/s13198-023-02034-8,,search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4385705357; type article; lang en; PL 8bdfb1c OA-0043; WoS Full Record URL (Đơn 2026-12-19) WOS:001044871400001; SECONDARY_VERIFIED (OUCI) - chưa đối chiếu DOI trực tiếp trên WoS | V1 (Kiệt, soạn cùng Claude, 25/12): không có abstract (cả CSV lẫn OpenAlex) → Unsure theo protocol; tiêu đề về dự đoán video trending (khả năng liên quan); trùng OA-0043 của Kiệt"
+VTD-OA-0034,OpenAlex,Predictive Analysis and Optimization of YouTube Channel Growth Using Supervised Machine Learning Techniques,Disha D. Malgavi; Rajwardhan S. Todkar,2026,International Journal of Novel Research and Development,10.56975/ijnrd.v11i7.327322,https://doi.org/10.56975/ijnrd.v11i7.327322,"YouTube has come to be one of the most influential digital media outlets, allowing creators, businesses, and educational institutions to connect with audiences around the world. With more and more content being produced in this ever-competitive landscape, forecasting channel performance and understanding the strategies that works to optimize it is now crucial for sustainable growth. This research introduces a machine learning–based predictive analytics system to predict growth rate of YouTube channels and optimize it intelligently. The proposed framework uses supervised learning algorithms (DT, RF, and KNN) for analyzing historical channel and video performance data. Data is pulled from the YouTube Data API v3, including views, likes, comments, watch time, upload timings, and statistics on the subscribers. To ensure data quality and model reliability, comprehensive preprocessing methods are employed, such as data cleaning, data normalization, and methods for dealing with missing values. Moreover, channels are segmented in the content domain to enable context-driven analysis and higher prediction accuracy, e.g., Technology, Gaming, Lifestyle, Music, and Education. The framework probes into the important performance factors such as the video titles, tags, time of upload, video length, and viewer metrics. These features are used to build predictive models to forecast subscriber growth trend and view performance. Furthermore, an optimization engine provides actionable insights that can enhance content visibility, engagement, and channel performance. Personalized recommendations for optimal publishing schedule, ideal video length, metadata optimization and helpful video suggestions are made to assist creators in decision making. The proposed solution will aim to convert the vast amount of data from YouTube analytics into actionable insights that will help creators optimize content creation strategies and enhance their audience reach. The results of the experiments highlight the promise of supervised machine learning methods for providing accurate growth predictions and actionable insights, which can help enhance successful and data-driven handling of YouTube channels",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-P; IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7172325557; type article; lang en; PL 8bdfb1c OA-0035 | V1 (Bách, 21/12): Có đề cập dự đoán view performance nhưng chưa rõ định nghĩa biến đích và phương pháp đánh giá ngoài tập huấn luyện."
+VTD-OA-0036,OpenAlex,Visual Attributes of Thumbnails in Predicting Top YouTube Brand Channels: A Machine Learning Approach,Haeun Jang; Seungho Kim; Jongseok Jeon; Joohee Oh,2022,IEEE International Conference on Big Data (BigData),10.1109/bigdata55660.2022.10020875,https://doi.org/10.1109/bigdata55660.2022.10020875,,search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,INCLUDE,,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4320024268; type conference-paper; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): Mô hình dự đoán lượt xem từ thuộc tính thumbnail, 16.278 ảnh, 153 kênh thương hiệu; liên quan IEEE-0024 của Phước"
+VTD-OA-0037,OpenAlex,"View accumulation for Chinese short-form dramas on YouTube: channel scale, format, and timing in a cross-border platform context",Yunqiu Yan; Fangxi Chen,2026,Frontiers in Human Dynamics,10.3389/fhumd.2026.1814966,https://doi.org/10.3389/fhumd.2026.1814966,"Digital platforms have enabled cultural products to circulate beyond domestic markets, yet attention remains highly concentrated. This study examines which observable factors are associated with view accumulation for Chinese short-form dramas distributed on YouTube. Drawing on research on cultural market uncertainty and platform-mediated visibility, the study treats cumulative view count as an indicator of attention accumulation in a platform-based distribution context. Using a dataset of 895 videos uploaded between April and October 2025, the analysis evaluates three categories of predictors: channel-level characteristics (subscriber base size), content format attributes (video duration), and temporal upload characteristics (upload hour). Linear regression is combined with multilayer perceptron and random forest models to identify the most stable predictors of view accumulation and to test whether their relative importance persists across modeling specifications. The results show that subscriber base size is the strongest observed predictor of view accumulation across all models. Video duration and upload timing exhibit statistically significant but comparatively modest associations, while metadata features such as episodic labeling and tag count contribute little explanatory value. Although non-linear models improve predictive accuracy—with the random forest model achieving the best test performance (R 2 = 0.666)—they do not alter the relative importance of predictors. These findings suggest that, for Chinese short-form dramas circulating on YouTube, view accumulation is more strongly associated with channel-level audience capacity than with minor metadata adjustments. By integrating insights from cultural market research and platform visibility studies, the study provides empirical evidence on how observable structural and contextual factors are associated with variation in attention outcomes for Chinese short-form dramas circulating on YouTube.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,INCLUDE,,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7162146667; type article; lang en | V1 (Bách, 21/12): Dự đoán lượt xem tích lũy của 895 video YouTube bằng các mô hình học có giám sát, có báo cáo hiệu năng trên tập kiểm thử."
+VTD-OA-0039,OpenAlex,Predicting Popularity of YouTube videos using Viewer Engagement Features,Harshitha Batta; Anjana V. Murthy; Sofie Savitri,2022,"International Conference on Cloud Computing, Data Science & Engineering (Confluence)",10.1109/confluence52989.2022.9734220,https://doi.org/10.1109/confluence52989.2022.9734220,,search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,INCLUDE,,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4220766987; type conference-paper; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): Dự đoán/phân lớp độ phổ biến video YouTube bằng ML; trùng IEEE-0012 của Phước"
+VTD-OA-0040,OpenAlex,Analysis of Influential Factors for the Prediction of YouTube Views Using Tree-based Machine Learning,Jin-Woong Kim; Ji-Won Seo; Changho Son; Seoung-Ho Choi,2025,Journal of Digital Contents Society,10.9728/dcs.2025.26.1.175,https://doi.org/10.9728/dcs.2025.26.1.175,"In recent years, YouTube has become the most popular media sharing platform worldwide. The number of views of YouTube videos is a crucial indicator of content success, and its accurate prediction can significantly help in the development of content strategies. However, the factors influencing YouTube view predictions are not well understood, making it difficult to predict the views of new content. To address this, we propose a method to predict the views of new videos using metadata and derived variables from YouTube videos across all categories. We validated the prediction performance using five tree-based machine learning models and analyzed the key features influencing view prediction through SHapley Additive exPlanations (SHAP) analysis. Through the proposed method, we confirmed that several factors, such as the number of likes, video length, and category ID, have a significant impact on the prediction of YouTube views.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4407346083; type article; lang en | V1 (Bách, 21/12): Chưa rõ cách đánh giá mô hình trên dữ liệu ngoài tập huấn luyện."
+VTD-OA-0041,OpenAlex,Engagement Trends in Online Vaccine Content: Longitudinal YouTube Study,Michele Tizzani; Yelena Mejova,2026,Journal of Medical Internet Research,10.2196/88519,https://doi.org/10.2196/88519,"Background: YouTube is the primary global video platform, hosting both authoritative health information and vaccine-skeptic viewpoints. However, engagement dynamics remain poorly understood. Objective: The aim of this study was to investigate the temporal and textual dynamics of engagement of the YouTube viewership with vaccination content, and specifically content that is in favor of or against vaccination. We contextualized these dynamics in the authority signals of the posting channel and the moderation actions taken by the platform. Methods: We conducted a 6-month daily longitudinal analysis of 7213 vaccine-related YouTube videos (November 2024 to May 2025) mentioning vaccination. We used zero-shot large language model classification with manual verification to classify the video stance toward vaccination, and the stance of their comments toward the video. The engagement and disagreement dynamics were modeled using Bayesian regression. Results: Our findings show engagement asymmetry between content supporting and questioning vaccination. Vaccine-hesitant videos in our sample receive substantially higher raw engagement (median likes: 40 [IQR 3-846] to 59 [IQR 3-1319]; median comments: 10 [IQR 0-160] to 18 [IQR 0-311] per video versus 3 [IQR 1-15] and 0 [IQR 0-4], respectively, for strongly provaccine content) and moderate normalized engagement rates (true median combined rate: 0.073 [IQR 0.028-0.121] to 0.069 [IQR 0.027-0.118] interactions per view versus 0.026 [IQR 0.007-0.060] for strongly pro-vaccine videos, a 2.5-2.6× difference). Descriptively, vaccine-hesitant videos reach 90% of cumulative views faster (18 [IQR 8-38] days vs 32 [IQR 18-64] days; 44% faster), while negative binomial models that adjust for total engagement volume indicate that approximately 20% of this advantage reflects genuine temporal compression independent of engagement volume. Comment analysis indicated that the vaccine-hesitant videos in our sample foster echo chambers, while the provaccine content attracts battlegrounds. Considering the sources of vaccine-related content, provaccine content tends to originate from organizations, particularly news and health institutions, while vaccine-hesitant discourse is more likely to come from individual creators, even those self-identifying as medical doctors. Moderation, on the rare occasion when it occurs (about 2% of the videos were taken down), comes after engagement saturation, limiting its effectiveness. Conclusions: Our analysis suggests that the vaccine-hesitant content can dominate YouTube's engagement ecosystem through rapid early-stage amplification, which has direct implications for public health intervention timing and platform governance policy.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4416772072; type article; lang en | V1 (Bách, 21/12): Có sử dụng hồi quy Bayesian để phân tích xu hướng tương tác nhưng chưa rõ mô hình có thực hiện dự báo và đánh giá trên dữ liệu ngoài tập huấn luyện hay không."
+VTD-OA-0043,OpenAlex,Predicting the Popularity of YouTube Videos: A Data-Driven Approach,Alaa Al Jamea; Xiao‐Jun Zeng,2024,Advances in intelligent systems and computing,10.1007/978-3-031-47508-5_48,https://doi.org/10.1007/978-3-031-47508-5_48,,search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4391405747; type conference-paper; lang en; PL 8bdfb1c OA-0055 | V1 (Kiệt, soạn cùng Claude, 25/12): không có abstract (cả CSV lẫn OpenAlex) → Unsure theo protocol; tiêu đề về dự đoán độ phổ biến YouTube (khả năng liên quan); trùng OA-0055 của Kiệt"
+VTD-OA-0055,OpenAlex,Instant versus Sustained Diffusion of YouTube Videos: A Multimodal Analysis of Content Characteristics,Haihao Guo; Seethu Seetharaman,2025,SSRN Electronic Journal,10.2139/ssrn.5492026,https://doi.org/10.2139/ssrn.5492026,,search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-T,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4414237349; type preprint; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): không có abstract (cả CSV lẫn OpenAlex) → Unsure theo protocol; SSRN preprint về khuếch tán video, cần kiểm tra có ML và có bình duyệt không"
+VTD-OA-0056,OpenAlex,Assessing inclusion and representativeness on digital platforms for health education: Evidence from YouTube,Krishna Sowjanya Pothugunta; Xiao Liu; Anjana Susarla; Rema Padman,2024,Journal of Biomedical Informatics,10.1016/j.jbi.2024.104669,https://doi.org/10.1016/j.jbi.2024.104669,"BACKGROUND: Studies confirm that significant biases exist in online recommendation platforms, exacerbating pre-existing disparities and leading to less-than-optimal outcomes for underrepresented demographics. We study issues of bias in inclusion and representativeness in the context of healthcare information disseminated via videos on the YouTube social media platform, a widely used online channel for multi-media rich information. With one in three US adults using the Internet to learn about a health concern, it is critical to assess inclusivity and representativeness regarding how health information is disseminated by digital platforms such as YouTube. METHODS: Leveraging methods from fair machine learning (ML), natural language processing and voice and facial recognition methods, we examine inclusivity and representativeness of video content presenters using a large corpus of videos and their metadata on a chronic condition (diabetes) extracted from the YouTube platform. Regression models are used to determine whether presenter demographics impact video popularity, measured by the video's average daily view count. A video that generates a higher view count is considered to be more popular. RESULTS: The voice and facial recognition methods predicted the gender and race of the presenter with reasonable success. Gender is predicted through voice recognition (accuracy = 78%, AUC = 76%), while the gender and race predictions use facial recognition (accuracy = 93%, AUC = 92% and accuracy = 82%, AUC = 80%, respectively). The gender of the presenter is more significant for video views only when the face of the presenter is not visible while videos with male presenters with no face visibility have a positive relationship with view counts. Furthermore, videos with white and male presenters have a positive influence on view counts while videos with female and non - white group have high view counts. CONCLUSION: Presenters' demographics do have an influence on average daily view count of videos viewed on social media platforms as shown by advanced voice and facial recognition algorithms used for assessing inclusion and representativeness of the video content. Future research can explore short videos and those at the channel level because popularity of the channel name and the number of videos associated with that channel do have an influence on view counts.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4399705945; type article; lang en; PL 8bdfb1c OA-0051 | V1 (Bách, 21/12): Có sử dụng mô hình hồi quy với lượt xem trung bình mỗi ngày nhưng chưa rõ mô hình có được đánh giá khả năng dự đoán trên dữ liệu ngoài tập huấn luyện hay không."
+VTD-OA-0059,OpenAlex,YOUTUBE CHANNEL CONTENT PERFORMANCE ANALYTICS AND AUDIENCE ENGAGEMENT FACTOR ANALYSIS USING PYTHON,"1M Farooq hussain, 2 K Nandhan, 3 K Sai Charan , 4 K Anjaneyulu, 5 S Adithya Goud",2026,International Journal of Data Science and IoT Management System,,https://openalex.org/W7217976161,"The YouTube Channel Content Performance Analytics and Audience Engagement Factor Analysis Using Python project presents the development of an intelligent data analytics system designed to analyze YouTube channel performance, audience engagement behavior, and content effectiveness using data analytics and machine learning techniques. In today’s digital media environment, YouTube has become one of the most influential platforms for content creation, digital marketing, entertainment, education, and brand promotion. Understanding how audiences interact with video content is essential for improving channel growth, optimizing content strategies, increasing viewer retention, and enhancing audience engagement. Traditional YouTube analysis methods mainly rely on manual observation and basic platform analytics, which are often insufficient for handling large-scale content performance data and identifying hidden behavioral patterns. This project addresses these limitations by utilizing intelligent analytics and predictive modeling techniques to generate meaningful insights from YouTube datasets. The proposed system utilizes historical YouTube channel datasets containing information such as video views, likes, dislikes, comments, shares, watch time, subscriber growth, audience demographics, content categories, upload frequency, click-through rates (CTR), and user engagement metrics. Data preprocessing techniques including data cleaning, handling missing values, normalization, feature engineering, and feature selection are implemented using Python libraries such as Pandas and NumPy to ensure data quality, consistency, and analytical accuracy before analysis. Exploratory Data Analysis (EDA) techniques are applied to identify patterns in video performance, audience interaction behavior, engagement distribution, subscriber growth, and content popularity trends. Visualization libraries such as Matplotlib and Seaborn are used to represent analytical findings through charts, graphs, heatmaps, dashboards, and trend visualizations. Key performance indicators such as engagement ratio, click-through rate (CTR), watch time analysis, audience retention, view-to-like ratio, and subscriber conversion metrics are evaluated to measure overall content effectiveness and channel performance.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-P; IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7217976161; type article; lang en; PL 8bdfb1c OA-0072 | V1 (Bách, 21/12): Có đề cập predictive modeling trong phân tích hiệu suất kênh YouTube nhưng chưa xác định rõ biến đích dự đoán và phương pháp đánh giá ngoài tập huấn luyện."
+VTD-OA-0061,OpenAlex,A High-Frequency Snapshot Dataset and Benchmark for Early Prediction of YouTube Shorts Virality,Minh-Tri Truong; Hung-Nghiep Tran,2026,Communications in computer and information science,10.1007/978-981-92-8104-6_43,https://doi.org/10.1007/978-981-92-8104-6_43,,search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7238855377; type conference-paper; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): không có abstract (cả CSV lẫn OpenAlex) → Unsure theo protocol; tiêu đề về benchmark dự đoán sớm độ viral YouTube Shorts (khả năng liên quan)"
+VTD-OA-0071,OpenAlex,"Quality, reliability, and educational value of youtube videos on pediatric anesthesia: a cross-sectional study using quantile regression forest analysis",Sibel Önen Özdemir; Gökçe Çiçek Dal,2026,BMC Anesthesiology,10.1186/s12871-026-04428-0,https://doi.org/10.1186/s12871-026-04428-0,"Pediatric anesthesia requires particular care because of physiological and psychosocial differences, making accurate information essential for patients and parents. Although YouTube is widely used as an information source, the quality, reliability, and completeness of its content remain uncertain. We evaluated the quality, reliability, and educational value of YouTube videos on pediatric anesthesia and identified characteristics associated with popularity. This cross-sectional analysis included 120 eligible English-language YouTube videos exceeding 5,000 views, retrieved using predefined academic and parent-focused search terms. Two independent reviewers assessed videos using the Global Quality Scale (GQS), modified DISCERN (mDISCERN), and JAMA criteria. Popularity was measured using the Video Power Index (VPI). Analyses included non-parametric tests and Spearman correlation. A machine learning–based Quantile Regression Forest examined predictive patterns across popularity levels. Sensitivity analysis compared VPI with the dislike-independent daily view ratio. Overall, 66.7% of videos were classified as high quality (median GQS: 4 [3–5]). Median mDISCERN and JAMA scores were 3 (1–4) and 2 (2–3), respectively. Inter-rater agreement was excellent across all three instruments (ICC: 0.902–0.932). Critical topics such as complications (46.7%), postoperative recovery (37.5%), pain management (40.8%), and neurotoxicity (6.7%) were insufficiently addressed, and only 35.8% of videos used language understandable to the public. Video popularity showed weak-to-moderate negative correlations with quality and reliability scores (GQS: r = − 0.239; mDISCERN: r = − 0.387; JAMA: r = − 0.490; p < 0.01). Videos covering risks, complications, and pain management had significantly higher quality and reliability scores ( p < 0.001), whereas videos addressing risks and complications had lower VPI values. VPI was almost perfectly correlated with the daily view ratio (Spearman’s ρ = 0.999, p < 0.001). In the QRF analysis, video duration at τ = 0.75 and mDISCERN at τ = 0.90 showed the highest permutation importance. Although YouTube videos on pediatric anesthesia often achieve moderate-to-high scores on general quality measures, their content remains incomplete and unbalanced. Popularity should not be regarded as an indicator of educational quality or reliability. The limited coverage of complications, postoperative care, and patient-oriented explanations highlights an important gap in patient education. Healthcare professionals and academic institutions should contribute to accessible, balanced, and guideline-informed content, while viewers should use these videos as supplements rather than substitutes for professional counseling. Not applicable.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-P,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7236250815; type article; lang en; PL 8bdfb1c OA-0087 | V1 (Kiệt, soạn cùng Claude, 25/12): Video y khoa (120 video); dùng quantile regression forest tìm yếu tố liên quan độ phổ biến, cần xem có dự đoán lượt xem không"
+VTD-OA-0072,OpenAlex,Choosing the Song Still Matters: Human Song Selection and Video Engagement in an AI-Saturated Music Ecosystem on YouTube,Yasunori Tonooka; Takuichi Nishimura,2026,SSRN Electronic Journal,10.2139/ssrn.7365626,https://doi.org/10.2139/ssrn.7365626,,search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-T,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W7204560518; type preprint; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): không có abstract (cả CSV lẫn OpenAlex) → Unsure theo protocol; SSRN preprint về chọn bài hát và tương tác"
+VTD-OA-0076,OpenAlex,View Count of Online Videos Prediction Using Clustering View Count Patterns with Multivariate Linear Model,Ekapol Wongsuparatkul; Sukree Sinthupinyo,2020,International Conference on Computer and Communications Management (ICCCM),10.1145/3411174.3411186,https://doi.org/10.1145/3411174.3411186,,search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,INCLUDE,,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W3082237945; type conference-paper; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): Dự đoán lượt xem bằng phân cụm mẫu lượt xem + hồi quy đa biến; trùng SB-0049 (F7NML) của Kiệt"
+VTD-OA-0078,OpenAlex,Maximizing video popularity prediction: A holistic approach utilizing metadata and thumbnail analysis,Heba Al-Mamouri; Wadhah R. Baiee,2024,AIP conference proceedings,10.1063/5.0209439,https://doi.org/10.1063/5.0209439,"Online social media platforms such as YouTube have grown in popularity in recent years, providing as critical routes for content creators, advertisers, and platform administrators to access a large worldwide audience. Accurate video popularity prediction is critical for improving content strategy, increasing user engagement, and increasing video visibility. This study intends to improve video popularity prediction accuracy by presenting a fresh methodology that goes beyond traditional analysis. To construct a more effective prediction model, the suggested method combines examining metadata, such as title, description, and channel title, with thumbnail analysis. The project aims to dramatically increase prediction accuracy by extracting relevant information from both metadata and thumbnails. To do this, multiple classification techniques, including Support Vector Machine, Gradient Boosting, Random Forest, Extreme Gradient Boosting, and K-Nearest Neighbors, were used to train and forecast the model. Notably, when it came to feature extraction, the Gradient Boosting and Random Forest algorithms achieved amazing accuracy of 97% when using all extracted and original data, and 82% and 92% when using only extracted features. In comparison, previous studies employing simply extracted features obtained only 74% accuracy. These findings demonstrate the potential benefit of integrating metadata and thumbnail data research to get insights into the elements that drive video popularity and lead to more accurate predictions.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,INCLUDE,,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4396712724; type conference-paper; lang en; PL 8bdfb1c OA-0008; abstract: 8bdfb1c:LeTuanKiet/SLR/raw_openalex_stringB_2026-12-18.csv OA-0008 | V1 (Kiệt, soạn cùng Claude, 25/12): Dự đoán độ phổ biến video từ metadata + thumbnail; trùng OA-0008 của Kiệt"
+VTD-OA-0079,OpenAlex,Predictive Modeling of Social Media Data Using Machine Learning Techniques,T Anitha; G. Sai Srihitha; G. Aiswarya; K R Raghi,2025,International Conference on Machine Learning and Autonomous Systems (ICMLAS),10.1109/icmlas64557.2025.10968630,https://doi.org/10.1109/icmlas64557.2025.10968630,"Social media platforms, such as YouTube, generate an extensive amount of unstructured data, offering valuable insights into user behavior, engagement patterns, and preferences. This project focuses on predictive analysis of YouTube data using a hybrid machine learning framework. Various video metadata, including descriptions, titles, tags, views, likes, and comments, are analyzed to forecast audience engagement and trends. The pipeline begins with data preprocessing, including handling missing values, removing duplicates, and preparing the data for analysis. Exploratory Data Analysis (EDA) is performed to uncover hidden patterns and relationships, followed by feature selection techniques to identify the most influential variables. The dataset is then split into training and testing subsets, and advanced machine learning models are employed to predict video performance and user engagement. The results are evaluated using key performance metrics, delivering actionable insights to improve content strategies and audience targeting. This study highlights the effectiveness of machine learning techniques in optimizing YouTube content and enhancing decision-making in digital marketing.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,INCLUDE,,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4409796139; type conference-paper; lang en; PL 8bdfb1c OA-0057; abstract: 8bdfb1c:LeTuanKiet/SLR/raw_openalex_stringB_2026-12-18.csv OA-0057 | V1 (Kiệt, soạn cùng Claude, 25/12): Mô hình lai dự đoán tương tác/lượt xem YouTube; trùng IEEE-0022 của Phước"
+VTD-OA-0081,OpenAlex,Predicting the Next Trending Hussaini Poems: A Machine Learning Approach Based on Textual and Engagement Features,Elaf Adel Abbas,2025,AUIQ Technical Engineering Science,10.70645/3078-3437.1049,https://doi.org/10.70645/3078-3437.1049,"Hussaini’s poem videos have garnered substantial viewership on digital platforms; nevertheless, the determinants of why just a select number achieve “trending” status remain inadequately comprehended. This study presents a machine learning approach aimed at forecasting the trending potential of Hussaini poetry videos through the integration of text- and interaction-based variables. A dataset including 270 YouTube videos was generated, encompassing each video’s title and audience engagement parameters, including views, likes, comments, duration, and upload time. Textual attributes were converted using TF-IDF representations, whereas numerical attributes were standardized and amalgamated via a unified ColumnTransformer pipeline. Five machine learning classifiers—Naive Bayes, Logistic Regression, Linear SVC, Random Forest, and XGBoost—were trained and assessed by cross-validation. The findings indicated that ensemble models yielded superior performance, with Random Forest attaining the highest accuracy (0.86) and F1-score (∼0.85) in identifying trending poems, followed by XGBoost (F1 ∼ 0.83). Feature-importance analysis indicated that engagement metrics, specifically the quantity of views, likes, and shares, were the most significant predictors of virality, although title keywords and video time contributed somewhat. The results indicate that integrating linguistic cues with engagement behavior facilitates accurate predictions of digital virality. The suggested framework exemplifies one of the initial computational methodologies for modeling the online transmission of Hussaini poetry, providing both methodological and cultural contributions through the integration of machine learning and digital studies of Islamic and Arabic heritage.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,INCLUDE,,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4416056610; type article; lang en | V1 (Kiệt, soạn cùng Claude, 25/12): Dự đoán video thơ Hussaini có trending bằng ML (270 video YouTube, tiêu đề + tương tác)"
+VTD-OA-0085,OpenAlex,A Framework to Predict the Quality of a Video for Popularity on Social Media,Abqa Javed; Nimra Abid; Muhammad Ali Shoaib; Muhammad Farrukh Shahzad; Fahad Sabah; Raheem Sarwar,2025,Engineering Reports,10.1002/eng2.70250,https://doi.org/10.1002/eng2.70250,"YouTube has become a dominant force in digital media, yet current video popularity analytics remain limited in capturing the emotional and cultural dimensions of viewer engagement, particularly in underrepresented regions like Pakistan. While existing research focuses predominantly on Western markets and quantitative metrics (views, likes, comments), these approaches overlook sentiment‐driven interactions critical to understanding regional audience behavior. This study bridges this gap by introducing a sentiment‐aware framework for YouTube video classification in Pakistan, combining traditional popularity metrics with advanced sentiment analysis of user comments. We curated the PAK VIDEOS (2021–2023) dataset using YouTube Data APIs, comprising metadata and user comments from Pakistan's top trending videos. Leveraging Natural Language Processing (NLP) techniques, we extracted sentiment scores from comments to classify videos into four categories: non‐popular, overwhelmingly positive, overwhelmingly negative, and neutral. This hybrid approach enabled a nuanced evaluation of content reception beyond quantitative metrics. Four machine learning models—random forest, stochastic gradient descent classifier (SGDC), gradient boosting, and XGBoost—were evaluated for classification. XGBoost achieved superior performance (84.3% accuracy), outperforming baseline models by up to 20%. Our framework demonstrates that integrating sentiment analysis significantly enhances popularity prediction, particularly in culturally distinct contexts.",search,"get works with (
+  (""YouTube"" OR ""YouNiverse"")
+  AND
+  (""machine learning"" OR ""supervised learning""
+   OR ""transfer learning"" OR ""cross-channel""
+   OR ""classification"" OR ""predictive model""
+   OR ""ensemble learning"")
+  AND
+  (""video popularity"" OR ""view prediction""
+   OR ""view count"" OR ""viewership""
+   OR ""popularity forecasting""
+   OR ""video performance"")
+) in the title or abstract",2026-12-19,,Unsure,IC-I,,,,"OpenAlex Web; VTD-OA-S01; 2026-12-19; W4411633223; type article; lang en; PL 8bdfb1c OA-0090 | V1 (Kiệt, soạn cùng Claude, 25/12): Khung phân lớp độ phổ biến kết hợp cảm xúc bình luận (Pakistan); cần xem nhãn có phải lượt xem không; trùng OA-0090 của Kiệt"

@@ -1,0 +1,94 @@
+﻿record_id,raw_record,work_id,doi,pl_id,match,abstract_present,abstract_flag,pl_abstract_present,missing,pdf_url,open_access_url
+VTD-OA-0001,1,W7127076359,10.5281/zenodo.18454192,OA-0060,Work ID + DOI + title/authors/year,True,Has abstract,True,pdf_url,,https://doi.org/10.5281/zenodo.18454192
+VTD-OA-0002,2,W3214920926,10.3390/electronics10232962,,,True,Has abstract,,,https://www.mdpi.com/2079-9292/10/23/2962/pdf?version=1638278882,https://www.mdpi.com/2079-9292/10/23/2962/pdf?version=1638278882
+VTD-OA-0003,3,W7165381601,10.32628/ijsrst26133226,OA-0013,Work ID + DOI + title/authors/year,True,Has abstract,True,,https://ijsrst.com/home/article/download/IJSRST26133226/IJSRST26133226,https://ijsrst.com/home/article/download/IJSRST26133226/IJSRST26133226
+VTD-OA-0004,4,W4388420613,10.36713/epra14774,,,True,Has abstract,,,https://eprajournals.com/IJSR/article/11650/download,https://eprajournals.com/IJSR/article/11650/download
+VTD-OA-0005,5,W4319431216,10.1109/icacrs55517.2022.10029277,OA-0007,Work ID + DOI + title/authors/year,False,Has abstract,True,"url, abstract, pdf_url",,
+VTD-OA-0006,6,W4414231480,10.1109/gem66882.2025.11155646,OA-0006,Work ID + DOI + title/authors/year,False,Has abstract,True,"url, abstract, pdf_url",,
+VTD-OA-0007,7,W4392608555,10.1109/icast59062.2023.10454921,,,False,Has abstract,,"url, abstract, pdf_url",,
+VTD-OA-0008,8,W3174863573,10.5121/csit.2021.110807,OA-0012,Work ID + DOI + title/authors/year,True,Has abstract,True,venue,https://doi.org/10.5121/csit.2021.110807,https://doi.org/10.5121/csit.2021.110807
+VTD-OA-0009,9,W7163655195,10.1109/aide69088.2026.11544851,OA-0001,Work ID + DOI + title/authors/year,False,Has abstract,True,"url, abstract, pdf_url",,
+VTD-OA-0010,10,W7165549350,10.1201/9781003743767-39,OA-0019,Work ID + DOI + title/authors/year,False,Has abstract,True,"url, abstract, pdf_url",,
+VTD-OA-0011,11,W4394803602,10.1049/icp.2024.0947,OA-0026,Work ID + DOI + title/authors/year,False,Has abstract,True,"url, abstract, pdf_url",,
+VTD-OA-0012,12,W7160939526,10.17632/4gf2nhbr9d,OA-0047,Work ID + DOI + title/authors/year,True,Has abstract,True,pdf_url,,https://doi.org/10.17632/4gf2nhbr9d
+VTD-OA-0013,13,W4408165826,10.1063/5.0260312,,,False,Has abstract,,"url, abstract, pdf_url",,
+VTD-OA-0014,14,W3210982155,10.48550/arxiv.2111.01908,,,True,Has abstract,,,https://arxiv.org/pdf/2111.01908,https://arxiv.org/pdf/2111.01908
+VTD-OA-0015,15,W4213105758,10.1093/comjnl/bxab142,,,False,Has abstract,,"url, abstract, pdf_url",,
+VTD-OA-0016,16,W4410917206,10.22214/ijraset.2025.71730,OA-0052,Work ID + DOI + title/authors/year,True,Has abstract,True,,https://doi.org/10.22214/ijraset.2025.71730,https://doi.org/10.22214/ijraset.2025.71730
+VTD-OA-0017,17,W4406320950,10.2196/56080,OA-0081,Work ID + DOI + title/authors/year,True,Has abstract,True,,https://www.jmir.org/2025/1/e56080/PDF,https://www.jmir.org/2025/1/e56080/PDF
+VTD-OA-0018,18,W4401380967,10.47611/jsrhs.v13i1.6107,OA-0022,Work ID + DOI + title/authors/year,True,Has abstract,True,pdf_url,,http://dx.doi.org/10.47611/jsrhs.v13i1.6107
+VTD-OA-0019,19,W4390045428,10.1109/iiceta57613.2023.10351441,OA-0005,Work ID + DOI + title/authors/year,False,Has abstract,True,"url, abstract, pdf_url",,
+VTD-OA-0020,20,W4360919224,10.1007/978-3-031-28975-0_7,,,False,No abstract,,"url, abstract, pdf_url",,
+VTD-OA-0021,21,W7123680013,10.63913/jds.v1i4.10,OA-0024,Work ID + DOI + title/authors/year,True,Has abstract,True,,https://jds.mbicore.com/index.php/jds/article/download/10/10,https://jds.mbicore.com/index.php/jds/article/download/10/10
+VTD-OA-0022,22,W3041804369,10.1108/k-03-2020-0128,,,False,Has abstract,,"url, abstract, pdf_url",,
+VTD-OA-0023,23,W7204766497,10.1109/icera72709.2026.11666734,OA-0010,Work ID + DOI + title/authors/year,False,Has abstract,True,"url, abstract, pdf_url",,
+VTD-OA-0024,24,W4412948466,10.57152/malcom.v5i3.2084,,,True,Has abstract,,,https://journal.irpi.or.id/index.php/malcom/article/download/2084/1023,https://journal.irpi.or.id/index.php/malcom/article/download/2084/1023
+VTD-OA-0025,25,W4407129240,10.1109/icitr64794.2024.10857802,OA-0009,Work ID + DOI + title/authors/year,False,Has abstract,True,"url, abstract, pdf_url",,
+VTD-OA-0026,26,W7204592422,10.1007/978-3-032-28082-4_14,,,False,No abstract,,"url, abstract, pdf_url",,
+VTD-OA-0027,27,W4386883444,10.1109/iciis58898.2023.10253580,OA-0030,Work ID + DOI + title/authors/year,False,Has abstract,True,"url, abstract, pdf_url",,
+VTD-OA-0028,28,W7117644468,10.5220/0013874400004919,OA-0054,Work ID + DOI + title/authors/year,True,Has abstract,True,pdf_url,,https://doi.org/10.5220/0013874400004919
+VTD-OA-0029,29,W7161807038,10.1109/icetes68504.2026.11518668,OA-0004,Work ID + DOI + title/authors/year,False,Has abstract,True,"url, abstract, pdf_url",,
+VTD-OA-0030,30,W2781904755,10.1108/ajim-09-2017-0204,,,True,Has abstract,,pdf_url,,http://hdl.handle.net/2436/620985
+VTD-OA-0031,31,W4417412531,10.21740/jas.2025.11.30.2.65,,,False,Has abstract,,"url, abstract, pdf_url",,
+VTD-OA-0032,32,W4385705357,10.1007/s13198-023-02034-8,OA-0043,Work ID + DOI + title/authors/year,False,No abstract,False,"url, abstract, pdf_url",,
+VTD-OA-0033,33,W7163054578,10.5281/zenodo.20482139,,,True,Has abstract,,pdf_url,,https://doi.org/10.5281/zenodo.20482139
+VTD-OA-0034,34,W7172325557,10.56975/ijnrd.v11i7.327322,OA-0035,Work ID + DOI + title/authors/year,True,Has abstract,True,,https://ijnrd.org/papers/IJNRD2607336.pdf,https://ijnrd.org/papers/IJNRD2607336.pdf
+VTD-OA-0035,35,W3093325279,10.1080/09273972.2020.1836002,,,False,Has abstract,,"url, abstract, pdf_url",,
+VTD-OA-0036,36,W4320024268,10.1109/bigdata55660.2022.10020875,,,False,Has abstract,,"url, abstract, pdf_url",,
+VTD-OA-0037,37,W7162146667,10.3389/fhumd.2026.1814966,,,True,Has abstract,,,https://www.frontiersin.org/journals/human-dynamics/articles/10.3389/fhumd.2026.1814966/pdf,https://www.frontiersin.org/journals/human-dynamics/articles/10.3389/fhumd.2026.1814966/pdf
+VTD-OA-0038,38,W4403824779,10.1093/eurpub/ckae144.551,,,True,Has abstract,,,https://academic.oup.com/eurpub/article-pdf/34/Supplement_3/ckae144.551/60116667/ckae144.551.pdf,https://academic.oup.com/eurpub/article-pdf/34/Supplement_3/ckae144.551/60116667/ckae144.551.pdf
+VTD-OA-0039,39,W4220766987,10.1109/confluence52989.2022.9734220,,,False,Has abstract,,"url, abstract, pdf_url",,
+VTD-OA-0040,40,W4407346083,10.9728/dcs.2025.26.1.175,,,True,Has abstract,,pdf_url,,https://doi.org/10.9728/dcs.2025.26.1.175
+VTD-OA-0041,41,W4416772072,10.2196/88519,,,True,Has abstract,,pdf_url,,https://doi.org/10.2196/88519
+VTD-OA-0042,42,W4409636816,10.1080/08164622.2025.2486701,,,False,Has abstract,,"url, abstract, pdf_url",,
+VTD-OA-0043,43,W4391405747,10.1007/978-3-031-47508-5_48,OA-0055,Work ID + DOI + title/authors/year,False,No abstract,False,"url, abstract, pdf_url",,
+VTD-OA-0044,44,W7248123451,,OA-0059,Work ID + title/authors/year,True,Has abstract,True,"doi, pdf_url",,https://repository.vu.lt/VU:ELABAETD107250928&prefLang=en_US
+VTD-OA-0045,45,W3034160337,10.22974/jkda.2019.57.12.001,,,True,Has abstract,,,https://www.jkda.or.kr/upload/pdf/jkda-57-12-728.pdf,https://www.jkda.or.kr/upload/pdf/jkda-57-12-728.pdf
+VTD-OA-0046,46,W3080302108,10.1002/jdd.12362,OA-0056,Work ID + DOI + title/authors/year,True,Has abstract,True,pdf_url,,https://hdl.handle.net/20.500.12662/3452
+VTD-OA-0047,47,W4409202492,10.1111/ijn.70015,,,False,Has abstract,,"url, abstract, pdf_url",,
+VTD-OA-0048,48,W4400293426,10.3390/children11070814,,,True,Has abstract,,pdf_url,,http://dx.doi.org/10.3390/children11070814
+VTD-OA-0049,49,W4298144134,10.7717/peerj.14150,,,True,Has abstract,,pdf_url,,https://doi.org/10.7717/peerj.14150
+VTD-OA-0050,50,W3164966484,10.2196/29942,,,True,Has abstract,,,https://publichealth.jmir.org/2021/7/e29942/PDF,https://publichealth.jmir.org/2021/7/e29942/PDF
+VTD-OA-0051,51,W3200194506,10.3390/jpm11090920,OA-0065,Work ID + DOI + title/authors/year,True,Has abstract,True,,https://www.mdpi.com/2075-4426/11/9/920/pdf?version=1631766568,https://www.mdpi.com/2075-4426/11/9/920/pdf?version=1631766568
+VTD-OA-0052,52,W7213986136,10.1007/978-3-032-30957-0_27,,,False,No abstract,,"url, abstract, pdf_url",,
+VTD-OA-0053,53,W4415756829,10.1016/j.oooo.2025.10.017,,,False,No abstract,,"url, abstract, pdf_url",,
+VTD-OA-0054,54,W2788573224,10.7916/d86m4k9p,,,True,Has abstract,,,https://academiccommons.columbia.edu/doi/10.7916/D82V3TNV/download,https://academiccommons.columbia.edu/doi/10.7916/D82V3TNV/download
+VTD-OA-0055,55,W4414237349,10.2139/ssrn.5492026,,,False,No abstract,,"abstract, pdf_url",,https://doi.org/10.2139/ssrn.5492026
+VTD-OA-0056,56,W4399705945,10.1016/j.jbi.2024.104669,OA-0051,Work ID + DOI + title/authors/year,True,Has abstract,True,,https://www.sciencedirect.com/science/article/pii/S153204642400087X/pdf,https://www.sciencedirect.com/science/article/pii/S153204642400087X/pdf
+VTD-OA-0057,57,W4413918175,10.1109/mipro65660.2025.11131936,,,False,Has abstract,,"url, abstract, pdf_url",,
+VTD-OA-0058,58,W4394991031,10.28945/5266,OA-0077,Work ID + DOI + title/authors/year,True,Has abstract,True,,https://www.ijikm.org/Volume19/IJIKMv19Art008Alsharo10042.pdf,https://www.ijikm.org/Volume19/IJIKMv19Art008Alsharo10042.pdf
+VTD-OA-0059,59,W7217976161,,OA-0072,Work ID + title/authors/year,True,Has abstract,True,doi,https://ijdim.com/journal/index.php/ijdim/article/download/952/907,https://ijdim.com/journal/index.php/ijdim/article/download/952/907
+VTD-OA-0060,60,W7242536094,10.1007/s00586-026-10533-y,,,False,No abstract,,"url, abstract, pdf_url",,
+VTD-OA-0061,61,W7238855377,10.1007/978-981-92-8104-6_43,,,False,No abstract,,"url, abstract, pdf_url",,
+VTD-OA-0062,62,W7154496636,10.1016/j.jcot.2026.103447,,,False,No abstract,,abstract,https://pmc.ncbi.nlm.nih.gov/articles/PMC13122230/pdf/main.pdf,https://pmc.ncbi.nlm.nih.gov/articles/PMC13122230/pdf/main.pdf
+VTD-OA-0063,63,W7211978113,10.1038/s41598-026-68069-6,,,True,Has abstract,,,https://www.nature.com/articles/s41598-026-68069-6_reference.pdf,https://www.nature.com/articles/s41598-026-68069-6_reference.pdf
+VTD-OA-0064,64,W4296348726,10.1097/md.0000000000030502,,,True,Has abstract,,pdf_url,,https://doi.org/10.1097/md.0000000000030502
+VTD-OA-0065,65,W7152438664,10.6084/m9.figshare.31891576,,,True,Has abstract,,pdf_url,,https://doi.org/10.6084/m9.figshare.31891576
+VTD-OA-0066,66,W7116795864,10.4274/eajem.galenos.2025.02222,,,True,Has abstract,,,https://eajem.com/pdf/bb2eeae3-0e60-42a4-acea-81e4a349912c/articles/eajem.galenos.2025.02222/1-2025.02222.pdf,https://eajem.com/pdf/bb2eeae3-0e60-42a4-acea-81e4a349912c/articles/eajem.galenos.2025.02222/1-2025.02222.pdf
+VTD-OA-0067,67,W7204457865,10.20515/otd.1971695,,,True,Has abstract,,,https://dergipark.org.tr/tr/download/article-file/6112915,https://dergipark.org.tr/tr/download/article-file/6112915
+VTD-OA-0068,68,W7221552532,10.1590/1806-9282.20260628,,,True,Has abstract,,,https://www.scielo.br/j/ramb/a/5MjbHJ6W6Rfvz5XYNgWvVmP/?lang=en&format=pdf,https://www.scielo.br/j/ramb/a/5MjbHJ6W6Rfvz5XYNgWvVmP/?lang=en&format=pdf
+VTD-OA-0069,69,W4205747615,10.2196/34176,,,True,Has abstract,,,https://formative.jmir.org/2022/2/e34176/PDF,https://formative.jmir.org/2022/2/e34176/PDF
+VTD-OA-0070,70,W4404070547,10.2147/jpr.s479200,,,True,Has abstract,,pdf_url,,https://doi.org/10.2147/jpr.s479200
+VTD-OA-0071,71,W7236250815,10.1186/s12871-026-04428-0,OA-0087,Work ID + DOI + title/authors/year,True,Has abstract,True,pdf_url,,https://doi.org/10.1186/s12871-026-04428-0
+VTD-OA-0072,72,W7204560518,10.2139/ssrn.7365626,,,False,No abstract,,"abstract, pdf_url",,https://doi.org/10.2139/ssrn.7365626
+VTD-OA-0073,73,W7220745707,,OA-0032,Work ID + title/authors/year,True,Has abstract,True,"doi, pdf_url",,https://ijecom.org/IJECOM/article/view/78
+VTD-OA-0074,74,W3088313203,10.1145/3416921.3416936,OA-0071,Work ID + DOI + title/authors/year,False,Has abstract,True,"url, abstract, pdf_url",,
+VTD-OA-0075,75,W4410897531,10.21763/tjfmpc.1587866,,,True,Has abstract,,,https://dergipark.org.tr/en/download/article-file/4377917,https://dergipark.org.tr/en/download/article-file/4377917
+VTD-OA-0076,76,W3082237945,10.1145/3411174.3411186,,,False,Has abstract,,"url, abstract, pdf_url",,
+VTD-OA-0077,77,W2901379048,10.1007/978-981-13-2354-6_24,,,False,No abstract,,"url, abstract, pdf_url",,
+VTD-OA-0078,78,W4396712724,10.1063/5.0209439,OA-0008,Work ID + DOI + title/authors/year,False,Has abstract,True,"url, abstract, pdf_url",,
+VTD-OA-0079,79,W4409796139,10.1109/icmlas64557.2025.10968630,OA-0057,Work ID + DOI + title/authors/year,False,Has abstract,True,"url, abstract, pdf_url",,
+VTD-OA-0080,80,W7212682573,10.5281/zenodo.22749707,OA-0058,Work ID + DOI + title/authors/year,True,Has abstract,True,pdf_url,,https://doi.org/10.5281/zenodo.22749707
+VTD-OA-0081,81,W4416056610,10.70645/3078-3437.1049,,,True,Has abstract,,,https://ates.alayen.edu.iq/cgi/viewcontent.cgi?article=1049&context=home,https://ates.alayen.edu.iq/cgi/viewcontent.cgi?article=1049&context=home
+VTD-OA-0082,82,W4388852406,10.47749/t/unicamp.2022.1258611,OA-0074,Work ID + DOI + title/authors/year,True,Has abstract,True,venue,https://doi.org/10.47749/t/unicamp.2022.1258611,https://doi.org/10.47749/t/unicamp.2022.1258611
+VTD-OA-0083,83,W4415096609,10.5539/jel.v15n1p332,,,True,Has abstract,,,https://ccsenet.org/journal/index.php/jel/article/download/0/0/52325/56981,https://ccsenet.org/journal/index.php/jel/article/download/0/0/52325/56981
+VTD-OA-0084,84,W7250245337,10.1016/j.rcro.2026.100623,,,True,Has abstract,,,https://www.sciencedirect.com/science/article/pii/S2773066226001543/pdf,https://www.sciencedirect.com/science/article/pii/S2773066226001543/pdf
+VTD-OA-0085,85,W4411633223,10.1002/eng2.70250,OA-0090,Work ID + DOI + title/authors/year,True,Has abstract,True,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/eng2.70250,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/eng2.70250
+VTD-OA-0086,86,W3027063204,10.1016/s0016-5085(20)33762-8,,,False,No abstract,,"url, abstract, pdf_url",,
+VTD-OA-0087,87,W7165762804,10.5281/zenodo.20833108,,,True,Has abstract,,pdf_url,,https://doi.org/10.5281/zenodo.20833108
+VTD-OA-0088,88,W4280591977,10.1109/spices52834.2022.9774234,,,False,Has abstract,,"url, abstract, pdf_url",,
+VTD-OA-0089,89,W7131198810,,,,True,Has abstract,,"doi, pdf_url",,http://urn.kb.se/resolve?urn=urn:nbn:se:lnu:diva-145212
+VTD-OA-0090,90,W2787838919,10.14288/1.0361160,OA-0098,Work ID + DOI + title/authors/year,True,Has abstract,True,pdf_url,,http://hdl.handle.net/2429/63811
+VTD-OA-0091,91,W7124491062,10.1001/jamanetworkopen.2025.52106,,,True,Has abstract,,pdf_url,,https://doi.org/10.1001/jamanetworkopen.2025.52106
+VTD-OA-0092,92,W3046827248,10.21125/edulearn.2020.1817,OA-0103,Work ID + DOI + title/authors/year,False,Has abstract,True,"url, abstract, pdf_url",,
+VTD-OA-0093,93,W4408763155,10.1093/screen/hjaf005,,,False,Has abstract,,"url, abstract, pdf_url",,

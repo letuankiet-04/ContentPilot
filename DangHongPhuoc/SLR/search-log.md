@@ -74,6 +74,42 @@ Mỗi lượt tìm một khối. Chuỗi gốc (String A, String B) nằm ở te
   - IEEE-0038 (IC-E): ban đầu INCLUDE, Đặng Hồng Phước đổi thành EXCLUDE cùng ngày. Độ chính xác dự đoán view 72% chỉ nằm trong lời văn; Table 4 chỉ có tham số mô hình lan truyền.
 - Đổi quyết định vòng 1 của IEEE-0015 (Đặng Hồng Phước, 2026-12-20): từ Unsure thành INCLUDE trong cả 01, 02 và 03. Ban đầu ghi Unsure vì abstract không nêu nền tảng (IC-P?); full text cho thấy dữ liệu là video trending của YouTube. Vẫn 25 bài vào vòng 2, nay gồm 17 INCLUDE và 8 Unsure. Quyết định vòng 2 không đổi.
 
+### Vòng 2 cho 10 bài snowball (bước 8, 2026-12-24)
+
+- Vòng 1 do Cao Trần Anh Khoa sàng (nhánh rbl1/cao-tran-anh-khoa, commit 241d1c3): 15 bài gồm 2 INCLUDE, 8 Unsure, 5 EXCLUDE. Đã chép screen_v1 và reason_v1 của Khoa sang 01, thêm 10 dòng INCLUDE/Unsure vào 02 (25 + 10 = 35 dòng).
+- Trạng thái: Claude Code đề xuất và ghi vào CSV, chờ Đặng Hồng Phước duyệt.
+- Kết quả tạm: INCLUDE 1, EXCLUDE 6 (đều EC-O(4)), Unsure 3 (chưa có full text).
+
+| record_id | v2_decision | Mã | near_rq | Căn cứ | Bản đã đọc |
+|---|---|---|---|---|---|
+| IEEE-SB-0001 | EXCLUDE | EC-O(4) | | 4.090 video của trang Facebook NowThisNews và 38.182 bài báo; không có YouTube | Preprint arXiv 1707.06806 |
+| IEEE-SB-0002 | EXCLUDE | EC-O(4) | | 8.955 video Tencent Video và microblog Sina Weibo; không có YouTube | Bản đã đăng, kho PolyU (hdl 10397/87624) |
+| IEEE-SB-0003 | EXCLUDE | EC-O(4) | | Abstract ghi chỉ đánh giá trên dữ liệu iQIYI | Chỉ abstract, không có bản mở |
+| IEEE-SB-0004 | EXCLUDE | EC-O(4) | | Dữ liệu Vine (NUS) và Xigua; README repo HMMVED của tác giả ghi cùng hai bộ này | Preprint arXiv 2003.12724 (bản trước, khác tiêu đề) |
+| IEEE-SB-0005 | EXCLUDE | EC-O(4) | | 37.042 video Facebook của hơn 160 nhà sáng tạo (mục IV.A); không có YouTube | PDF bản đã đăng: papers/Bielski_2018_SelfAttentionPopularity.pdf (Phước tải 2026-12-24) |
+| IEEE-SB-0008 | EXCLUDE | EC-O(4) | | Abstract ghi dữ liệu thu từ Bilibili; repo RolyPo1y/TIML cũng chỉ có Bilibili | Chỉ abstract trên trang Springer |
+| IEEE-SB-0009 | INCLUDE | | P I O | 12.589 YouTube Shorts, phân lớp phổ biến / không phổ biến bằng stacked ensemble, 5-fold CV, có số trong Table 7–12 | Toàn văn trên MDPI |
+| IEEE-SB-0012 | Unsure | | | Chưa rõ video giáo dục lấy từ nền tảng nào | Chưa có full text |
+| IEEE-SB-0013 | Unsure | | | Abstract có dấu hiệu P I O (YouTube Shorts, học máy, F1 và accuracy) | Chưa có full text |
+| IEEE-SB-0015 | Unsure | | | Abstract khớp P I (khoảng 15.000 video YouTube trên Kaggle, 5 mô hình); chưa kiểm được cách chia dữ liệu và bảng kết quả | Chưa có full text |
+
+- Ứng viên phản chứng mới, cần báo PL: IEEE-SB-0009 (10.3390/app16094160), near_rq = P I O.
+  - Nhãn: 15% video có điểm phổ biến cao nhất, tính từ lượt xem trung bình mỗi ngày chia cho số người đăng ký. Không dùng mốc median của kênh, không tách kênh chưa thấy, không so với luật heuristic.
+  - Nghi rò rỉ: Subset A đưa videoViewCount và subscriberCount vào đặc trưng, trong khi nhãn tính từ hai đại lượng này. Chỉ dùng metadata đã đạt accuracy 0,979, gần bằng mô hình đầy đủ 0,980 (Table 10). Subset B bỏ lượt xem của video nhưng còn like và comment: accuracy 0,949 (Table 8).
+  - Bài dùng lại bộ dữ liệu của IEEE-SB-0013 (AMPS), nên hai bài không độc lập về dữ liệu.
+- IEEE-SB-0001 bị loại vì nền tảng, nhưng cách gán nhãn gần với O của RQ: "phổ biến" là vượt median lượt xem theo tháng. BiLSTM đạt accuracy 0,6711, BoW + SVM đạt 0,5832 (Table 1). Nên báo PL để tham khảo cách gán nhãn.
+- IEEE-SB-0005 cũng bị loại vì nền tảng và cũng gán nhãn theo median: log2 của lượt xem chia số người theo dõi, chia hai lớp ở median của toàn bộ dữ liệu (không phải median của từng kênh). Đặc trưng chỉ lấy từ khung hình và tiêu đề, tức là có trước khi đăng.
+- IEEE-SB-0003: reason_v1 của Khoa ghi abstract không nêu nền tảng, nhưng câu gần cuối abstract có nêu iQIYI. Giữ nguyên quyết định vòng 1. Kiệt cũng đã loại bài này theo EC-O(4) (LeTuanKiet SB-0048).
+- Bài trùng DOI với record của Kiệt: IEEE-SB-0002 = SB-0046 (Kiệt đang chờ full text, có thể dùng bản PolyU ở trên), IEEE-SB-0003 = SB-0048, IEEE-SB-0013 = OA-0097, IEEE-SB-0015 = OA-0026.
+
+Full text còn thiếu (chưa ghi EC-A vì chưa thử đủ các cách):
+
+| record_id | DOI | OpenAlex / Semantic Scholar | arXiv | Trang nhà xuất bản | Thư viện trường | Unpaywall | Trang tác giả |
+|---|---|---|---|---|---|---|---|
+| IEEE-SB-0012 | 10.1016/j.eswa.2025.131027 | Không có bản mở | Không thấy | ScienceDirect: CAPTCHA | Chưa thử | Chưa thử | Chưa thử |
+| IEEE-SB-0013 | 10.1016/j.jretconser.2024.103778 | Không có bản mở | Không thấy | ScienceDirect: CAPTCHA (Kiệt thử 2026-12-19) | Chưa thử | Chưa thử | Chưa thử |
+| IEEE-SB-0015 | 10.1049/icp.2024.0947 | Không có bản mở | Không thấy | IET Digital Library: chặn truy cập tự động | Chưa thử | Chưa thử | Chưa thử |
+
 ## Sửa trước khi merge (2026-12-20, Lê Tuấn Kiệt làm thay Đặng Hồng Phước)
 
 - Gộp nhánh rbl1/cao-tran-anh-khoa vào nhánh này, giải quyết xung đột ở 01_all_records.csv và 02_after_screening_v1.csv.
@@ -104,9 +140,9 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 
 | DOI seed | Vòng | Hướng | Số đã lướt | Số thêm vào 01 | Số include cuối |
 |---|---|---|---|---|---|
-| 10.1109/TBC.2022.3231100 (IEEE-0015) | 1 | Lùi (References) | 31 | 6 | chờ sàng |
-| 10.1109/TBC.2022.3231100 (IEEE-0015) | 1 | Tiến (Citations) | 12 | 9 | chờ sàng |
-| Tổng | | | 43 | SS = 15 | KK = chờ sàng |
+| 10.1109/TBC.2022.3231100 (IEEE-0015) | 1 | Lùi (References) | 31 | 6 | 0 |
+| 10.1109/TBC.2022.3231100 (IEEE-0015) | 1 | Tiến (Citations) | 12 | 9 | 1 (còn 3 bài chờ full text) |
+| Tổng | | | 43 | SS = 15 | KK = 1 (tạm, còn 3 bài chờ full text) |
 
 - Hướng lùi, 31 mục: thêm 6 (IEEE-SB-0001 đến IEEE-SB-0006), trùng 1 (IEEE-0033), đúng chủ đề nhưng trước 2017 (IC-Y) 9, chỉ về ảnh 4, công cụ hoặc kiến trúc mạng 6, không phải paper 5.
   - Nguồn: danh sách tài liệu tham khảo trong PDF của seed. Tab References của Semantic Scholar ghi 33 nhưng chỉ hiện 27 mục, cả 27 đều nằm trong 31 mục này.
@@ -121,7 +157,7 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 - Cách ghi 15 dòng mới trong 01_all_records.csv: record_id từ IEEE-SB-0001 đến IEEE-SB-0015 (SB = snowball); database = nơi thấy paper; query để trống vì không chạy chuỗi tìm; seed = DOI của seed theo hướng dẫn và checklist Bước 7. review-protocol.md mục 6 và prisma-team.md còn ghi record_id, nên record_id của seed ghi thêm ở notes. Cần báo PL sửa hai file này cho khớp.
 - Chưa có abstract: IEEE-SB-0008 và IEEE-SB-0012 (Crossref, OpenAlex, Semantic Scholar, OpenAIRE đều không có). Đọc được trên Google Scholar.
 - DOI: cả 15 bài đều mở được qua doi.org và khớp tiêu đề (kiểm 2026-12-20).
-- Sàng vòng 1: screen_v1 để trống vì người tìm không tự sàng record của mình (README); chờ Cao Trần Anh Khoa.
+- Sàng vòng 1: Cao Trần Anh Khoa sàng ngày 2026-12-20 (người tìm không tự sàng record của mình, README). Vòng 2: xem mục "Vòng 2 cho 10 bài snowball".
 - Dừng sau 1 lượt, không snowball tiếp từ bài mới.
 
 ## Dùng tool AI
@@ -131,6 +167,7 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 | 2026-12-18 | Claude Code (Claude Opus 5.5) | "từ pico này làm string A gồm P I O"; "string B thì ra 25 bài nên lấy string A hay B"; "export về hộ tôi"; "ghi log vào search-log.md giúp tôi" | 0 | 0. Không dùng để tìm paper. Chỉ hỗ trợ: đối chiếu chuỗi với protocol (chọn String B′), thao tác Export BibTeX trên IEEE, chuyển BibTeX → 01_all_records.csv bằng script (kiểm 42 dòng, 0 ô trống doi/abstract/year), kiểm trùng sơ bộ trước khi kiểm bằng Zotero, soạn nội dung log. Mọi record đến từ export IEEE; quyết định nhận/loại chưa làm và do người sàng quyết. |
 | 2026-12-20 | Claude Code (Claude Opus 5.5) | Gửi ảnh hướng dẫn "Bước 6 · Lọc vòng 2 và ghi near_rq"; sau đó "đồng ý hết, ghi vào 02 và tạo 03" | 21 (trích chữ từ PDF trong SLR/papers/, đọc các đoạn về dữ liệu, phương pháp, kết quả; không đọc trọn từng bài) | Đề xuất giữ 14, loại 7 kèm lý do; Đặng Hồng Phước duyệt cả 21, sau đó loại thêm IEEE-0038 (còn 13). 4 bài EC-A do Đặng Hồng Phước quyết trước đó. |
 | 2026-12-20 | Claude Code (Claude Opus 5.5) | Gửi ảnh hướng dẫn "Bước 7 · Chọn seed và snowball một lượt"; "làm kỹ"; "tại sao lại chọn 15 làm seed"; "v chuyển nó sang include đi"; "xong bước 7 rồi đk"; gửi ảnh checklist Bước 7 | 15 (mức title/abstract, DOI đều mở được; chưa đọc full text). Lướt 43 tiêu đề (31 lùi, 12 tiến); đọc lại vài đoạn trong PDF của IEEE-0015 và IEEE-0012 | 15, thêm vào 01 để sàng vì tiêu đề nói về độ phổ biến, lượt xem hoặc tương tác. Bỏ 2 bài trùng; không thêm 26 mục (9 bài trước 2017, 17 mục ngoài chủ đề hoặc không phải paper). Đề xuất seed IEEE-0015. Nhận hay loại do người sàng vòng 1 quyết. |
+| 2026-12-24 | Claude Code (Claude Opus 5.6) | "Vòng 2 cho 10 bài snowball" | 6 (5 bài đọc các đoạn về dữ liệu, phương pháp, kết quả trong toàn văn: IEEE-SB-0001, 0002, 0004, 0005, 0009; 1 bài đọc abstract trên trang nhà xuất bản: IEEE-SB-0008). IEEE-SB-0003 quyết theo abstract có sẵn trong 01. | Đề xuất giữ 1 (IEEE-SB-0009, P I O), loại 6 theo EC-O(4) vì không có dữ liệu YouTube, để Unsure 3 bài chưa có full text. Chờ Đặng Hồng Phước duyệt. |
 
 ## Lịch sử điều chỉnh
 

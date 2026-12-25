@@ -54,3 +54,19 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 
 | Ngày | Nguồn | Chuỗi trước | Chuỗi sau | Lý do | Người thực hiện |
 |---|---|---|---|---|---|
+
+
+## Cập nhật arXiv ngày 24/12/2026 (+07)
+
+- Giữ nguyên lượt tìm chính thức ngày 18/12/2026 với 4 record. Theo nhật ký khám phá ngày 21/12/2026, tập riêng có 24 ứng viên (12 HIGH, 9 MEDIUM, 3 LOW). Có 21 HIGH/MEDIUM chờ nhóm duyệt và sàng vòng 1. Không tính các ứng viên hoặc truy vết khám phá vào PRISMA.
+- ARXIV 04 (24/12/2026). Codex hỗ trợ truy xuất và đối chiếu metadata, kiểm tra PDF của 3 bài chính thức và 21 ứng viên, tóm tắt 3 bài chính thức và kiểm tra cách chia fold của ARX-CAND-0019. Không đưa thêm bài vào tập chính thức.
+- ARXIV 05 (24/12/2026). Nguyễn Phan Huy Bách xác nhận loại ARX-0001 (IC-P, likes/views), giữ ARX-0002 (O, dự đoán lượt xem) và ARX-0004 (I O, phân loại vượt median). Codex mở lại 2 PDF INCLUDE để định vị bằng chứng, đối chiếu phương pháp, chuẩn bị bảng mô tả, kiểm tra CSV và tính PRISMA. Số liệu và mức tin cậy chờ reviewer kiểm tra. ARX-0002 ghi O vì học chung tham số khởi tạo rồi khớp từng chuỗi, khác I O ở OA-0044, chờ nhóm thống nhất.
+- Chưa chọn được seed đủ điều kiện từ tập INCLUDE chính thức hiện tại do không bài nào đạt từ 3/4 yếu tố near_rq. Chưa kiểm tra số trích dẫn cho bước chọn seed. Chưa thực hiện snowball chính thức.
+- Khai báo AI bổ sung cho Bách sàng V1 của Đơn ngày 24/12/2026. Codex chuyển 45 quyết định, ghi 5 quyết định do Bách xác nhận và hỗ trợ dịch, tóm tắt, đối chiếu 10 abstract (bài 46–55). Đây là công việc riêng, không tính vào PRISMA arXiv.
+- Cần Bách bổ sung nội dung tự kiểm tra thực tế và đối chiếu nhật ký AI các phiên trước. Các mô tả trên tóm tắt vai trò công cụ, không thay cho nguyên văn câu hỏi.
+
+### 24/12/2026 · ARXIV 06 · Xác nhận Evidence Table và chất lượng
+
+Nguyễn Phan Huy Bách xác nhận các quyết định V2 đã ghi ngày 24/12, số liệu Fig. 2(b) và Fig. 11 cùng điểm theo mục 9 của protocol. ARX-0002 giữ O, Trung bình (3/4). ARX-0004 giữ I O, Trung bình (2/4). ARX-0001 loại theo IC-P. Chưa có seed đủ 3/4, chưa thực hiện snowball chính thức.
+
+Codex cập nhật 2 dòng từ số liệu Bách xác nhận, kiểm tra liên kết mã nguồn ARX-0002, đối chiếu CSV, PDF và PRISMA, kiểm tra bảng Markdown và chuẩn bị Git. Không tìm thêm bài, không thay đổi tập nghiên cứu. Tập supplementary tiếp tục nằm ngoài PRISMA. Việc xác nhận số liệu từng hình không xác nhận đã đọc trọn PDF. Kiểm chéo độc lập vẫn chờ Phước.
