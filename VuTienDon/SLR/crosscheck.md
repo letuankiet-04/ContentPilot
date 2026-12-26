@@ -33,15 +33,26 @@ Seed bốc mẫu gốc: 20261219 (Python `random.seed(20261219); random.sample(r
 - Bất đồng thật (nhận nhầm / loại nhầm): 0. Hai bất đồng đều liên quan Unsure, không có bài INCLUDE bị loại hay bài EXCLUDE bị nhận.
 - Xử lý: VTD-OA-0027 giữ EXCLUDE (có bằng chứng full text từ bài trùng); VTD-OA-0041 giữ Unsure.
 
-## Mẫu ngẫu nhiên — phần Kiệt sàng (Phước điền)
+## Mẫu ngẫu nhiên — phần Kiệt sàng (Khoa điền, thay Phước)
 
-10/19 record của mẫu cũ (0061, 0068, 0070, 0072, 0076, 0077, 0078, 0080, 0088, 0091) rơi vào phần Kiệt sàng nên **không dùng làm kiểm chéo** (cùng một người). Phước bốc mẫu mới ≈ 10 bài từ 48 bài có `notes` chứa "V1 (Kiệt", quyết định trước rồi mới so.
+Phước bận 26–28/12 nên Khoa kiểm phần này (notes.md 25/12). Mẫu đã bốc sẵn: Python `random.seed(20261226); random.sample(...,10)` trên 48 record có `notes` chứa "V1 (Kiệt" (10/48 = 20,8%).
 
-| record_id | Quyết định gốc (Kiệt) | Quyết định người kiểm (Phước) | Đồng ý? | Ghi chú |
-|---|---|---|---|---|
-| | | | | |
+**Cách làm:** đọc title + abstract (mở 01_all_records.csv nhưng **che cột screen_v1/reason_v1**, hoặc mở link DOI), điền cột "Quyết định Khoa" cho cả 10 bài **trước**, rồi mới mở quyết định của Kiệt để điền 2 cột cuối.
 
-Ghi chú để Phước xem: quyết định của Kiệt ngày 19/12 (độc lập) và 25/12 khớp nhau về INCLUDE/EXCLUDE ở 9/10 bài; chỉ VTD-OA-0076 đổi Unsure → INCLUDE vì ngày 25/12 đã có abstract (F7NML). Một số mã khác nhau giữa hai lần: VTD-OA-0088 (19/12: EC-N vì là survey; 25/12: IC-I) — EC-N chính xác hơn, đã đổi ngày 25/12.
+| record_id | Tiêu đề | Link | Quyết định Khoa (INCLUDE/Unsure/EXCLUDE + mã) | Quyết định gốc (Kiệt) | Đồng ý? | Ghi chú |
+|---|---|---|---|---|---|---|
+| VTD-OA-0022 | Early viewers or followers: a mathematical model for YouTube viewers’ categorization | https://doi.org/10.1108/k-03-2020-0128 | | | | |
+| VTD-OA-0032 | Trending or not? Predictive analysis for youtube videos | https://doi.org/10.1007/s13198-023-02034-8 | | | | |
+| VTD-OA-0039 | Predicting Popularity of YouTube videos using Viewer Engagement Features | https://doi.org/10.1109/confluence52989.2022.9734220 | | | | |
+| VTD-OA-0047 | The Quality and Reliability Analysis of YouTube Videos About Insulin Administration | https://doi.org/10.1111/ijn.70015 | | | | |
+| VTD-OA-0061 | A High-Frequency Snapshot Dataset and Benchmark for Early Prediction of YouTube Shorts Vir | https://doi.org/10.1007/978-981-92-8104-6_43 | | | | |
+| VTD-OA-0071 | Quality, reliability, and educational value of youtube videos on pediatric anesthesia: a c | https://doi.org/10.1186/s12871-026-04428-0 | | | | |
+| VTD-OA-0073 | The use of recommendation algorithms in the youtube application in deep learning-based ana | https://openalex.org/W7220745707 | | | | |
+| VTD-OA-0079 | Predictive Modeling of Social Media Data Using Machine Learning Techniques | https://doi.org/10.1109/icmlas64557.2025.10968630 | | | | |
+| VTD-OA-0087 | Dataset | https://doi.org/10.5281/zenodo.20833108 | | | | |
+| VTD-OA-0091 | The Quality of Evidence of and Engagement With Video Medical Claims | https://doi.org/10.1001/jamanetworkopen.2025.52106 | | | | |
+
+Kết quả (Khoa điền): đồng ý ../10; κ = ..; bất đồng thật: ..; xử lý: ..
 
 ## ≥ 20% Evidence Table
 

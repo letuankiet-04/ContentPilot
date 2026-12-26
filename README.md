@@ -2,7 +2,7 @@
 **Topic:** RT-[mã đề tài CP] [chờ PL điền]
 **Môn:** NCKH — Research-Based Learning
 **Nhóm:** [Tên nhóm] — FALL 2026
-**Thành viên:** Lê Tuấn Kiệt (PL), Đặng Hồng Phước ([vai]), Cao Trần Anh Khoa ([vai]), Vũ Tiến Đơn ([vai]), Nguyễn Phan Huy Bách ([vai])
+**Thành viên:** Lê Tuấn Kiệt (PL), Đặng Hồng Phước (DG), Cao Trần Anh Khoa (LR), Vũ Tiến Đơn (MS), Nguyễn Phan Huy Bách (RW)
 **GVHD hướng dẫn:** L.T.Q.Chi
 
 ## Tiến độ
@@ -33,11 +33,11 @@ Chi tiết: team-synthesis/review-protocol.md
 
 | Thành viên | Vai trò | Thư mục | Nguồn tìm | Người sàng vòng 1 |
 |---|---|---|---|---|
-| Lê Tuấn Kiệt | PL | LeTuanKiet/ | ACM Digital Library | Đặng Hồng Phước |
-| Đặng Hồng Phước | | DangHongPhuoc/ | IEEE Xplore | Cao Trần Anh Khoa |
-| Cao Trần Anh Khoa | | CaoTranAnhKhoa/ | Scopus | Vũ Tiến Đơn |
-| Vũ Tiến Đơn | | VuTienDon/ | Web of Science | Nguyễn Phan Huy Bách |
-| Nguyễn Phan Huy Bách | | NguyenPhanHuyBach/ | arXiv (Google Scholar bổ sung) | Lê Tuấn Kiệt |
+| Lê Tuấn Kiệt | PL | LeTuanKiet/ | ACM Digital Library + OpenAlex | Đặng Hồng Phước |
+| Đặng Hồng Phước | DG | DangHongPhuoc/ | IEEE Xplore | Cao Trần Anh Khoa |
+| Cao Trần Anh Khoa | LR | CaoTranAnhKhoa/ | Semantic Scholar (thay Scopus, không truy cập được) | Vũ Tiến Đơn |
+| Vũ Tiến Đơn | MS | VuTienDon/ | OpenAlex (thay Web of Science, không truy cập được) | Nguyễn Phan Huy Bách |
+| Nguyễn Phan Huy Bách | RW | NguyenPhanHuyBach/ | arXiv (Google Scholar bổ sung) | Lê Tuấn Kiệt |
 
 ## Cấu trúc
 
