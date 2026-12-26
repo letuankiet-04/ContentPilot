@@ -1,24 +1,17 @@
-# Kiểm chéo
+# Kiểm chéo V1 · Nguyễn Phan Huy Bách
 
-Người kiểm: 
-Ngày: 
+26/12/2026 · Vũ Tiến Đơn phụ trách thay Phước. Đối chiếu có AI hỗ trợ. Nhãn đề xuất được lập từ title và abstract trước khi mở nhãn của Kiệt.
 
-## Mẫu ngẫu nhiên ~20% record vòng 1 (cả nhận lẫn loại)
+Python random.Random(20261226).sample trên 4 bản ghi ARX-0001 đến ARX-0004 theo thứ tự 01, lấy 2 bài.
 
-Seed bốc mẫu: 
-Số record vòng 1: , số record trong mẫu: 
-
-| record_id | Quyết định gốc | Quyết định người kiểm | Đồng ý? | Ghi chú |
+| record_id | Quyết định gốc | Đề xuất đối chiếu | Đồng ý? | Ghi chú |
 |---|---|---|---|---|
+| ARX-0002 | INCLUDE | INCLUDE | Có | RNN-MAS dự báo popularity YouTube và báo kết quả so với mô hình hiện có. |
+| ARX-0003 | EXCLUDE | EXCLUDE | Có | IC-P. Mục tiêu là tái tạo âm thanh không gian từ âm thanh mono của video 360°. |
+
+Hai đề xuất trùng nhãn gốc 2/2 (100%). Không có bất đồng trong mẫu. Chưa tính đây là kiểm chéo độc lập của người thứ hai.
 
 ## ≥ 20% Evidence Table
 
 | Paper | Cột kiểm | Khớp nguồn? | Ghi chú |
 |---|---|---|---|
-
-## Kết quả
-
-- Tỉ lệ đồng thuận vòng 1:
-- Số bất đồng thật (nhận nhầm / loại nhầm):
-- Cohen's κ (tham khảo):
-- Chỗ không đồng ý và cách xử lý:

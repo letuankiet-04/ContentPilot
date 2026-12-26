@@ -1,6 +1,6 @@
 # Evidence Table · Vũ Tiến Đơn
 
-**Chờ nhóm xác nhận số liệu và kiểm chéo trước khi gộp.** Bảng đối chiếu 8 bài trong [03](03_final_included.csv) ngày 25/12/2026. Số trang tính từ trang đầu của PDF. Dấu chấm trong kết quả là dấu thập phân.
+**Chờ nhóm xác nhận số liệu và kiểm chéo trước khi gộp.** Bảng đối chiếu 11 bài trong [03](03_final_included.csv) ngày 26/12/2026. Số trang tính từ trang đầu của PDF. Dấu chấm trong kết quả là dấu thập phân.
 
 | Paper (DOI/URL) | Tool/LLM | Dataset | Metric | Đối chứng | Kết quả (số, Table/Figure) | Code | Hạn chế | Gắn RQ (P/I/C/O) | Tin cậy |
 |---|---|---|---|---|---|---|---|---|---|
@@ -12,6 +12,9 @@
 | [VTD-OA-0039](https://doi.org/10.1109/confluence52989.2022.9734220) · tr. 4 | Random Forest | YouTube Entertainment, 1.577 video trước làm sạch | Accuracy, accuracy CV 10-fold, ROC AUC | Gradient Boosting | Table I. RF 87.3%, 91.12%, 89.69%. Gradient Boosting 89.41%, 88.60%, 85.98%. | N/A | Likes và views vừa tạo nhãn vừa làm đặc trưng. Phân biệt accuracy và accuracy CV. | I | Thấp (0010) |
 | [VTD-OA-0076](https://doi.org/10.1145/3411174.3411186) · tr. 6 | F7NML, k-means kết hợp DBSCAN | 10.234 video, dùng ngày 1–7 dự báo ngày 8–30 | MRSE ngày 30 | Multivariate Linear (ML), LARM | Table 3. MRSE 0.0304 so với 0.0459 và 0.0418. | N/A | Cần dữ liệu sau đăng. Đối chứng hồi quy chưa chứng minh khớp C. | I O | Trung bình (0011) |
 | [VTD-OA-0085](https://doi.org/10.1002/eng2.70250) · tr. 10 | XGBoost | PAK_VIDEOS, 15.531 video huấn luyện và 6.657 kiểm thử, 4 lớp | Accuracy, F1 | Random Forest | Table 2. XGBoost 84.3% và 84.1%, RF 83.6% và 83.4%. Xem thêm Table 3 tr. 11. | N/A | Văn bản ghi accuracy 83.4% khác bảng. Luật tạo nhãn chưa chứng minh khớp C. Chia phân tầng 70/30. | I | Trung bình (0110) |
+| [VTD-SB-0008](https://doi.org/10.1109/tmm.2017.2695439) · tr. 6 | Popularity-SVR | YouTube Random, 24.484 video | Spearman | MRBF | Table I. Ngày 6 dự báo ngày 30, SVR 0.9071 và MRBF 0.8968. | N/A | CV 10 phần, chưa xác nhận tách theo kênh. | I O | Trung bình (0011) |
+| [VTD-SB-0012](https://doi.org/10.1145/3132847.3132997) · tr. 8 | LARM-0.8 | YouTube Daily, 28.190 video | MAPE | MRBF | Table 5. Tại tr = 7, LARM-0.8 đạt 0.2540 so với MRBF 0.3011. | N/A | CV 3 phần, dùng lượt xem sau đăng. | I O | Trung bình (0111) |
+| [VTD-SB-0020](https://doi.org/10.1007/978-3-032-21477-5_8) · bản arXiv tr. 11 | XGBoost | Kênh tin tức YouTube | Accuracy | Trung bình half-life của kênh | Table 4. XGBoost 82.51% và baseline 71.35%. | N/A | Nhãn sớm/muộn dựa trên thời điểm đạt nửa lượt xem 24 giờ. Không đo vượt median. | I C | Trung bình (0110) |
 
 Tin cậy tạm tính theo mục 9 của [protocol](../../team-synthesis/review-protocol.md). Bốn chữ số lần lượt ứng với thiết kế, dữ liệu, đối chứng và metric. 1 là có căn cứ, 0 là chưa đủ căn cứ cộng điểm. N/A ở cột Code nghĩa là chưa tìm thấy liên kết mã nguồn của nghiên cứu trong PDF.
 

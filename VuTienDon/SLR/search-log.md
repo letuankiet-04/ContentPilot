@@ -64,10 +64,10 @@ Chọn bài này vì mô hình F7NML dùng lượt xem bảy ngày đầu để 
 
 | Hướng | Seed | Số liên kết thu được | Sau loại trùng | INCLUDE vòng 1 | Ghi chú |
 |---|---|---|---|---|---|
-| Lùi (references) | 10.1145/3411174.3411186 | 19 | 19 | — | VTD-SB-0001–0019 theo thứ tự tài liệu tham khảo |
-| Tiến (citing) | 10.1145/3411174.3411186 | 7 | 6 | — | VTD-SB-0020–0025. Trùng VTD-OA-0039 (EC-D) |
+| Lùi (references) | 10.1145/3411174.3411186 | 19 | 19 | 2 | VTD-SB-0001–0019 theo thứ tự tài liệu tham khảo |
+| Tiến (citing) | 10.1145/3411174.3411186 | 7 | 6 | 0 | VTD-SB-0020–0025. Trùng VTD-OA-0039 (EC-D) |
 
-Một lượt mỗi chiều, không lặp. Cả 25 bài mới trong 01 chờ người thứ hai sàng V1. Đối chiếu DOI và tiêu đề chuẩn hóa trong tập cá nhân. Giữ trùng liên thành viên cho bước gộp.
+Một lượt mỗi chiều, không lặp. Theo phân công 26/12, Đơn phụ trách cả hai vòng snowball trên dữ liệu mình thu. Đây là ngoại lệ về phân vai. Đối chiếu DOI và tiêu đề chuẩn hóa trong tập cá nhân. Giữ trùng liên thành viên cho bước gộp.
 
 - Lùi. [Semantic Scholar](https://www.semanticscholar.org/paper/8361bbd30968fc5b14dc762c7eaf9826cf046075) báo 19 references nhưng API trả data=null. Đọc danh mục [1]–[19] ở trang in 129 của PDF seed. [OpenAlex](raw/VTD-OA-0076-back-openalex-20261225.json) với filter=cited_by:W3082237945 cung cấp 18 mục, gồm 17 DOI khớp và [11] khớp tiêu đề, tác giả. Mục [7] lấy từ PDF, để trống metadata chưa xác minh.
 - Tiến. [Semantic Scholar](raw/VTD-OA-0076-fwd-s2-20261225.json) qua endpoint /paper/8361bbd30968fc5b14dc762c7eaf9826cf046075/citations, limit=100. [OpenAlex](raw/VTD-OA-0076-fwd-openalex-20261225.json) với filter=cites:W3082237945 chỉ dùng đối chiếu metadata, không cộng thêm kết quả. VTD-SB-0020 dùng bản công bố thay arXiv cùng tiêu đề và nhóm tác giả.
@@ -145,3 +145,11 @@ Không bài nào đạt đồng thời ≥3/4 PICO và 10–200 trích dẫn. 00
 ### Hỗ trợ AI
 
 Ngày 24–25/12/2026, Codex hỗ trợ kiểm tra metadata, truy xuất và tóm tắt 18 PDF, chỉ vị trí bảng/hình và đề xuất nhãn V2 cùng mức độ gần RQ để Đơn rà soát. Số liệu Evidence Table còn chờ đối chiếu trực tiếp.
+
+## 26/12/2026 · Truy xuất lại 18 bài Unsure
+
+Ba bài 0021, 0034 và 0079 đã có PDF đọc được, còn vướng tiêu chí. Với 15 bài thiếu toàn văn, tra tiêu đề trên arXiv và locations theo DOI trên OpenAlex. Không tìm được bản arXiv khớp. 12 DOI không trả URL PDF, 0024 ngắt kết nối, 0056 và 0081 trả 403. Cổng library.fpt.edu.vn trả 403 trước khi tìm từng bài. Unpaywall trả 422 khi thử DOI 0009 do yêu cầu email, chưa tra cứu được qua dịch vụ này. Chưa áp dụng EC-A.
+
+Snowball V1 có 2 INCLUDE, 5 Unsure và 18 EXCLUDE. V2 có 3 INCLUDE, 2 EXCLUDE, 2 Unsure. Đọc bản trong LeTuanKiet/SLR/papers tại 693d14f (0008 từ OA-0089, 0012 từ ACM-0001, 0020 từ SB-0035), arXiv 1711.10718 và 2111.03819. 0013 và 0021 chưa lấy được PDF. AI hỗ trợ đối chiếu và đề xuất nhãn.
+
+Đơn kiểm tra trực tiếp hai liên kết ngày 26/12. [VTD-SB-0013](https://doi.org/10.1016/j.eswa.2019.05.015) yêu cầu trả phí. [VTD-SB-0021](https://doi.org/10.1007/s13278-022-00969-7) tạm thời không truy cập được. Chưa tìm được bản mở qua arXiv, OpenAlex hoặc tìm theo tiêu đề. Chưa áp dụng EC-A.
