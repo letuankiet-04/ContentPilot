@@ -1,12 +1,12 @@
-# Bàn giao V1 sang V2 · VTD-OA-S01 · 25/12/2026
+# Bàn giao V1 sang V2 · VTD-OA-S01 · 26/12/2026
 
-[01](01_all_records.csv) giữ đủ 93 bản ghi search và bổ sung 25 bản ghi snowball. Phần bàn giao dưới đây chỉ tính 93 bản ghi search. [02](02_after_screening_v1.csv) gồm 10 INCLUDE và 23 Unsure. Khi cập nhật V2, giữ nguyên các trường V1 và đồng bộ theo record_id giữa hai file.
+[01](01_all_records.csv) giữ đủ 93 bản ghi search và bổ sung 25 bản ghi snowball. [02](02_after_screening_v1.csv) gồm 40 bài chuyển V2 (33 search và 7 snowball). [03](03_final_included.csv) gồm 11 bài INCLUDE (8 search và 3 snowball). Khi cập nhật V2, giữ nguyên các trường V1 và đồng bộ theo record_id giữa hai file.
 
-Theo [phân công ngày 25/12](../../notes.md) và [nhật ký kiểm chéo](crosscheck.md), Bách sàng 45 bài, chuyển 19 bài cho Đơn đọc toàn văn. Kiệt sàng 48 bài, chuyển 14 bài. Kiệt kiểm chéo phần Bách, Phước phụ trách kiểm chéo phần Kiệt.
+Theo [phân công ngày 25/12](../../notes.md) và [nhật ký kiểm chéo](crosscheck.md), Bách sàng 45 bài, chuyển 19 bài cho Đơn đọc toàn văn. Kiệt sàng 48 bài, chuyển 14 bài. Kiệt kiểm chéo phần Bách, Khoa thay Phước phụ trách kiểm chéo phần Kiệt từ 26/12.
 
-## Snowball chờ V1
+## Kết quả snowball
 
-Lọc record_id bắt đầu bằng VTD-SB- trong 01. Có 19 bài lùi và 6 bài tiến chưa sàng. Giữ nguyên 93 quyết định V1 trước đó. Xem [nguồn và cách loại trùng](search-log.md).
+V1 loại 18/25 bài. V2 nhận 0008, 0012 và 0020, loại 0011 và 0024. VTD-SB-0013 và VTD-SB-0021 còn chờ toàn văn. Xem [nguồn và cách loại trùng](search-log.md).
 
 ## Phạm vi và kiểm chéo
 
