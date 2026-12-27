@@ -1,6 +1,6 @@
 # Kiểm chéo
 
-Người kiểm: Lê Tuấn Kiệt (kiểm chéo cho Vũ Tiến Đơn; soạn cùng Claude)
+Người kiểm: Lê Tuấn Kiệt (kiểm chéo cho Vũ Tiến Đơn; người chạy: Lê Tuấn Kiệt, dùng Claude)
 Ngày quyết định độc lập: 2026-12-19 · Ngày đối chiếu: 2026-12-25
 
 ## Thay đổi phạm vi (2026-12-25)

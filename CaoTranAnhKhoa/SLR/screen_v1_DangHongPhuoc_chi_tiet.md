@@ -2,7 +2,7 @@
 
 - **Người sàng:** Cao Trần Anh Khoa · **Ngày:** 2026-12-19
 - **File được sàng:** `DangHongPhuoc/SLR/01_all_records.csv` (42 record, IEEE-0001 đến IEEE-0042)
-- **Trạng thái:** BẢN NHÁP do Claude hỗ trợ soạn. Theo `review-protocol.md` mục 14, quyết định nhận/loại do người sàng chịu trách nhiệm: Khoa cần đọc lại từng dòng và sửa trong CSV nếu không đồng ý.
+- **Trạng thái:** BẢN NHÁP do Cao Trần Anh Khoa soạn, dùng Claude hỗ trợ. Theo `review-protocol.md` mục 14, quyết định nhận/loại do người sàng chịu trách nhiệm: Khoa cần đọc lại từng dòng và sửa trong CSV nếu không đồng ý.
 
 ## 1. Kết quả
 
@@ -131,7 +131,7 @@ git push -u origin rbl1/cao-tran-anh-khoa
 
 Dòng mẫu cho bảng "Dùng tool AI":
 
-| Ngày | Tool | Câu hỏi nguyên văn | Số paper đã mở | Số giữ lại và vì sao |
-|---|---|---|---|---|
-| 2026-12-19 | Claude (Sonnet 5.5) | "giúp tôi sàng vòng 1 cho phước, làm chi tiết nhất" | 0 bản full text. Đọc abstract 42 record trong CSV của Phước; tra web thêm cho 6 bài (0003, 0010, 0014, 0015, 0031, 0040) | Gợi ý đưa 25 record sang vòng 2 (16 INCLUDE + 9 Unsure), gợi ý loại 17. Quyết định cuối do Khoa; Khoa đã kiểm lại từng dòng (điền sau khi kiểm xong). |
+| Ngày | Người chạy | Tool | Câu hỏi nguyên văn | Số paper đã mở | Số giữ lại và vì sao |
+|---|---|---|---|---|---|
+| 2026-12-19 | Cao Trần Anh Khoa | Claude (Sonnet 5.5) | "giúp tôi sàng vòng 1 cho phước, làm chi tiết nhất" | 0 bản full text. Đọc abstract 42 record trong CSV của Phước; tra web thêm cho 6 bài (0003, 0010, 0014, 0015, 0031, 0040) | Gợi ý đưa 25 record sang vòng 2 (16 INCLUDE + 9 Unsure), gợi ý loại 17. Quyết định cuối do Khoa; Khoa đã kiểm lại từng dòng (điền sau khi kiểm xong). |
 

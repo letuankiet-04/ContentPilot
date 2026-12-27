@@ -1,11 +1,11 @@
 # rq-check.md — Lê Tuấn Kiệt
 
-> **BẢN NHÁP (24/12/2026)**, soạn cùng Claude từ `evidence-table.md` của Kiệt; Kiệt phải tự đọc lại từng dòng trước khi nộp. Ghi vào mục AI-use của search-log.
-> Phạm vi hiện tại: 12 bài INCLUDE vòng 2. Bổ sung khi xong vòng 2 cho 36 bài Unsure và lớp tìm bổ sung "cold-start".
+**Người phụ trách:** Lê Tuấn Kiệt (PL) — duyệt bảng P/I/C/O, viết câu khoảng trống ban đầu và kết luận bằng lời của mình, điền loại T/M/D/C.  
+**Trạng thái:** nháp 27/12/2026, chờ Lê Tuấn Kiệt duyệt.
 
 ## 1. Khoảng trống ban đầu (ghi trước khi đếm)
 
-Ngày ghi: 24/12/2026 — *Kiệt xác nhận hoặc sửa câu này bằng lời của mình*
+Ngày ghi: 24/12/2026
 
 > Chưa có nghiên cứu nào kiểm tra một mô hình học máy chung cho nhiều kênh có dự đoán đúng hơn luật heuristic đơn giản việc video kế tiếp vượt median lượt xem gần đây của kênh hay không, khi đánh giá trên kênh chưa thấy, với kênh YouTube 10k–100k người đăng ký.
 
@@ -33,20 +33,31 @@ Ký hiệu: ✔ khớp · ◐ một phần · ✘ không. Cột "Khớp /4" ch�
 | SB-0049 | F7NML, ICCCM 2020 | ◐ có đặc trưng kênh | ◐ lượt xem 7 ngày đầu | ✔ luật UL | ◐ | 1 | k-fold; một tuần dữ liệu; không theo kênh |
 | SB-0040 | Gupta et al., AIP 2024 | ◐ trending | ◐ | ✘ | ◐ | 0 | "Accuracy" không định nghĩa; 70/30 |
 | SB-0037 | Nisa et al., Electronics 2021 | ◐ | ✘ dùng views làm đầu vào | ✘ | ◐ | 0 | Nhãn từ likes/comments; số liệu không nhất quán |
+| OA-0006 | Chang & Chien, IEEE GEM 2025 (trùng IEEE-0004) | ◐ 370 kênh | ◐ nhiều kênh nhưng có avg_day_views (rò rỉ) | ✘ | ◐ | 0 | Random 80/20; accuracy 99,24% nghi rò rỉ |
+| OA-0007 | Manikandan et al., ICACRS 2022 (trùng IEEE-0001) | ◐ trending | ✘ dùng likes/comments | ✘ MLR | ◐ | 0 | Train/test ngẫu nhiên; chỉ video trending |
+| OA-0021 | Prachi et al., I2CT 2024 (trùng IEEE-0016) | ◐ | ✘ dùng likes/comments | ✘ LR | ◐ | 0 | Random 80/20 |
+| OA-0025 | Endait et al., ICSIT 2025 (trùng IEEE-0005) | ◐ trending | ◐ có thử riêng đặc trưng trước đăng (R² 0,04) | ✘ LR, Lasso | ◐ | 0 | Kết quả cao chỉ nhờ likes/comments |
+| OA-0046 | Nguyen et al., HPCC 2019 (trùng IEEE-0026) | ◐ video top | ◐ chuỗi lượt xem | ✘ DA-RNN | ◐ | 0 | Dự báo ngắn hạn chuỗi thời gian |
+| OA-0057 | Anitha et al., ICMLAS 2025 (trùng IEEE-0022) | ◐ | ◐ | ✘ | ◐ | 0 | Không mô tả dataset, target, cách chia |
+| SB-0035 | Sargsyan et al., LOD 2025 (arXiv 2507.21187) | ◐ 71 kênh tin tức | ✔ đặc trưng video + kênh, nhiều kênh | ✔ luật theo half-life trung bình của kênh | ✘ target là độ trễ half-life | 2 | Split 80/20 ngẫu nhiên; chỉ kênh tin tức |
+| CS-0001 | Tyulemissova et al., MAKE 2026 | ✔ YouNiverse, > 10k subscriber | ✔ LightGBM nhiều kênh | ✔ baseline chỉ subscriber | ✘ cấp kênh, không phải video kế tiếp; chia ngẫu nhiên | **3** | Subscriber đo lúc crawl (tác giả tự nêu); không thử kênh chưa thấy |
+| CS-0003 | Huang et al., JOEBM 2025 | ◐ 72 YouTuber Đài Loan | ✔ đặc trưng trước khi đăng + views 3 video trước | ✘ không có baseline | ◐ 3 lớp chia đều, chia theo thời gian | 1 | Không thử kênh chưa thấy |
+| ACM-0002 | Huynh et al., ICCAI 2026 (trùng CTAK-S2-0057) | ◐ trending nhiều nước | ◐ đặc trưng ngày đầu | ✘ Ridge, MLP, RF | ◐ temporal holdout, không trùng video_id | 0 | Target là lifespan trending |
 
-**Kết luận (chọn 1 trong 4 theo RBL-2 — Kiệt điền đúng tên kết luận):** không bài nào khớp ≥ 3/4; cao nhất 1/4 (OA-0089, SB-0049, đều chỉ khớp C). Trong nguồn của Kiệt, chưa có paper làm đúng RQ. Bài gần nhất biết được ngoài nguồn này: Tyulemissova et al. 2026 (YouNiverse, cấp kênh; tìm qua Consensus, chưa sàng).
+**Kết luận (chọn 1 trong 4 theo RBL-2 — Kiệt điền đúng tên kết luận):** chưa có paper làm đúng RQ. Cao nhất là **CS-0001 Tyulemissova 2026: 3/4 (P I C)**. Bài này dùng chính YouNiverse và có baseline đơn giản, nhưng dự đoán ở cấp **kênh** chứ không phải video kế tiếp, và chia dữ liệu ngẫu nhiên nên không có đánh giá trên kênh chưa thấy. SB-0035 đạt 2/4 (I C). Nhãn tính mới dự kiến: **extension** của CS-0001.
 
-## 3. Khoảng trống sau khi đếm (12 bài)
+## 3. Khoảng trống sau khi đếm (22 bài)
 
 Gạch những hạn chế đã có paper khác giải quyết; khoảng trống **mạnh** khi ≥ 3 paper cùng nêu.
 
 | Hạn chế | Paper nêu / mắc | Đã có paper giải quyết? | Số paper | Loại (T/M/D/C) | Mạnh/Yếu |
 |---|---|---|---|---|---|
-| Không đánh giá trên kênh chưa thấy (chia theo video hoặc không theo kênh) | Cả 12 | Chưa (Tyulemissova 2026 chia theo thời gian ở cấp kênh, không ở cấp video) | 12 | [điền theo RBL-0] | Mạnh |
-| Phụ thuộc dữ liệu sau khi đăng (lượt xem sớm, tweet, likes) | ACM-0001, OA-0089, OA-0016, OA-0003, OA-0044, SB-0049, SB-0037 | Chưa trong nguồn này (Endait 2025 của Phước cho thấy R² giảm còn 0,04 khi bỏ) | 7 | [điền] | Mạnh |
-| Không so với luật/baseline đơn giản | 10/12 (trừ OA-0089, SB-0049) | Một phần: OA-0089, SB-0049 có luật, nhưng luật cần lượt xem sớm | 10 | [điền] | Mạnh |
-| Ngưỡng/nhãn không theo từng kênh | OA-0042 (median chung), OA-0091 (top/bottom chung) | Chưa | 2 | [điền] | Yếu (< 3) |
-| Dữ liệu nhỏ hoặc một thể loại | OA-0024, OA-0091, OA-0042, OA-0035 | YouNiverse có thể giải quyết | 4 | [điền] | Mạnh |
+| Không đánh giá trên kênh chưa thấy | Cả 22 | Chưa (CS-0001 cấp kênh, chia ngẫu nhiên) | 22 | [điền theo RBL-0] | Mạnh |
+| Phụ thuộc dữ liệu sau khi đăng (lượt xem sớm, likes/comments) | ACM-0001, OA-0089, OA-0016, OA-0003, OA-0044, SB-0049, SB-0037, OA-0006, OA-0007, OA-0021, OA-0025, OA-0046 | Một phần: CS-0003 chỉ dùng đặc trưng trước khi đăng; OA-0025 cho thấy R² chỉ 0,04 khi bỏ | 12 | [điền] | Mạnh |
+| Không so với luật/baseline đơn giản | 18/22 (trừ OA-0089, SB-0049, SB-0035, CS-0001) | Một phần: 4 bài có luật nhưng 2 luật cần lượt xem sớm | 18 | [điền] | Mạnh |
+| Ngưỡng/nhãn không theo từng kênh | OA-0042 (median chung), OA-0091, CS-0003 (chia đều toàn bộ) | Chưa | 3 | [điền] | Mạnh |
+| Dữ liệu nhỏ, một thể loại hoặc chỉ trending | OA-0024, OA-0091, OA-0042, OA-0035, OA-0007, OA-0025, SB-0035 | Một phần: CS-0001 dùng YouNiverse 131 nghìn kênh | 7 | [điền] | Mạnh |
+| Chưa có bài giới hạn kênh 10k–100k | Cả 22 | Chưa | 22 | [điền] | Mạnh |
 
 ## 4. Khả thi (giá trị cụ thể của nhóm)
 

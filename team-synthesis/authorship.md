@@ -1,6 +1,6 @@
 # Authorship và đóng góp
 
-Cột RBL-1 cập nhật 26/12/2026 theo lịch sử commit và các file trong repo (soạn cùng Claude, Kiệt duyệt). Vai trò Giai đoạn 2 theo README, nhóm chốt ở buổi họp đầu Giai đoạn 2.
+Cột RBL-1 cập nhật 26/12/2026 theo lịch sử commit và các file trong repo (PL cập nhật). Vai trò Giai đoạn 2 theo README, nhóm chốt ở buổi họp đầu Giai đoạn 2.
 
 | Thành viên | Thư mục | Vai trò (PL/DG/LR/MS/RW) và nguồn tìm | Đóng góp RBL-1 | Đóng góp RBL-2..5 |
 |---|---|---|---|---|

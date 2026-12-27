@@ -35,3 +35,9 @@ desktop.ini
 
 # File lớn (bỏ dấu # nếu data > 100MB)
 # data/raw/
+
+# Dữ liệu YouNiverse (không commit)
+data/raw/*.gz
+data/raw/*.feather
+data/raw/*.zst
+data/raw/*.jsonl

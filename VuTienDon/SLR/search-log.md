@@ -153,3 +153,7 @@ Ba bài 0021, 0034 và 0079 đã có PDF đọc được, còn vướng tiêu ch
 Snowball V1 có 2 INCLUDE, 5 Unsure và 18 EXCLUDE. V2 có 3 INCLUDE, 2 EXCLUDE, 2 Unsure. Đọc bản trong LeTuanKiet/SLR/papers tại 693d14f (0008 từ OA-0089, 0012 từ ACM-0001, 0020 từ SB-0035), arXiv 1711.10718 và 2111.03819. 0013 và 0021 chưa lấy được PDF. AI hỗ trợ đối chiếu và đề xuất nhãn.
 
 Đơn kiểm tra trực tiếp hai liên kết ngày 26/12. [VTD-SB-0013](https://doi.org/10.1016/j.eswa.2019.05.015) yêu cầu trả phí. [VTD-SB-0021](https://doi.org/10.1007/s13278-022-00969-7) tạm thời không truy cập được. Chưa tìm được bản mở qua arXiv, OpenAlex hoặc tìm theo tiêu đề. Chưa áp dụng EC-A.
+
+## 27/12/2026 · Hỗ trợ AI giai đoạn 2
+
+Người chạy: Lê Tuấn Kiệt (PL), dùng Claude soạn nháp rq-check.md từ evidence-table của Đơn: bảng P/I/C/O, câu khoảng trống ban đầu, kết luận. Đơn duyệt, sửa bằng lời của mình và ghi ngày duyệt: ……
