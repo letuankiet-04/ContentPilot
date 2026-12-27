@@ -36,7 +36,7 @@ Mỗi lượt tìm một khối. Chuỗi gốc (String A, String B) nằm ở te
   ```
 - Bộ lọc: year=2017-2026. Semantic Scholar tìm theo tiêu đề và tóm tắt.
 - Số kết quả: 68 bản ghi, không trùng nhau theo DOI và tiêu đề chuẩn hóa. Theo đối chiếu ngày 20/12, 65 bài đã có trong dữ liệu của các thành viên khác (PL gộp trùng ở bước 4).
-- Người thực hiện: Cao Trần Anh Khoa (Claude chạy API theo yêu cầu)
+- Người thực hiện: Cao Trần Anh Khoa (dùng Claude chạy API)
 - Lý do quyết định: Scopus không truy cập được. PL đồng ý dùng Semantic Scholar thay Scopus, chỉ lấy lượt String B′ (68 record). Đã đưa đủ 68 record vào 01_all_records.csv (CTAK-S2-0001 đến CTAK-S2-0068), database = Semantic Scholar, screen_v1 để trống.
 
 ### Lượt 2026-12-20 (Semantic Scholar, bảy chuỗi mở rộng S02a đến S02g) — PL KHÔNG đồng ý dùng; không đưa vào 01_all_records.csv
@@ -67,7 +67,7 @@ Mỗi lượt tìm một khối. Chuỗi gốc (String A, String B) nằm ở te
   ("youtube viewership"~4 | "youtube popularity"~4 | "youtube engagement"~4 | "youtube views"~4 | "youtube subscribers"~4 | "youtube virality"~4) + (model* | "machine learning" | regression | "time series" | "deep learning" | analytic*) -sentiment* -recommend* -patient* -medical -health* -surgery -clinical -disease* -student* -"view count" -"video views" -"video popularity" -"popularity prediction" -"video performance"
   ```
 - Số kết quả: 1741 bản ghi (S02a 813, S02b 15, S02c 94, S02d 212, S02e 280, S02f 76, S02g 251), chưa gộp trùng giữa chuỗi. Sau lọc và loại trùng với dữ liệu team: 61 bài mới, rút còn 23 bài.
-- Người thực hiện: Cao Trần Anh Khoa (Claude chạy API theo yêu cầu)
+- Người thực hiện: Cao Trần Anh Khoa (dùng Claude chạy API)
 - Lý do quyết định: tìm thêm bài khi String B′ cho ít kết quả; trùng với team tối đa 10%. Bỏ khối I và khối O của B′. Không đưa vào 01_all_records.csv và không tính vào PRISMA (PL quyết định ngày 2026-12-20: chỉ dùng lượt String B′).
 
 ### Lens.org — CHƯA CHẠY
@@ -102,15 +102,15 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 
 ## Dùng tool AI
 
-| Ngày | Tool | Câu hỏi nguyên văn | Số paper đã mở | Số giữ lại và vì sao |
-|---|---|---|---|---|
-| 2026-12-19 | Claude + Gemini | "giúp tôi sàng vòng 1 cho phước, làm chi tiết nhất" | 26 | Đề xuất screen_v1 và reason_v1 cho 42 record IEEE của Phước: 16 INCLUDE, 17 EXCLUDE, 9 Unsure, dựa trên tiêu đề và tóm tắt. Khoa duyệt rồi nộp (commit 951e4e9). |
-| 2026-12-20 | Claude | "thử chạy String B′ trên Semantic Scholar và Lens.org đi hãy tìm tầm 60 bài" | 0 | Chạy String B′ trên Semantic Scholar (68 bản ghi). Lens không chạy được (cần CAPTCHA). Chưa quyết định nhận/loại. |
-| 2026-12-20 | Claude | "tim kiếm bài mới, hạn chế việc trùng lăp, tối đa chỉ được trùng 10% trên tổng số" | 87 | Chạy bảy chuỗi S02a đến S02g, loại trùng với dữ liệu team, còn 61 bài. Chưa quyết định nhận/loại; PL không dùng kết quả này. |
-| 2026-12-20 | Claude | "kiểm duyêt lại chất lượng và rút thành 23 bài tinh túy và thỏa mãn các yêu cầu đề ra nhất" | 7 bài đọc chi tiết; 3 trang nhà xuất bản mở để lấy tóm tắt | Chấm 61 bài theo IC/EC và bốn câu hỏi chất lượng, đề xuất 23 bài xếp hạng. Chỉ là gợi ý; nhóm quyết định nhận/loại. |
-| 2026-12-20 | Claude | "Sàng vòng 1 cho 15 bài snowball của Phước" | 0 | Đề xuất screen_v1 và reason_v1 cho IEEE-SB-0001 đến 0015 (DangHongPhuoc/SLR/01_all_records.csv): 2 INCLUDE, 5 EXCLUDE, 8 Unsure, dựa trên tiêu đề và abstract. Khoa duyệt lại rồi nộp. |
-| 2026-12-25 | Gemini (Antigravity) | "làm bước 2, kiểm kĩ càng" / "làm bước 3 đi" / "giữ unsure, ở điểm 1 và điểm 2. còn điểm 3 ok" | 27 file PDF đọc toàn văn (12 từ repo nhóm, 8 tải Open Access, 7 tải tay) + 9 bài rà metadata/abstract | Hỗ trợ đối chiếu PDF, trích xuất nội dung Table/Figure và tổng hợp đề xuất vòng 2 cho 36 bài theo `ie_criteria.md`. Khoa tự quyết định giữ `Unsure` cho 2 bài chưa có PDF (`CTAK-S2-0041`, `0056`), chốt 14 `INCLUDE`, 13 `EXCLUDE`, 9 `Unsure` và duyệt ghi file. |
-| 2026-12-25 | Gemini (Antigravity) | "làm 2 việc chưa làm kia" (kiểm chéo 20% Kiệt + snowball Khoa) | 2 PDF snowball arXiv (`CTAK-SB-0026`, `CTAK-SB-0030`) + 5 PDF trong `LeTuanKiet/SLR/papers/` (`OA-0024`, `0035`, `0091`, `SB-0035`, `0037`) + 21 abstract mù kiểm chéo V1 Kiệt | Chạy snowball OpenAlex 1 lượt từ `CTAK-S2-0017` (58 bản ghi → thêm 2 `INCLUDE` mới hoàn toàn cho nhóm và 2 `Unsure`); kiểm chéo độc lập 21/105 (20%) vòng 1 Phước sàng cho Kiệt (đồng thuận 95,24%, κ = 0,918, 0 bất đồng thật) và 5/21 (23,8%) Evidence Table của Kiệt ghi vào `LeTuanKiet/SLR/crosscheck.md`. |
+| Ngày | Người chạy | Tool | Câu hỏi nguyên văn | Số paper đã mở | Số giữ lại và vì sao |
+|---|---|---|---|---|---|
+| 2026-12-19 | Cao Trần Anh Khoa | Claude + Gemini | "giúp tôi sàng vòng 1 cho phước, làm chi tiết nhất" | 26 | Đề xuất screen_v1 và reason_v1 cho 42 record IEEE của Phước: 16 INCLUDE, 17 EXCLUDE, 9 Unsure, dựa trên tiêu đề và tóm tắt. Khoa duyệt rồi nộp (commit 951e4e9). |
+| 2026-12-20 | Cao Trần Anh Khoa | Claude | "thử chạy String B′ trên Semantic Scholar và Lens.org đi hãy tìm tầm 60 bài" | 0 | Chạy String B′ trên Semantic Scholar (68 bản ghi). Lens không chạy được (cần CAPTCHA). Chưa quyết định nhận/loại. |
+| 2026-12-20 | Cao Trần Anh Khoa | Claude | "tim kiếm bài mới, hạn chế việc trùng lăp, tối đa chỉ được trùng 10% trên tổng số" | 87 | Chạy bảy chuỗi S02a đến S02g, loại trùng với dữ liệu team, còn 61 bài. Chưa quyết định nhận/loại; PL không dùng kết quả này. |
+| 2026-12-20 | Cao Trần Anh Khoa | Claude | "kiểm duyêt lại chất lượng và rút thành 23 bài tinh túy và thỏa mãn các yêu cầu đề ra nhất" | 7 bài đọc chi tiết; 3 trang nhà xuất bản mở để lấy tóm tắt | Chấm 61 bài theo IC/EC và bốn câu hỏi chất lượng, đề xuất 23 bài xếp hạng. Chỉ là gợi ý; nhóm quyết định nhận/loại. |
+| 2026-12-20 | Cao Trần Anh Khoa | Claude | "Sàng vòng 1 cho 15 bài snowball của Phước" | 0 | Đề xuất screen_v1 và reason_v1 cho IEEE-SB-0001 đến 0015 (DangHongPhuoc/SLR/01_all_records.csv): 2 INCLUDE, 5 EXCLUDE, 8 Unsure, dựa trên tiêu đề và abstract. Khoa duyệt lại rồi nộp. |
+| 2026-12-25 | Cao Trần Anh Khoa | Gemini (Antigravity) | "làm bước 2, kiểm kĩ càng" / "làm bước 3 đi" / "giữ unsure, ở điểm 1 và điểm 2. còn điểm 3 ok" | 27 file PDF đọc toàn văn (12 từ repo nhóm, 8 tải Open Access, 7 tải tay) + 9 bài rà metadata/abstract | Hỗ trợ đối chiếu PDF, trích xuất nội dung Table/Figure và tổng hợp đề xuất vòng 2 cho 36 bài theo `ie_criteria.md`. Khoa tự quyết định giữ `Unsure` cho 2 bài chưa có PDF (`CTAK-S2-0041`, `0056`), chốt 14 `INCLUDE`, 13 `EXCLUDE`, 9 `Unsure` và duyệt ghi file. |
+| 2026-12-25 | Cao Trần Anh Khoa | Gemini (Antigravity) | "làm 2 việc chưa làm kia" (kiểm chéo 20% Kiệt + snowball Khoa) | 2 PDF snowball arXiv (`CTAK-SB-0026`, `CTAK-SB-0030`) + 5 PDF trong `LeTuanKiet/SLR/papers/` (`OA-0024`, `0035`, `0091`, `SB-0035`, `0037`) + 21 abstract mù kiểm chéo V1 Kiệt | Chạy snowball OpenAlex 1 lượt từ `CTAK-S2-0017` (58 bản ghi → thêm 2 `INCLUDE` mới hoàn toàn cho nhóm và 2 `Unsure`); kiểm chéo độc lập 21/105 (20%) vòng 1 Phước sàng cho Kiệt (đồng thuận 95,24%, κ = 0,918, 0 bất đồng thật) và 5/21 (23,8%) Evidence Table của Kiệt ghi vào `LeTuanKiet/SLR/crosscheck.md`. |
 
 ## Lịch sử điều chỉnh
 
@@ -118,3 +118,7 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 |---|---|---|---|---|---|
 | 2026-12-20 | Scopus thay bằng Semantic Scholar | Scopus (không truy cập được) | String B′ cú pháp S2, 2017–2026 | FPT không có trong danh sách tổ chức Elsevier; PL đồng ý 2026-12-20 | Cao Trần Anh Khoa |
 | 2026-12-20 | Semantic Scholar | String B′ (68 bản ghi) | Bảy chuỗi mở rộng S02a đến S02g | Tìm bài mới, trùng tối đa 10%; bỏ khối I và O của B′; PL không đồng ý, không dùng | Cao Trần Anh Khoa |
+
+## 27/12/2026 · Hỗ trợ AI giai đoạn 2
+
+Người chạy: Lê Tuấn Kiệt (PL), dùng Claude soạn nháp rq-check.md từ evidence-table của Khoa: bảng P/I/C/O, câu khoảng trống ban đầu, kết luận. Khoa duyệt, sửa bằng lời của mình và ghi ngày duyệt: ……

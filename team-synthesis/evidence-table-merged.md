@@ -1,6 +1,6 @@
 # Bảng bằng chứng hợp nhất (evidence-table-merged)
 
-Cập nhật 26/12/2026 (soạn cùng Claude, Kiệt duyệt). Nguồn: `main` (commit 693d14f) cho Kiệt, Phước, Khoa, Bách; nhánh `rbl1/vu-tien-don` (86795eb) cho Đơn.
+Cập nhật 26/12/2026. Người phụ trách: Lê Tuấn Kiệt (PL). Nguồn: `main` (commit 693d14f) cho Kiệt, Phước, Khoa, Bách; nhánh `rbl1/vu-tien-don` (86795eb) cho Đơn.
 
 - **N = 34 paper INCLUDE duy nhất** (yêu cầu ≥ 12), gộp từ 65 dòng INCLUDE của 5 thành viên.
 - Bỏ trùng theo DOI, nếu không có DOI thì theo tiêu đề chuẩn hoá. Toàn nhóm: 472 bản ghi (sau bỏ trùng nội bộ) → 153 bản ghi trùng liên thành viên (EC-D) → 319 bản ghi duy nhất. Chi tiết: `dedup-log.csv`.

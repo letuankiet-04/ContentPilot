@@ -47,7 +47,7 @@ Mỗi lượt tìm một khối. Chuỗi gốc (String A, String B) nằm ở te
 
 - Ngày ghi: 2026-12-20
 - Tình trạng: 21/25 bài INCLUDE + Unsure vòng 1 đã có PDF trong SLR/papers/. Ban đầu Đặng Hồng Phước báo 5 bài dưới đây không tải được; IEEE-0024 sau đó đã tải được (2026-12-20), còn thiếu 4 bài.
-- Đã tra bản mở (Claude Code, 2026-12-20): OpenAlex và Semantic Scholar theo DOI, arXiv theo tiêu đề.
+- Đã tra bản mở (Đặng Hồng Phước chạy, dùng Claude Code, 2026-12-20): OpenAlex và Semantic Scholar theo DOI, arXiv theo tiêu đề.
 - Thư viện trường, Unpaywall, trang tác giả: Đặng Hồng Phước báo đã thử hết, không lấy được 4 bài (2026-12-20).
 - Quyết định (Đặng Hồng Phước, 2026-12-20): loại IEEE-0002, IEEE-0007, IEEE-0009, IEEE-0035 ở vòng 2 theo EC-A; đã ghi v2_decision = EXCLUDE, reason_v2 = EC-A trong 02_after_screening_v1.csv.
 
@@ -77,7 +77,7 @@ Mỗi lượt tìm một khối. Chuỗi gốc (String A, String B) nằm ở te
 ### Vòng 2 cho 10 bài snowball (bước 8, 2026-12-24)
 
 - Vòng 1 do Cao Trần Anh Khoa sàng (nhánh rbl1/cao-tran-anh-khoa, commit 241d1c3): 15 bài gồm 2 INCLUDE, 8 Unsure, 5 EXCLUDE. Đã chép screen_v1 và reason_v1 của Khoa sang 01, thêm 10 dòng INCLUDE/Unsure vào 02 (25 + 10 = 35 dòng).
-- Trạng thái: Claude Code đề xuất và ghi vào CSV (2026-12-24). Đặng Hồng Phước duyệt cả 7 quyết định ngày 2026-12-25: giữ IEEE-SB-0009; loại IEEE-SB-0001, 0002, 0003, 0004, 0005, 0008. Ba bài Unsure chưa quyết.
+- Trạng thái: Đặng Hồng Phước dùng Claude Code đề xuất và ghi vào CSV (2026-12-24). Đặng Hồng Phước duyệt cả 7 quyết định ngày 2026-12-25: giữ IEEE-SB-0009; loại IEEE-SB-0001, 0002, 0003, 0004, 0005, 0008. Ba bài Unsure chưa quyết.
 - Kết quả tạm: INCLUDE 1, EXCLUDE 6 (đều EC-O(4)), Unsure 3 (chưa có full text).
 
 | record_id | v2_decision | Mã | near_rq | Căn cứ | Bản đã đọc |
@@ -120,12 +120,12 @@ Full text còn thiếu (tra lại 2026-12-25; chưa ghi EC-A vì chưa thử th�
 - Vòng 1 giữ quyết định của người sàng (Cao Trần Anh Khoa): IEEE-0015 trở lại Unsure (vòng 2 vẫn INCLUDE sau khi đọc full text, nên kết quả cuối không đổi); IEEE-0036 giữ reason_v1 = EC-O(4).
 - Chép v2_decision, reason_v2, near_rq từ 02_after_screening_v1.csv sang 01_all_records.csv để 03 khớp với 01.
 - Thêm query và retrieved_date cho 15 dòng snowball (IEEE-SB-0001..0015). screen_v1 của 15 dòng này để Khoa sàng.
-- Soạn evidence-table.md cho 13 bài INCLUDE từ PDF trong papers/ (Kiệt, soạn cùng Claude). Phước cần đối chiếu các ô ghi "chưa trích được số".
+- Soạn evidence-table.md cho 13 bài INCLUDE từ PDF trong papers/ (người chạy: Lê Tuấn Kiệt, dùng Claude). Phước cần đối chiếu các ô ghi "chưa trích được số".
 
 ## Đối chiếu evidence table (2026-12-25)
 
 - Phạm vi: hai ô ghi "chưa trích được số" (IEEE-0024, IEEE-0039) và hai dòng cũng còn để ngỏ số (IEEE-0012 ghi "cần đối chiếu cột Table I", IEEE-0030 chỉ ghi "MAPE theo mô hình ở Table II–III").
-- Trạng thái: Claude Code đọc bảng trong PDF và ghi vào evidence-table.md, chờ Đặng Hồng Phước xác nhận.
+- Trạng thái: Đặng Hồng Phước dùng Claude Code đọc bảng trong PDF và ghi vào evidence-table.md, chờ Đặng Hồng Phước xác nhận.
 
 | record_id | Trước | Sau | Chỗ cần xem trong PDF |
 |---|---|---|---|
@@ -142,7 +142,7 @@ Full text còn thiếu (tra lại 2026-12-25; chưa ghi EC-A vì chưa thử th�
 
 ### Thêm IEEE-SB-0009 và viết lại cột Hạn chế (2026-12-25)
 
-- Trạng thái: Claude Code ghi vào evidence-table.md theo yêu cầu của Đặng Hồng Phước, chờ Phước xác nhận.
+- Trạng thái: Đặng Hồng Phước dùng Claude Code ghi vào evidence-table.md, chờ Phước xác nhận.
 - Thêm dòng IEEE-SB-0009, bài INCLUDE duy nhất còn thiếu. Bảng nay đủ 14 dòng như 03_final_included.csv. Số lấy từ Table 7–10 trên trang web MDPI; PDF chưa có trong papers/.
 - Viết lại cột Hạn chế của 13 dòng cũ theo lời tác giả (hướng dẫn RBL-1, bước 9). Đã tìm trong toàn văn từng bài, không chỉ phần kết luận.
   - Tác giả có nêu hạn chế hoặc giới hạn phạm vi (8 bài): IEEE-0005, 0011, 0012, 0024, 0026, 0033, 0039, IEEE-SB-0009.
@@ -170,7 +170,7 @@ Full text còn thiếu (tra lại 2026-12-25; chưa ghi EC-A vì chưa thử th�
 ## Xử lý kết quả kiểm chéo (2026-12-25)
 
 - Nguồn: crosscheck.md do Vũ Tiến Đơn ghi ngày 2026-12-24 (commit 3a9fb1f, đã có trên main).
-- Trạng thái: Claude Code đọc lại PDF và ghi; Đặng Hồng Phước duyệt ngày 2026-12-25.
+- Trạng thái: Đặng Hồng Phước dùng Claude Code đọc lại PDF và ghi; Đặng Hồng Phước duyệt ngày 2026-12-25.
 - Vòng 1: hai mẫu, mỗi mẫu 12/57 record. Trùng nhãn 11/12 (κ 0,874) và 9/12 (κ 0,571). Đơn giữ quyết định của Khoa ở cả bốn bài khác nhãn và nêu điểm cần xem ở vòng 2.
 - Kết quả xem lại: quyết định vòng 2 của bốn bài không đổi, nên 03 vẫn 14 dòng và các tổng trong PRISMA giữ nguyên.
 
@@ -230,17 +230,21 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 
 ## Dùng tool AI
 
-| Ngày | Tool | Câu hỏi nguyên văn | Số paper đã mở | Số giữ lại và vì sao |
-|---|---|---|---|---|
-| 2026-12-18 | Claude Code (Claude Opus 5.5) | "từ pico này làm string A gồm P I O"; "string B thì ra 25 bài nên lấy string A hay B"; "export về hộ tôi"; "ghi log vào search-log.md giúp tôi" | 0 | 0. Không dùng để tìm paper. Chỉ hỗ trợ: đối chiếu chuỗi với protocol (chọn String B′), thao tác Export BibTeX trên IEEE, chuyển BibTeX → 01_all_records.csv bằng script (kiểm 42 dòng, 0 ô trống doi/abstract/year), kiểm trùng sơ bộ trước khi kiểm bằng Zotero, soạn nội dung log. Mọi record đến từ export IEEE; quyết định nhận/loại chưa làm và do người sàng quyết. |
-| 2026-12-20 | Claude Code (Claude Opus 5.5) | Gửi ảnh hướng dẫn "Bước 6 · Lọc vòng 2 và ghi near_rq"; sau đó "đồng ý hết, ghi vào 02 và tạo 03" | 21 (trích chữ từ PDF trong SLR/papers/, đọc các đoạn về dữ liệu, phương pháp, kết quả; không đọc trọn từng bài) | Đề xuất giữ 14, loại 7 kèm lý do; Đặng Hồng Phước duyệt cả 21, sau đó loại thêm IEEE-0038 (còn 13). 4 bài EC-A do Đặng Hồng Phước quyết trước đó. |
-| 2026-12-20 | Claude Code (Claude Opus 5.5) | Gửi ảnh hướng dẫn "Bước 7 · Chọn seed và snowball một lượt"; "làm kỹ"; "tại sao lại chọn 15 làm seed"; "v chuyển nó sang include đi"; "xong bước 7 rồi đk"; gửi ảnh checklist Bước 7 | 15 (mức title/abstract, DOI đều mở được; chưa đọc full text). Lướt 43 tiêu đề (31 lùi, 12 tiến); đọc lại vài đoạn trong PDF của IEEE-0015 và IEEE-0012 | 15, thêm vào 01 để sàng vì tiêu đề nói về độ phổ biến, lượt xem hoặc tương tác. Bỏ 2 bài trùng; không thêm 26 mục (9 bài trước 2017, 17 mục ngoài chủ đề hoặc không phải paper). Đề xuất seed IEEE-0015. Nhận hay loại do người sàng vòng 1 quyết. |
-| 2026-12-24 | Claude Code (Claude Opus 5.6) | "Vòng 2 cho 10 bài snowball" | 6 (5 bài đọc các đoạn về dữ liệu, phương pháp, kết quả trong toàn văn: IEEE-SB-0001, 0002, 0004, 0005, 0009; 1 bài đọc abstract trên trang nhà xuất bản: IEEE-SB-0008). IEEE-SB-0003 quyết theo abstract có sẵn trong 01. | Đề xuất giữ 1 (IEEE-SB-0009, P I O), loại 6 theo EC-O(4) vì không có dữ liệu YouTube, để Unsure 3 bài chưa có full text. Đặng Hồng Phước duyệt cả 7 ngày 2026-12-25. |
-| 2026-12-25 | Claude Code (Claude Opus 5.6) | "Đối chiếu các ô “chưa trích được số” trong evidence table" | 13 (bảng kết quả trong PDF của cả 13 bài ở evidence-table.md) | Không dùng để tìm hay sàng paper. Điền số cho IEEE-0024, IEEE-0039, sửa IEEE-0012, IEEE-0030, xem mục "Đối chiếu evidence table". Chờ Đặng Hồng Phước xác nhận. |
-| 2026-12-25 | Claude Code (Claude Opus 5.6) | "xong hết chưa"; "có, làm luôn đi" (trả lời câu hỏi có thêm dòng IEEE-SB-0009, viết lại cột Hạn chế, bổ sung IEEE-0001 và IEEE-0026 không) | 14 (PDF của 13 bài: đọc phần kết luận và hạn chế, tìm từ khóa về hạn chế trong toàn văn; IEEE-SB-0009: đọc các mục dữ liệu, phương pháp, kết quả, hạn chế trên web MDPI) | Không dùng để tìm hay sàng paper. Nội dung đã sửa: xem mục "Thêm IEEE-SB-0009 và viết lại cột Hạn chế". Chờ Đặng Hồng Phước xác nhận. |
-| 2026-12-25 | Claude Code (Claude Opus 5.6) | "Cập nhật 03, PRISMA, search-log;"; "duyệt, ghi vào search-log" (trả lời câu hỏi có duyệt 7 quyết định vòng 2 của snowball và phần xử lý kiểm chéo không) | 5 (đọc lại vài đoạn trong PDF của IEEE-0004, 0011, 0013, 0015, 0024); tìm từ khóa trong toàn văn 14 bài INCLUDE | Không thêm paper, không đổi quyết định nào. Đếm lại 01, 02, 03 và PRISMA; tra lại bản mở của 3 bài chờ full text; ghi kết quả kiểm chéo của Đơn; sửa ghi chú IEEE-SB-0009 trong 01, 02, 03. Đặng Hồng Phước duyệt cùng ngày phần xử lý kiểm chéo và 7 quyết định vòng 2 của snowball; phần còn lại của dòng này chờ xác nhận. |
+| Ngày | Người chạy | Tool | Câu hỏi nguyên văn | Số paper đã mở | Số giữ lại và vì sao |
+|---|---|---|---|---|---|
+| 2026-12-18 | Đặng Hồng Phước | Claude Code (Claude Opus 5.5) | "từ pico này làm string A gồm P I O"; "string B thì ra 25 bài nên lấy string A hay B"; "export về hộ tôi"; "ghi log vào search-log.md giúp tôi" | 0 | 0. Không dùng để tìm paper. Chỉ hỗ trợ: đối chiếu chuỗi với protocol (chọn String B′), thao tác Export BibTeX trên IEEE, chuyển BibTeX → 01_all_records.csv bằng script (kiểm 42 dòng, 0 ô trống doi/abstract/year), kiểm trùng sơ bộ trước khi kiểm bằng Zotero, soạn nội dung log. Mọi record đến từ export IEEE; quyết định nhận/loại chưa làm và do người sàng quyết. |
+| 2026-12-20 | Đặng Hồng Phước | Claude Code (Claude Opus 5.5) | Gửi ảnh hướng dẫn "Bước 6 · Lọc vòng 2 và ghi near_rq"; sau đó "đồng ý hết, ghi vào 02 và tạo 03" | 21 (trích chữ từ PDF trong SLR/papers/, đọc các đoạn về dữ liệu, phương pháp, kết quả; không đọc trọn từng bài) | Đề xuất giữ 14, loại 7 kèm lý do; Đặng Hồng Phước duyệt cả 21, sau đó loại thêm IEEE-0038 (còn 13). 4 bài EC-A do Đặng Hồng Phước quyết trước đó. |
+| 2026-12-20 | Đặng Hồng Phước | Claude Code (Claude Opus 5.5) | Gửi ảnh hướng dẫn "Bước 7 · Chọn seed và snowball một lượt"; "làm kỹ"; "tại sao lại chọn 15 làm seed"; "v chuyển nó sang include đi"; "xong bước 7 rồi đk"; gửi ảnh checklist Bước 7 | 15 (mức title/abstract, DOI đều mở được; chưa đọc full text). Lướt 43 tiêu đề (31 lùi, 12 tiến); đọc lại vài đoạn trong PDF của IEEE-0015 và IEEE-0012 | 15, thêm vào 01 để sàng vì tiêu đề nói về độ phổ biến, lượt xem hoặc tương tác. Bỏ 2 bài trùng; không thêm 26 mục (9 bài trước 2017, 17 mục ngoài chủ đề hoặc không phải paper). Đề xuất seed IEEE-0015. Nhận hay loại do người sàng vòng 1 quyết. |
+| 2026-12-24 | Đặng Hồng Phước | Claude Code (Claude Opus 5.6) | "Vòng 2 cho 10 bài snowball" | 6 (5 bài đọc các đoạn về dữ liệu, phương pháp, kết quả trong toàn văn: IEEE-SB-0001, 0002, 0004, 0005, 0009; 1 bài đọc abstract trên trang nhà xuất bản: IEEE-SB-0008). IEEE-SB-0003 quyết theo abstract có sẵn trong 01. | Đề xuất giữ 1 (IEEE-SB-0009, P I O), loại 6 theo EC-O(4) vì không có dữ liệu YouTube, để Unsure 3 bài chưa có full text. Đặng Hồng Phước duyệt cả 7 ngày 2026-12-25. |
+| 2026-12-25 | Đặng Hồng Phước | Claude Code (Claude Opus 5.6) | "Đối chiếu các ô “chưa trích được số” trong evidence table" | 13 (bảng kết quả trong PDF của cả 13 bài ở evidence-table.md) | Không dùng để tìm hay sàng paper. Điền số cho IEEE-0024, IEEE-0039, sửa IEEE-0012, IEEE-0030, xem mục "Đối chiếu evidence table". Chờ Đặng Hồng Phước xác nhận. |
+| 2026-12-25 | Đặng Hồng Phước | Claude Code (Claude Opus 5.6) | "xong hết chưa"; "có, làm luôn đi" (trả lời câu hỏi có thêm dòng IEEE-SB-0009, viết lại cột Hạn chế, bổ sung IEEE-0001 và IEEE-0026 không) | 14 (PDF của 13 bài: đọc phần kết luận và hạn chế, tìm từ khóa về hạn chế trong toàn văn; IEEE-SB-0009: đọc các mục dữ liệu, phương pháp, kết quả, hạn chế trên web MDPI) | Không dùng để tìm hay sàng paper. Nội dung đã sửa: xem mục "Thêm IEEE-SB-0009 và viết lại cột Hạn chế". Chờ Đặng Hồng Phước xác nhận. |
+| 2026-12-25 | Đặng Hồng Phước | Claude Code (Claude Opus 5.6) | "Cập nhật 03, PRISMA, search-log;"; "duyệt, ghi vào search-log" (trả lời câu hỏi có duyệt 7 quyết định vòng 2 của snowball và phần xử lý kiểm chéo không) | 5 (đọc lại vài đoạn trong PDF của IEEE-0004, 0011, 0013, 0015, 0024); tìm từ khóa trong toàn văn 14 bài INCLUDE | Không thêm paper, không đổi quyết định nào. Đếm lại 01, 02, 03 và PRISMA; tra lại bản mở của 3 bài chờ full text; ghi kết quả kiểm chéo của Đơn; sửa ghi chú IEEE-SB-0009 trong 01, 02, 03. Đặng Hồng Phước duyệt cùng ngày phần xử lý kiểm chéo và 7 quyết định vòng 2 của snowball; phần còn lại của dòng này chờ xác nhận. |
 
 ## Lịch sử điều chỉnh
 
 | Ngày | Nguồn | Chuỗi trước | Chuỗi sau | Lý do | Người thực hiện |
 |---|---|---|---|---|---|
+
+## 27/12/2026 · Hỗ trợ AI giai đoạn 2
+
+Người chạy: Lê Tuấn Kiệt (PL), dùng Claude soạn nháp rq-check.md từ evidence-table của Phước: bảng P/I/C/O, câu khoảng trống ban đầu, kết luận. Phước duyệt, sửa bằng lời của mình và ghi ngày duyệt: ……

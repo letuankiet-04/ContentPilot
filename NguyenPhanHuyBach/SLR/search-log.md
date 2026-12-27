@@ -46,9 +46,9 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 
 ## Dùng tool AI
 
-| Ngày | Tool | Câu hỏi nguyên văn | Số paper đã mở | Số giữ lại và vì sao |
-|---|---|---|---|---|
-| 2026-12-18 | Claude (Anthropic) | Chạy String B′ trên arXiv API, giới hạn ti/abs, 2017–2026-12-18 | 4 (metadata + abstract) | 4, đưa hết vào 01_all_records.csv; sàng vòng 1 do Kiệt làm |
+| Ngày | Người chạy | Tool | Câu hỏi nguyên văn | Số paper đã mở | Số giữ lại và vì sao |
+|---|---|---|---|---|---|
+| 2026-12-18 | Lê Tuấn Kiệt (chạy thay Bách) | Claude (Anthropic) | Chạy String B′ trên arXiv API, giới hạn ti/abs, 2017–2026-12-18 | 4 (metadata + abstract) | 4, đưa hết vào 01_all_records.csv; sàng vòng 1 do Kiệt làm |
 
 ## Lịch sử điều chỉnh
 
@@ -70,3 +70,7 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 Nguyễn Phan Huy Bách xác nhận các quyết định V2 đã ghi ngày 24/12, số liệu Fig. 2(b) và Fig. 11 cùng điểm theo mục 9 của protocol. ARX-0002 giữ O, Trung bình (3/4). ARX-0004 giữ I O, Trung bình (2/4). ARX-0001 loại theo IC-P. Chưa có seed đủ 3/4, chưa thực hiện snowball chính thức.
 
 Codex cập nhật 2 dòng từ số liệu Bách xác nhận, kiểm tra liên kết mã nguồn ARX-0002, đối chiếu CSV, PDF và PRISMA, kiểm tra bảng Markdown và chuẩn bị Git. Không tìm thêm bài, không thay đổi tập nghiên cứu. Tập supplementary tiếp tục nằm ngoài PRISMA. Việc xác nhận số liệu từng hình không xác nhận đã đọc trọn PDF. Kiểm chéo độc lập vẫn chờ Phước.
+
+## 27/12/2026 · Hỗ trợ AI giai đoạn 2
+
+Người chạy: Lê Tuấn Kiệt (PL), dùng Claude soạn nháp rq-check.md từ evidence-table của Bách: bảng P/I/C/O, câu khoảng trống ban đầu, kết luận. Bách duyệt, sửa bằng lời của mình và ghi ngày duyệt: ……

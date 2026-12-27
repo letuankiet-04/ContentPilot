@@ -1,6 +1,6 @@
 # Bản đồ RQ và bằng chứng
 
-Trạng thái: ĐÃ ĐIỀN 26/12/2026 (soạn cùng Claude, Kiệt duyệt), từ `evidence-table-merged.md` (34 paper INCLUDE). RQ lấy từ rq-de-tai.md và review-protocol.md mục 1.
+Trạng thái: ĐÃ ĐIỀN 26/12/2026 (người phụ trách: Lê Tuấn Kiệt, PL), từ `evidence-table-merged.md` (34 paper INCLUDE). RQ lấy từ rq-de-tai.md và review-protocol.md mục 1.
 
 | Yếu tố | Nội dung (theo PICOC, review-protocol.md mục 2) | Paper làm nền | Ghi chú (yếu tố ít nền ghi "cần kiểm" hoặc "chưa có") |
 |---|---|---|---|

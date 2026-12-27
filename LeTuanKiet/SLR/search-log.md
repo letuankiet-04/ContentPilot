@@ -51,7 +51,7 @@ Các lượt dưới đây chạy ở repo cũ khi RQ và search string chưa ch
 - Cách chạy: link doSearch với `AllField=Title:(B′) OR Abstract:(B′)`, `AfterYear=2017`, `BeforeYear=2026`. Ba khối P, I, O phải cùng nằm trong tiêu đề hoặc cùng nằm trong tóm tắt.
 - Bộ lọc: Title/Abstract (ACM không có trường Keyword trong cú pháp này), năm 2017–2026
 - Số kết quả: 5. Đã đưa đủ 5 record vào 01_all_records.csv (ACM-0001 đến ACM-0005), lấy metadata từ trang kết quả.
-- Người thực hiện: Lê Tuấn Kiệt (Claude thao tác trong Chrome của Kiệt, theo yêu cầu)
+- Người thực hiện: Lê Tuấn Kiệt (dùng Claude in Chrome)
 - Lý do quyết định: lượt chính thức theo protocol. Số kết quả nhỏ; báo PL/nhóm khi gộp nếu tổng dưới 12 paper.
 
 ### Lượt 2026-12-18 20:17 (OpenAlex, String B′) — LƯỢT CHÍNH THỨC, nguồn bổ sung
@@ -67,7 +67,7 @@ Các lượt dưới đây chạy ở repo cũ khi RQ và search string chưa ch
 - Số kết quả: 105 (lấy đủ trong 1 trang, per-page 200). File export gốc: `raw_openalex_stringB_2026-12-18.csv`.
 - Đưa vào 01_all_records.csv: OA-0001 đến OA-0105 (105 dòng). 5 record trùng DOI với ACM-0001..0005, đã ghi chú ở cột notes để bỏ trùng ở bước 4. 9 record không có DOI (dùng link OpenAlex ở cột url).
 - Loại bản ghi theo OpenAlex: article 53, conference-paper 36, dissertation 5, preprint 4, dataset 3, book-chapter 2, review 1, software 1 (thesis, preprint, dataset, software sẽ xét theo IC-T ở vòng 1).
-- Người thực hiện: Lê Tuấn Kiệt (Claude thao tác trong Chrome của Kiệt, theo yêu cầu)
+- Người thực hiện: Lê Tuấn Kiệt (dùng Claude in Chrome)
 - Lý do quyết định: ACM chỉ cho 5 kết quả trong Full-Text Collection (bản Basic không mở rộng được sang ACM Guide); thêm OpenAlex (cơ sở dữ liệu chính theo RBL-0: chạy được chuỗi Boolean, xuất được toàn bộ) để tăng độ phủ.
 
 ## Seed và snowballing
@@ -85,16 +85,16 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 
 ## Dùng tool AI
 
-| Ngày | Tool | Câu hỏi nguyên văn | Số paper đã mở | Số giữ lại và vì sao |
-|---|---|---|---|---|
-| 2026-12-18 | Claude (Claude in Chrome) | "Bạn giúp tôi tìm kiếm": chạy String B′ trên ACM và ghi record | 0 | Không quyết định nhận/loại; chỉ chạy chuỗi đã khóa và chép metadata 5 kết quả |
-| 2026-12-18 | Claude (Claude in Chrome) | "Chạy trên OpenAlex thêm giúp tôi": chạy String B′ trên OpenAlex API, xuất CSV | 0 | Không quyết định nhận/loại; tạo CSV từ đúng kết quả API (105 dòng) |
-| 2026-12-19 | Claude (Claude in Chrome, WebFetch) | "Bạn hãy thay tôi làm hoàn chỉnh trừ commit và push": đọc full text vòng 2, đề xuất v2_decision/near_rq, lập evidence table, chạy snowball | 20 (17 bài search, 3 bài snowball; PDF gốc: LARM, F7NML; còn lại qua trang mở, arXiv, PMC) | Đề xuất 11 INCLUDE, 13 EXCLUDE vòng 2; 37 chờ full text. Kiệt duyệt lại trước khi nộp. Số liệu đọc qua công cụ tóm tắt cần đối chiếu PDF |
-| 2026-12-19 | Claude | Thử lấy full text các bài bị khoá | 0 | OpenAlex: 24 bài closed; Semantic Scholar API: 429; IEEE Xplore qua Chrome: không có quyền tổ chức; ScienceDirect, Wiley: CAPTCHA (không vượt). Chưa thử thư viện trường, email tác giả |
-| 2026-12-19 | Claude (arXiv API, Claude in Chrome) | "Tải PDF các bài bị khoá giúp tôi": tìm bản preprint trên arXiv cho 37 bài chờ full text; tải PDF bài mở | 1 (OA-0003, MJCS, PDF mở) | arXiv: 0/37 bài có bản preprint. Tải được OA-0003 → INCLUDE. OA-0013 (IJSRST) và ACM-0002 (ACM, mở) Chrome không lưu được file, Kiệt cần tải tay |
-| 2026-12-21 | Consensus (connector, gói Free) + Claude | 3 truy vấn: "machine learning prediction of YouTube video view count popularity"; "predicting video popularity for unseen YouTube channels using channel history features"; "YouNiverse large-scale YouTube channel and video metadata dataset" (250 kết quả) | 0 | Đối chiếu tiêu đề với 396 bản ghi nhóm: 21/25 bài INCLUDE có mặt; đề xuất ~7 bài chưa có. Thêm 5 bài (CS-0001..0005) vào 01 ngày 25/12. Chi tiết: team-synthesis/consensus-crosscheck-2026-12-21.md |
-| 2026-12-21 | Claude (OpenAlex qua Chrome, dữ liệu Unpaywall) | Tra bản mở cho 37 bài chờ full text | 0 | 8 bài trùng PDF Phước đã tải → chép sang papers/ (8 file, không phải 10 như commit message 58a57ac); 7 bài có bản mở; 22 bài closed |
-| 2026-12-25 | Claude (Claude in Chrome, WebFetch, pdftotext) | "làm giúp tôi vòng 2 cho 36 bài Unsure": tải PDF bản mở, đọc full text, đề xuất v2_decision/near_rq, cập nhật evidence/PRISMA | 13 (PDF: OA-0005, OA-0030, SB-0035 (arXiv), 6 bài trùng Phước; trang mở: CS-0001 MDPI, CS-0003 JOEBM PDF, CS-0004 BEEI PDF; SB-0046 theo full text Phước) | Đề xuất 9 INCLUDE, 4 EXCLUDE ở vòng 2; 28 còn Unsure. Tải được SB-0035 (arXiv); OA-0042 tải bản arXiv bị Chrome chặn tải nhiều file; ACM-0002 bị Cloudflare chặn (không vượt); Wiley, T&F, IJSRST, SMU INK không đọc được qua công cụ. Kiệt duyệt lại; số liệu đọc qua công cụ tóm tắt cần đối chiếu PDF |
+| Ngày | Người chạy | Tool | Câu hỏi nguyên văn | Số paper đã mở | Số giữ lại và vì sao |
+|---|---|---|---|---|---|
+| 2026-12-18 | Lê Tuấn Kiệt | Claude (Claude in Chrome) | "Bạn giúp tôi tìm kiếm": chạy String B′ trên ACM và ghi record | 0 | Không quyết định nhận/loại; chỉ chạy chuỗi đã khóa và chép metadata 5 kết quả |
+| 2026-12-18 | Lê Tuấn Kiệt | Claude (Claude in Chrome) | "Chạy trên OpenAlex thêm giúp tôi": chạy String B′ trên OpenAlex API, xuất CSV | 0 | Không quyết định nhận/loại; tạo CSV từ đúng kết quả API (105 dòng) |
+| 2026-12-19 | Lê Tuấn Kiệt | Claude (Claude in Chrome, WebFetch) | "Bạn hãy thay tôi làm hoàn chỉnh trừ commit và push": đọc full text vòng 2, đề xuất v2_decision/near_rq, lập evidence table, chạy snowball | 20 (17 bài search, 3 bài snowball; PDF gốc: LARM, F7NML; còn lại qua trang mở, arXiv, PMC) | Đề xuất 11 INCLUDE, 13 EXCLUDE vòng 2; 37 chờ full text. Kiệt duyệt lại trước khi nộp. Số liệu đọc qua công cụ tóm tắt cần đối chiếu PDF |
+| 2026-12-19 | Lê Tuấn Kiệt | Claude | Thử lấy full text các bài bị khoá | 0 | OpenAlex: 24 bài closed; Semantic Scholar API: 429; IEEE Xplore qua Chrome: không có quyền tổ chức; ScienceDirect, Wiley: CAPTCHA (không vượt). Chưa thử thư viện trường, email tác giả |
+| 2026-12-19 | Lê Tuấn Kiệt | Claude (arXiv API, Claude in Chrome) | "Tải PDF các bài bị khoá giúp tôi": tìm bản preprint trên arXiv cho 37 bài chờ full text; tải PDF bài mở | 1 (OA-0003, MJCS, PDF mở) | arXiv: 0/37 bài có bản preprint. Tải được OA-0003 → INCLUDE. OA-0013 (IJSRST) và ACM-0002 (ACM, mở) Chrome không lưu được file, Kiệt cần tải tay |
+| 2026-12-21 | Lê Tuấn Kiệt | Consensus (connector, gói Free) + Claude | 3 truy vấn: "machine learning prediction of YouTube video view count popularity"; "predicting video popularity for unseen YouTube channels using channel history features"; "YouNiverse large-scale YouTube channel and video metadata dataset" (250 kết quả) | 0 | Đối chiếu tiêu đề với 396 bản ghi nhóm: 21/25 bài INCLUDE có mặt; đề xuất ~7 bài chưa có. Thêm 5 bài (CS-0001..0005) vào 01 ngày 25/12. Chi tiết: team-synthesis/consensus-crosscheck-2026-12-21.md |
+| 2026-12-21 | Lê Tuấn Kiệt | Claude (OpenAlex qua Chrome, dữ liệu Unpaywall) | Tra bản mở cho 37 bài chờ full text | 0 | 8 bài trùng PDF Phước đã tải → chép sang papers/ (8 file, không phải 10 như commit message 58a57ac); 7 bài có bản mở; 22 bài closed |
+| 2026-12-25 | Lê Tuấn Kiệt | Claude (Claude in Chrome, WebFetch, pdftotext) | "làm giúp tôi vòng 2 cho 36 bài Unsure": tải PDF bản mở, đọc full text, đề xuất v2_decision/near_rq, cập nhật evidence/PRISMA | 13 (PDF: OA-0005, OA-0030, SB-0035 (arXiv), 6 bài trùng Phước; trang mở: CS-0001 MDPI, CS-0003 JOEBM PDF, CS-0004 BEEI PDF; SB-0046 theo full text Phước) | Đề xuất 9 INCLUDE, 4 EXCLUDE ở vòng 2; 28 còn Unsure. Tải được SB-0035 (arXiv); OA-0042 tải bản arXiv bị Chrome chặn tải nhiều file; ACM-0002 bị Cloudflare chặn (không vượt); Wiley, T&F, IJSRST, SMU INK không đọc được qua công cụ. Kiệt duyệt lại; số liệu đọc qua công cụ tóm tắt cần đối chiếu PDF |
 
 ## Lịch sử điều chỉnh
 
@@ -102,3 +102,9 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 |---|---|---|---|---|---|
 | 2026-12-18 | Mọi nguồn | String B (có khối C `(heuristic OR baseline)`), trường All fields | String B′ (P AND I AND O), trường Title/Abstract/Keyword, từ 2017 | RBL-1 bước 2: C không đưa vào search string; All fields cho 4.960 kết quả, quá rộng để sàng | Lê Tuấn Kiệt (team chốt) |
 | 2026-12-18 | Nguồn của Kiệt | ACM Digital Library | ACM Digital Library + OpenAlex (bổ sung) | ACM bản Basic chỉ tìm trong Full-Text Collection, ra 5 kết quả; OpenAlex chạy cùng String B′, Title/Abstract, 2017–2026 | Lê Tuấn Kiệt |
+
+## 27/12/2026 · Hỗ trợ AI giai đoạn 2
+
+Người chạy: Lê Tuấn Kiệt (PL), dùng Claude soạn nháp rq-check.md từ evidence-table của Kiệt: bảng P/I/C/O, câu khoảng trống ban đầu, kết luận. Kiệt duyệt, sửa bằng lời của mình và ghi ngày duyệt: ……
+
+Người chạy: Lê Tuấn Kiệt (PL), dùng Claude soạn nháp team-synthesis/rq-validation.md, proposal.md v0.5, scripts/labels_and_heuristics.py, scripts/compute_metric.py, data/raw/README.md; tra dung lượng file YouNiverse trên Zenodo. Người phụ trách từng phần ghi ở đầu file; mỗi người duyệt phần của mình.
