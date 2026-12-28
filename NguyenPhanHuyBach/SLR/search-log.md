@@ -59,6 +59,8 @@ Mốc chờ Phước ở trên thuộc ngày 24/12. Theo [crosscheck.md](https:/
 
 Người chạy: Lê Tuấn Kiệt (PL), dùng Claude soạn nháp rq-check.md từ evidence-table của Bách: bảng P/I/C/O, câu khoảng trống ban đầu, kết luận.
 
+Ngày 29/12/2026, Nguyễn Phan Huy Bách xác nhận bảng P/I/C/O, phân loại khoảng trống và kết luận RQ sau khi rà soát bản thảo.
+
 ## 28/12/2026 · Kiểm kê và đối chiếu kỹ thuật
 
 - SPRINT 01 · Codex theo yêu cầu của Bách kiểm kê Git, đọc hai PDF ARX-0002 và ARX-0004, đối chiếu hồ sơ. Không tìm hay tuyển thêm bài.
@@ -67,7 +69,7 @@ Người chạy: Lê Tuấn Kiệt (PL), dùng Claude soạn nháp rq-check.md t
 
 ### SPRINT 03 · 28/12/2026
 
-Bách yêu cầu Codex rà tài liệu, đối chiếu bằng chứng đã trích và soạn bản đề xuất PICO, khoảng trống, kết luận và khả thi theo phương án Bách cung cấp. Phiên này dùng lại hồ sơ hai bài, không mở thêm PDF, không tìm hay tuyển bài. Bách chưa xác nhận học thuật bản đề xuất. Các xác nhận ngày 24/12 chỉ áp dụng cho nội dung đã ghi tại thời điểm đó.
+Bách yêu cầu Codex rà tài liệu, đối chiếu bằng chứng đã trích và soạn bản đề xuất PICO, khoảng trống, kết luận và khả thi theo phương án Bách cung cấp. Phiên này dùng lại hồ sơ hai bài, không mở thêm PDF, không tìm hay tuyển bài. Tại thời điểm SPRINT 03, Bách chưa xác nhận học thuật bản đề xuất. Các xác nhận ngày 24/12 chỉ áp dụng cho nội dung đã ghi tại thời điểm đó.
 
 ### Đối chiếu khai báo AI theo mục 14
 
@@ -96,6 +98,12 @@ Nguyễn Phan Huy Bách yêu cầu Codex đối chiếu bản thảo với hồ 
 
 ## 29/12/2026 · SPRINT 05 · Cập nhật bản thảo
 
-Nguyễn Phan Huy Bách yêu cầu giữ phương án PICO, năm hạn chế và kết luận để xuất bản bản thảo. Codex hỗ trợ xử lý dữ liệu và rà soát tài liệu, đối chiếu nội dung, kiểm tra Markdown và quản lý phiên bản Git. Không mở thêm bài, không tìm kiếm hoặc tuyển thêm bản ghi. Việc xuất bản bản thảo chưa xác nhận phê duyệt học thuật.
+Nguyễn Phan Huy Bách yêu cầu giữ phương án PICO, năm hạn chế và kết luận để xuất bản bản thảo. Codex hỗ trợ xử lý dữ liệu và rà soát tài liệu, đối chiếu nội dung, kiểm tra Markdown và quản lý phiên bản Git. Không mở thêm bài, không tìm kiếm hoặc tuyển thêm bản ghi. Ở SPRINT 05, Bách chỉ đồng ý xuất bản bản thảo.
 
 Chưa xác minh việc Bách trực tiếp mở DOI của Mishra hoặc Shaikh, phạm vi đọc toàn văn và số PDF thực mở trong ARXIV 06. Các xác nhận V2, Fig. 2(b) và Fig. 11 giữ nguyên theo nhật ký ngày 24/12. Chưa khôi phục đầy đủ prompt nguyên văn và lịch sử từng phiên AI. Các mô tả hoạt động trên là bản tóm tắt.
+
+## 29/12/2026 · SPRINT 06 · Xác nhận nội dung RBL-2
+
+- Người yêu cầu: Nguyễn Phan Huy Bách. ChatGPT hỗ trợ phân tích và tổng hợp. Codex đối chiếu dữ liệu, cập nhật tài liệu, kiểm tra định dạng và quản lý phiên bản Git.
+- Tóm tắt yêu cầu: rà soát P/I/C/O, năm hạn chế và kết luận RQ theo phản hồi của Bách. Bách xác nhận giữ nguyên nội dung SPRINT 05 cho hai bài arXiv, gồm điểm 0/4 mỗi bài, năm mã M–D–C–T–M (mỗi hạn chế 2/2, mức Yếu) và kết luận RQ.
+- Chỉ sử dụng hồ sơ hiện có. Không mở thêm bài, không tìm kiếm mới, không thêm bản ghi hoặc thay đổi quyết định V2. Những hoạt động tự kiểm chưa có bằng chứng vẫn chưa được xác minh.
