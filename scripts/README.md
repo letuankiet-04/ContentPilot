@@ -1,11 +1,11 @@
 # scripts/
 
-Bản nháp 27/12/2026 cho proposal §5–§6. Người phụ trách: Cao Trần Anh Khoa (LR) cho `labels_and_heuristics.py`, Vũ Tiến Đơn (MS) cho `compute_metric.py` — duyệt, sửa và chạy trên dữ liệu thật.
+Công cụ cho proposal §5–§6. Người phụ trách: Cao Trần Anh Khoa (LR) cho `labels_and_heuristics.py`, Vũ Tiến Đơn (MS) cho `compute_metric.py` — duyệt, sửa và chạy trên dữ liệu thật.
 
 | File | Việc | Người phụ trách |
 |---|---|---|
 | `labels_and_heuristics.py` | Tạo nhãn "vượt median của k video trước cùng kênh"; dự đoán của luật H-maj, H-last | LR |
-| `compute_metric.py` | Accuracy/F1 theo kênh, Wilcoxon ghép cặp, rank-biserial r, hiệu chỉnh Holm | MS |
+| `compute_metric.py` | Accuracy/F1/AUC theo kênh, Wilcoxon ghép cặp, rank-biserial r, hiệu chỉnh Holm | MS |
 
 Yêu cầu: Python ≥ 3.10, pandas, numpy, scipy (ghi version vào proposal §5.1).
 
@@ -19,4 +19,25 @@ Kênh X, lượt xem theo thứ tự đăng: 10, 20, 30, 40, 50, 35, 60, 5.
 | thứ 7 | 60 | 20, 30, 40, 50, 35 | 35 | 1 |
 | thứ 8 | 5 | 30, 40, 50, 35, 60 | 40 | 0 |
 
-Script cho đúng 3 kết quả trên (đã chạy 27/12). Kiểm `compute_metric.py`: dữ liệu giả 200 kênh, ML đúng 65%, luật đúng 60% → median chênh 0,028, p < 0,001, r = 0,37.
+Script cho đúng 3 kết quả trên (đã chạy 27/12).
+
+## Chạy đánh giá theo kênh
+
+Từ thư mục gốc, dùng Python 3.11 với pandas, NumPy và SciPy. Môi trường đã kiểm thử ngày 28/12/2026 dùng Python 3.11.9, pandas 3.1.2, NumPy 2.4.6 và SciPy 1.15.3.
+
+```powershell
+.venv/Scripts/python.exe -m unittest discover -s scripts/tests -v
+.venv/Scripts/python.exe scripts/compute_metric.py predictions.csv results/run01
+```
+
+Dùng một thư mục kết quả mới cho mỗi lần chạy. Các ca kiểm thử chỉ dùng dữ liệu tổng hợp.
+
+Mỗi dòng CSV là một dự đoán ngoài mẫu, gồm `split` (seen hoặc unseen), `channel_id`, `video_id`, `label`, `pred_ml`, `h_maj`, `h_last`. Bốn cột cuối chỉ nhận 0 hoặc 1. H-0 tự sinh. Có thể thêm `score_ml` liên tục (điểm càng cao càng thiên về lớp 1) để tính AUC. Giữ một dòng cho mỗi cặp split và video_id. Không trộn các mô hình, k hoặc lần lặp trong một file.
+
+Đổi tên channel_id từ cột channel khi ghép bảng kênh, đổi display_id thành video_id. Dùng upload_date theo thời gian và kiểm tra thứ tự khi nhiều video đăng cùng ngày. Trước khi chia tập, kiểm tra số nhãn hợp lệ từ lịch sử cùng kênh. Hàm add_heuristics hiện cho phép cửa sổ chưa đủ k. Để thực hiện §6, trên dữ liệu đã sắp thứ tự, chọn hàng có đủ k nhãn trước bằng `df.groupby("channel_id")["label"].transform(lambda s: s.shift().rolling(k).count()).eq(k)`. Chỉ dùng nhãn và đặc trưng đã có tại thời điểm dự đoán. Script đánh giá không kiểm chứng được điều này từ file dự đoán.
+
+- `channels.csv` ghi số video, số nhãn dương, accuracy, F1 từng phương pháp và AUC của ML nếu có điểm. Ô trống chỉ metric không xác định.
+- `comparisons.csv` ghi sáu cặp split × luật. Chênh lệch = ML trừ luật, làm tròn 12 chữ số trước khi xếp hạng để tránh tách các giá trị hòa vì sai số dấu phẩy động. Chỉ hai hàng primary có p_holm. Các p khác chỉ để thăm dò. Xem [proposal §6](../team-synthesis/proposal.md).
+- `summary.csv` ghi số kênh hợp lệ, trung bình và trung vị theo từng metric và chế độ. Các kênh có trọng số bằng nhau.
+
+Tham khảo [Wilcoxon trong SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html).
