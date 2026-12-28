@@ -156,4 +156,9 @@ Snowball V1 có 2 INCLUDE, 5 Unsure và 18 EXCLUDE. V2 có 3 INCLUDE, 2 EXCLUDE,
 
 ## 27/12/2026 · Hỗ trợ AI giai đoạn 2
 
-Người chạy: Lê Tuấn Kiệt (PL), dùng Claude soạn nháp rq-check.md từ evidence-table của Đơn: bảng P/I/C/O, câu khoảng trống ban đầu, kết luận. Đơn duyệt, sửa bằng lời của mình và ghi ngày duyệt: ……
+| Ngày | Người chạy | Công cụ | Phạm vi |
+|---|---|---|---|
+| 27/12/2026 | Lê Tuấn Kiệt | Claude | Soạn bản đầu đối chiếu P/I/C/O và khoảng trống từ Evidence Table của Đơn. |
+| 28/12/2026 | Vũ Tiến Đơn | Codex | Hỗ trợ đối chiếu 11 toàn văn, rà P/I/C/O và phân loại gap theo RBL-0. Không thêm bản ghi SLR. |
+
+Ngày duyệt kết luận cá nhân 28/12/2026. Vũ Tiến Đơn xác nhận kết luận trong phạm vi 11 bài và năm hạn chế tại [rq-check.md](rq-check.md).
