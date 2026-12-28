@@ -40,8 +40,8 @@ ACM + OpenAlex (Kiệt), IEEE Xplore (Phước), Semantic Scholar thay Scopus (K
 |---|---|---|
 | Metric chính | Accuracy theo kênh (gộp từng kênh), phụ: F1, AUC | ✅ tính tự động |
 | Kiểm định | Wilcoxon signed-rank ghép cặp theo kênh (ML vs heuristic trên cùng kênh), hai phía, α = 0,05; effect size rank-biserial r | ✅ |
-| Threshold | Case 3 (chưa có paper cùng metric, cùng bài toán) → mini-pilot 5–10 kênh | ❌ **chưa chạy** — cần tải dữ liệu YouNiverse trước |
-| N | Số kênh 10k–100k sau lọc (chưa đếm) | ⚠️ đếm khi tải dữ liệu |
+| Threshold | Case 3 (chưa có paper cùng metric, cùng bài toán) → mini-pilot 5–10 kênh | [Đã chạy 10 kênh](mini-pilot.md), chờ nhóm chốt δ |
+| N | [73.041 kênh có ≥ 21 dòng đạt điều kiện tuần](../data/raw/README.md) | Chưa chốt N sau kiểm tra lịch sử, phân tập và power |
 
 ### Phần B — đủ nguồn lực không (≈ 2 tuần thực nghiệm)
 
@@ -51,7 +51,7 @@ ACM + OpenAlex (Kiệt), IEEE Xplore (Phước), Semantic Scholar thay Scopus (K
 | Đối chứng | Luật heuristic tự viết (vài dòng code) | ✅ |
 | Gán nhãn | Không cần, nhãn tính tự động từ lượt xem | ✅ |
 | Chi phí | 0 USD (không gọi API trả phí) | ✅ |
-| Giới hạn dữ liệu | Lượt xem là ảnh chụp lúc crawl (29/10–23/11/2019) | ⚠️ loại video quá mới, so với video liền trước cùng kênh |
+| Giới hạn dữ liệu | Lượt xem là ảnh chụp lúc crawl (29/10–23/11/2019) | ⚠️ Chỉ đánh giá hồi cứu vì thiếu lượt xem từng video tại thời điểm dự đoán |
 
 ## 5. Phát biểu khoảng trống và câu lợi ích
 
