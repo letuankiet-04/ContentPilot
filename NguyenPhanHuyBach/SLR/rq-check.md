@@ -1,7 +1,8 @@
 # rq-check.md — Nguyễn Phan Huy Bách
 
 **Người phụ trách:** Nguyễn Phan Huy Bách (RW)
-**Trạng thái:** Bản thảo có AI hỗ trợ, đã rà soát kỹ thuật và đối chiếu bằng chứng, chờ người phụ trách xác nhận học thuật.
+
+**Trạng thái:** Bản thảo có AI hỗ trợ. Rà soát kỹ thuật ngày 29/12/2026. Chưa ghi nhận phê duyệt học thuật.
 
 ## 1. Khoảng trống ban đầu
 
@@ -24,6 +25,8 @@ Khi chưa đạt ✔ ở P, mức khớp một phần được xét theo phạm 
 | ARX-0002 | Mishra et al. (2018) | ◐ Active+tweets, 13.738 video | ◐ Khởi tạo chung, khớp riêng từng chuỗi, cần 90 ngày đầu | ✘ HIP, VoRNN-S/TS | ◐ Dự báo views ngày 91–120 | 0 | Chia theo thời gian từng video, chưa thấy kiểm tra kênh mới (tr. 4–6, Fig. 2b) |
 | ARX-0004 | Shaikh et al. (online 2022) | ✘ C2, 93.931 video dẫn bài khoa học | ◐ Học có giám sát, có dùng số bình luận sau đăng | ✘ Decision Tree, KNN, Bernoulli NB | ◐ Median 1.139 của tập B | 0 | CV 20 fold, chưa rõ tách theo kênh (tr. 7–12, 18, Fig. 11–12) |
 
+Việc đánh giá ngoài mẫu chưa đủ để xác nhận mô hình tổng quát hóa sang kênh mới. Mishra giữ lại giai đoạn sau của từng video để đánh giá. Shaikh đánh giá mô hình trên các phần dữ liệu giữ lại trong 20 lượt kiểm định chéo, nhưng chưa rõ các video của cùng một kênh có nằm ở cả hai tập hay không. Điểm RBL-2 chỉ đếm ✔ và độc lập với near_rq dùng chọn seed ở V2.
+
 **Kết luận đề xuất**
 
 Trong hai nghiên cứu arXiv đưa vào [Evidence Table](evidence-table.md), chưa bài nào đáp ứng đủ P/I/C/O. Cả hai đạt 0/4 theo tiêu chí chặt của Giai đoạn 2. Mishra cần quan sát video sau đăng. Shaikh dùng median toàn tập B và chưa cho thấy mô hình tổng quát hóa được trên kênh mới. Hai công trình bổ sung bằng chứng cho nhóm nhưng chưa đủ ngưỡng ba công trình ở nguồn cá nhân.
@@ -32,7 +35,7 @@ Trong hai nghiên cứu arXiv đưa vào [Evidence Table](evidence-table.md), ch
 
 ## 3. Khoảng trống sau khi đếm (2 bài)
 
-Đếm theo hai công trình riêng biệt, đối chiếu evidence-table.md và PDF. 02 = ARX-0002, 04 = ARX-0004. Mỗi hàng đếm độc lập. Ngưỡng mạnh là ít nhất 3 công trình cùng mắc (rq-validation.md §3), nên riêng hai bài chưa đủ. Mức yếu chỉ xét nguồn cá nhân. Mã đề xuất theo [rq-check của Đơn §3](https://github.com/letuankiet-04/ContentPilot/blob/03eee9f50d0834ae0fb7b22fab7cd075306e8da2/VuTienDon/SLR/rq-check.md), nguồn gián tiếp khi chưa có RBL-0 gốc.
+Đếm theo hai công trình riêng biệt, đối chiếu evidence-table.md và PDF. 02 = ARX-0002, 04 = ARX-0004. Mỗi hàng đếm riêng hai công trình, không cộng số bài giữa các hàng. Ngưỡng mạnh là ít nhất 3 công trình độc lập cùng mắc (rq-validation.md §3), nên riêng hai bài chưa đủ. Mức yếu chỉ xét nguồn cá nhân. Mã đề xuất theo [rq-check của Đơn §3](https://github.com/letuankiet-04/ContentPilot/blob/03eee9f50d0834ae0fb7b22fab7cd075306e8da2/VuTienDon/SLR/rq-check.md), nguồn gián tiếp khi chưa có RBL-0 gốc.
 
 | Hạn chế hoặc điểm cần kiểm tra | Số bài | Căn cứ và phạm vi | Loại T/M/D/C | Mức |
 |---|---|---|---|---|

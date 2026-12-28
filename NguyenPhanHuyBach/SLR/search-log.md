@@ -2,19 +2,6 @@
 
 Mỗi lượt tìm một khối. Chuỗi gốc (String A, String B) nằm ở team-synthesis/review-protocol.md mục 3, không đổi.
 
-## Mẫu
-
-- Ngày:
-- Nguồn:
-- Chuỗi đã điều chỉnh cú pháp (nguyên văn):
-  ```
-
-  ```
-- Bộ lọc:
-- Số kết quả:
-- Người thực hiện:
-- Lý do quyết định:
-
 ## Lượt tìm
 
 ### Lượt 1 (chính thức): arXiv
@@ -28,7 +15,7 @@ Mỗi lượt tìm một khối. Chuỗi gốc (String A, String B) nằm ở te
   ```
 - Bộ lọc: Title + Abstract (arXiv không có trường Keyword); ngày nộp 2017-01-01 đến 2026-12-18
 - Số kết quả: 4 (ARX-0001..ARX-0004, đưa hết vào 01_all_records.csv)
-- Người thực hiện: Lê Tuấn Kiệt (PL) chạy thay Nguyễn Phan Huy Bách, bằng Claude; Bách kiểm tra lại
+- Người thực hiện: Lê Tuấn Kiệt (PL) chạy thay Nguyễn Phan Huy Bách, bằng Claude. Chưa xác minh phạm vi Bách tự kiểm lượt tìm này.
 - Lý do quyết định: theo protocol (String B′, từ 2017, Title/Abstract/Keyword). Cả 4 bài đã có bản xuất bản trong tập OpenAlex của Kiệt (OA-0042, OA-0044, OA-0093, OA-0096); trùng giữa thành viên xử lý ở bước gộp team, trong file này 0 trùng.
 - Google Scholar (bổ sung): chưa chạy. Không có API, chặn truy cập tự động; Bách chạy tay nếu nhóm cần.
 
@@ -50,12 +37,6 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 |---|---|---|---|---|---|
 | 2026-12-18 | Lê Tuấn Kiệt (chạy thay Bách) | Claude (Anthropic) | Chạy String B′ trên arXiv API, giới hạn ti/abs, 2017–2026-12-18 | 4 (metadata + abstract) | 4, đưa hết vào 01_all_records.csv; sàng vòng 1 do Kiệt làm |
 
-## Lịch sử điều chỉnh
-
-| Ngày | Nguồn | Chuỗi trước | Chuỗi sau | Lý do | Người thực hiện |
-|---|---|---|---|---|---|
-
-
 ## Cập nhật arXiv ngày 24/12/2026 (+07)
 
 - Giữ nguyên lượt tìm chính thức ngày 18/12/2026 với 4 record. Theo nhật ký khám phá ngày 21/12/2026, tập riêng có 24 ứng viên (12 HIGH, 9 MEDIUM, 3 LOW). Có 21 HIGH/MEDIUM chờ nhóm duyệt và sàng vòng 1. Không tính các ứng viên hoặc truy vết khám phá vào PRISMA.
@@ -63,7 +44,6 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 - ARXIV 05 (24/12/2026). Nguyễn Phan Huy Bách xác nhận loại ARX-0001 (IC-P, likes/views), giữ ARX-0002 (O, dự đoán lượt xem) và ARX-0004 (I O, phân loại vượt median). Codex mở lại 2 PDF INCLUDE để định vị bằng chứng, đối chiếu phương pháp, chuẩn bị bảng mô tả, kiểm tra CSV và tính PRISMA. Số liệu và mức tin cậy chờ reviewer kiểm tra. ARX-0002 ghi O vì học chung tham số khởi tạo rồi khớp từng chuỗi, khác I O ở OA-0044, chờ nhóm thống nhất.
 - Chưa chọn được seed đủ điều kiện từ tập INCLUDE chính thức hiện tại do không bài nào đạt từ 3/4 yếu tố near_rq. Chưa kiểm tra số trích dẫn cho bước chọn seed. Chưa thực hiện snowball chính thức.
 - Khai báo AI bổ sung cho Bách sàng V1 của Đơn ngày 24/12/2026. Codex chuyển 45 quyết định, ghi 5 quyết định do Bách xác nhận và hỗ trợ dịch, tóm tắt, đối chiếu 10 abstract (bài 46–55). Đây là công việc riêng, không tính vào PRISMA arXiv.
-- Cần Bách bổ sung nội dung tự kiểm tra thực tế và đối chiếu nhật ký AI các phiên trước. Các mô tả trên tóm tắt vai trò công cụ, không thay cho nguyên văn câu hỏi.
 
 ### 24/12/2026 · ARXIV 06 · Xác nhận Evidence Table và chất lượng
 
@@ -77,13 +57,13 @@ Mốc chờ Phước ở trên thuộc ngày 24/12. Theo [crosscheck.md](https:/
 
 ## 27/12/2026 · Hỗ trợ AI giai đoạn 2
 
-Người chạy: Lê Tuấn Kiệt (PL), dùng Claude soạn nháp rq-check.md từ evidence-table của Bách: bảng P/I/C/O, câu khoảng trống ban đầu, kết luận. Chờ Bách duyệt, viết lại bằng lời của mình và ghi ngày duyệt thực tế.
+Người chạy: Lê Tuấn Kiệt (PL), dùng Claude soạn nháp rq-check.md từ evidence-table của Bách: bảng P/I/C/O, câu khoảng trống ban đầu, kết luận.
 
 ## 28/12/2026 · Kiểm kê và đối chiếu kỹ thuật
 
 - SPRINT 01 · Codex theo yêu cầu của Bách kiểm kê Git, đọc hai PDF ARX-0002 và ARX-0004, đối chiếu hồ sơ. Không tìm hay tuyển thêm bài.
 - SPRINT 02 v2 · Codex theo yêu cầu của Bách mở lại cùng hai PDF, đối chiếu PICO, số đếm và tài liệu nhóm, chuẩn bị sửa nháp. Không sàng lại, không thêm bài. Quyết định học thuật và duyệt thuộc Bách.
-- Hai phiên dùng lại cùng 2 công trình. Chờ đối chiếu câu hỏi nguyên văn với nhật ký gốc và bổ sung phần Bách tự kiểm.
+- Hai phiên dùng lại cùng 2 công trình.
 
 ### SPRINT 03 · 28/12/2026
 
@@ -99,8 +79,23 @@ Bách yêu cầu Codex rà tài liệu, đối chiếu bằng chứng đã tríc
 | ARXIV 06 | Codex cập nhật 2 dòng theo số liệu Bách xác nhận | Người chạy, prompt gốc, số PDF thực mở. Hai dòng không cho biết số PDF mở |
 | V1 của Đơn | Codex hỗ trợ chuyển quyết định và đối chiếu abstract | Tách ngày, người chạy, prompt, số mở/giữ và lý do theo từng phiên |
 | SPRINT 01, 02 v2, 03 | Bách yêu cầu Codex thực hiện ba phiên riêng như trên | Đối chiếu nguyên văn yêu cầu trong lịch sử riêng, phần tự kiểm và việc mở DOI của Bách |
-| ChatGPT | Chưa đủ hồ sơ tách phiên ChatGPT khỏi Codex | Cần nhật ký gốc để xác định ngày, người chạy, prompt, vai trò, số mở/giữ và lý do nếu có |
+| ChatGPT | Bách dùng ChatGPT hỗ trợ phân tích, tổng hợp và chuẩn bị prompt | Thiếu ngày, prompt, số bài mở/giữ và lý do theo từng phiên nếu có |
 
 ### SPRINT 04 · 28/12/2026
 
 Nguyễn Phan Huy Bách yêu cầu Codex rà soát kỹ thuật, kiểm tra tính nhất quán và định dạng Markdown, hỗ trợ quản lý phiên bản Git. Phiên này chỉ đối chiếu hồ sơ hiện có, không mở thêm bài, không tìm kiếm mới, không tuyển thêm bản ghi. Nội dung trên tóm tắt yêu cầu. Bản gốc có đường dẫn cá nhân được giữ ngoài kho mã.
+
+## 28/12/2026 · SPRINT 05
+
+Nguyễn Phan Huy Bách yêu cầu Codex đối chiếu bản thảo với hồ sơ nghiên cứu, rà nhật ký AI, chuẩn bị phiếu xác nhận và kiểm tra Git. Không mở thêm bài, không có lượt tìm hay quyết định tuyển mới. Đây là tóm tắt yêu cầu. Bản gốc chứa đường dẫn cá nhân được giữ ngoài kho mã.
+
+### Đối chiếu lịch sử
+
+- ARXIV 04–06 ngày 24/12. Danh mục PDF chính thức ghi ba tệp 0001, 0002 và 0004. Phiếu ARXIV 05 ghi Bách xác nhận V2 và near_rq. Báo cáo ARXIV 06 ghi Bách xác nhận số liệu tại hai hình và điểm chất lượng 3/4, 2/4 tương ứng cho ARX-0002, ARX-0004. Các xác nhận này không chứng minh đã đọc trọn PDF hoặc mở DOI.
+- V1 của Đơn. Báo cáo tiến độ ngày 20/12 ghi 45/93. Nhật ký bàn giao ghi mốc cục bộ 75/93 ngày 24/12 và 85/93 ngày 25/12. Nhóm ghi nhận Bách phụ trách 45 bài, Kiệt nhận 48 bài còn lại. Số quyết định cục bộ không cho biết số bài AI đã mở và không làm thay đổi PRISMA arXiv.
+
+## 29/12/2026 · SPRINT 05 · Cập nhật bản thảo
+
+Nguyễn Phan Huy Bách yêu cầu giữ phương án PICO, năm hạn chế và kết luận để xuất bản bản thảo. Codex hỗ trợ xử lý dữ liệu và rà soát tài liệu, đối chiếu nội dung, kiểm tra Markdown và quản lý phiên bản Git. Không mở thêm bài, không tìm kiếm hoặc tuyển thêm bản ghi. Việc xuất bản bản thảo chưa xác nhận phê duyệt học thuật.
+
+Chưa xác minh việc Bách trực tiếp mở DOI của Mishra hoặc Shaikh, phạm vi đọc toàn văn và số PDF thực mở trong ARXIV 06. Các xác nhận V2, Fig. 2(b) và Fig. 11 giữ nguyên theo nhật ký ngày 24/12. Chưa khôi phục đầy đủ prompt nguyên văn và lịch sử từng phiên AI. Các mô tả hoạt động trên là bản tóm tắt.
