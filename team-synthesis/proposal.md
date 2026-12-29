@@ -61,19 +61,82 @@ Tổng hợp theo 4 nhóm (34 bài, chi tiết ở `evidence-table-merged.md`): 
 
 ## §5 Experiment Protocol
 
-*Người phụ trách: Cao Trần Anh Khoa (LR) — 5.1, 5.5–5.10; Đặng Hồng Phước (DG) — 5.3*
+*Người phụ trách: Cao Trần Anh Khoa (LR) — 5.1–5.2, 5.4–5.10 (đã hoàn thiện 29/12/2026); Đặng Hồng Phước (DG) — 5.3*
 
-- **5.1 Công cụ:** Python *[version]*, LightGBM *[version]* (mô hình chính), Random Forest, Logistic Regression (scikit-learn *[version]*); seed cố định. Không dùng LLM. Script nháp: `scripts/labels_and_heuristics.py` (nhãn + luật), `scripts/compute_metric.py` (metric theo kênh, Wilcoxon, r, Holm) — đã kiểm bằng 3 ca tính tay và dữ liệu giả.
-- **5.2 Prompt:** Không áp dụng.
-- **5.3 Dữ liệu và pipeline:** YouNiverse (Horta Ribeiro & West, ICWSM 2021; Zenodo 4650046; version 1.1, license CC BY 4.0). File dùng: `df_channels_en.tsv.gz` (6,0 MB), `df_timeseries_en.tsv.gz` (571,1 MB), `yt_metadata_helper.feather` (2.831 MB) — tổng ≈ 3,4 GB, không cần file comments (> 77 GB) hay file văn bản 13,6 GB trừ khi dùng đặc trưng tiêu đề/tag (xem `data/raw/README.md`). Chọn kênh: tất cả kênh có 10k–100k subscriber tại tuần đăng video *[hoặc lấy mẫu phân tầng theo category nếu quá lớn]*. Video: đăng 01/2017 – 07/2019 *[chờ chốt]* để lượt xem lúc crawl gần bão hoà. Nhãn: 1 nếu views > median views của **k = [10]** video liền trước cùng kênh. Đặc trưng: thời lượng, category, ngày/giờ đăng, độ dài tiêu đề/mô tả, số tag; lịch sử kênh (median/mean log-views k video trước, tỷ lệ vượt median gần đây, khoảng cách giữa hai lần đăng, subscriber tuần đăng, tuổi kênh).
-- **5.4 Gán nhãn:** Không cần gán nhãn tay; nhãn tính tự động.
-- **5.5 Số lần chạy:** K = 5 seed; báo median.
-- **5.6 Thứ tự chạy:** mọi điều kiện chạy trên cùng các fold, ghi log.
-- **5.7 Đạo đức:** Không có người tham gia; dữ liệu công khai.
-- **5.8 Đối chứng công bằng:** luật heuristic và ML dùng cùng tập kênh/video/fold. Luật đề xuất *[chờ chốt]*: **H-maj** đoán "vượt" nếu ≥ 50% trong k video gần nhất đã vượt median trước đó của chúng; **H-last** lặp lại nhãn video liền trước; **H-0** luôn đoán lớp đa số.
-- **5.9 Metric không tự xác nhận:** accuracy/F1 tính trên nhãn từ lượt xem thật, không dùng đặc trưng sau khi đăng.
-- **5.10 Phân loại thất bại:** ghi `fail_type` (parse, thiếu dữ liệu, timeout…).
-- **Quy tắc dừng:** chạy đủ N kênh × K seed đã chốt, không dừng sớm.
+### 5.1. Công cụ, mô hình và môi trường tái lập
+
+- **Môi trường khóa phiên bản** (theo `scripts/requirements.txt` và `scripts/README.md`, đã kiểm thử ngày 28/12/2026): Python 3.11.9, `numpy==2.4.6`, `pandas==3.1.2`, `scipy==1.15.3`, `pyarrow==27.0.0`, `lightgbm==4.6.0`. Khi bổ sung hai mô hình phụ ở Giai đoạn 3, khóa thêm phiên bản cố định của `scikit-learn` vào `scripts/requirements.txt` và `notes.md` trước khi chạy thực nghiệm chính.
+- **Mô hình học máy:**
+  - *Mô hình chính (dùng cho 2 kiểm định khẳng định ở §6.2–§6.3):* **LightGBM** (`objective="binary"`, xuất xác suất liên tục `score_ml` để tính ROC-AUC và nhãn nhị phân `pred_ml = 1[score_ml >= 0,5]`, chạy đơn luồng `num_threads=1` để bảo đảm tái lập từng byte).
+  - *Mô hình phụ (mô tả và kiểm tra tính bền vững giữa các họ mô hình, không dùng để chọn p-value):* **Random Forest** và **Logistic Regression** (`scikit-learn`).
+  - Không dùng mô hình ngôn ngữ lớn (LLM) trong bất kỳ bước dự đoán hay gán nhãn nào.
+- **Mã nguồn chuẩn hóa và kiểm thử tự động (`scripts/`):**
+  - `scripts/labels_and_heuristics.py`: tính `ref_median`, nhãn `label`, ba luật đối chứng (`h_maj`, `h_last`, `h_0`) và cờ trùng ngày đăng `flag_same_day_uploads`; đã duyệt và kiểm thử tự động qua 8 ca kiểm thử tổng hợp tại `scripts/tests/test_labels_and_heuristics.py` (gồm 3 ca tính tay trong `scripts/README.md`, điều kiện đủ $2k$ video lịch sử, chống rò rỉ giữa kênh và xử lý giá trị thiếu/âm).
+  - `scripts/compute_metric.py`: tính accuracy/F1/AUC theo kênh, Wilcoxon signed-rank ghép cặp, rank-biserial $r$ và hiệu chỉnh Holm (`scripts/tests/test_compute_metric.py`).
+  - `scripts/mini_pilot.py`: đường ống đầu-cuối trên dữ liệu YouNiverse gốc, đã chạy tái lập giống nhau từng byte trên 10 kênh (`team-synthesis/mini-pilot.md`, `scripts/tests/test_mini_pilot.py`).
+
+### 5.2. Prompt
+
+Không áp dụng. Thực nghiệm hoàn toàn dùng học máy dạng bảng có giám sát và các luật heuristic xác định; không sử dụng LLM để sinh dự đoán hay chấm nhãn.
+
+### 5.3. Dữ liệu và pipeline *(phần của Đặng Hồng Phước — DG, giữ nguyên bản nháp chờ DG cập nhật)*
+
+YouNiverse (Horta Ribeiro & West, ICWSM 2021; Zenodo 4650046; version 1.1, license CC BY 4.0). File dùng: `df_channels_en.tsv.gz` (6,0 MB), `df_timeseries_en.tsv.gz` (571,1 MB), `yt_metadata_helper.feather` (2.831 MB) — tổng ≈ 3,4 GB, không cần file comments (> 77 GB) hay file văn bản 13,6 GB trừ khi dùng đặc trưng tiêu đề/tag (xem `data/raw/README.md`). Chọn kênh: tất cả kênh có 10k–100k subscriber tại tuần đăng video *[hoặc lấy mẫu phân tầng theo category nếu quá lớn]*. Video: đăng 01/2017 – 07/2019 *[chờ chốt]* để lượt xem lúc crawl gần bão hoà. Nhãn: 1 nếu views > median views của **k = [10]** video liền trước cùng kênh. Đặc trưng: thời lượng, category, ngày/giờ đăng, độ dài tiêu đề/mô tả, số tag; lịch sử kênh (median/mean log-views k video trước, tỷ lệ vượt median gần đây, khoảng cách giữa hai lần đăng, subscriber tuần đăng, tuổi kênh).
+
+### 5.4. Gán nhãn tự động và điều kiện lịch sử sạch
+
+- Không cần gán nhãn tay; nhãn nhị phân $y_{c,t} \in \{0, 1\}$ được tính hoàn toàn tự động qua `scripts/labels_and_heuristics.py:add_labels()` trên dữ liệu đã sắp theo `(channel_id, upload_date, video_id)`:
+  $$\text{ref\_median}_{c,t} = \operatorname{median}(v_{c,t-k}, \dots, v_{c,t-1}), \qquad y_{c,t} = \mathbb{I}\!\left[v_{c,t} > \text{ref\_median}_{c,t}\right]$$
+  chỉ dùng đúng $k$ video hợp lệ liền trước (`shift(1)`, không bao gồm video đích) và bất đẳng thức chặt `>` (bằng đúng median gán `0`).
+- **Xử lý thiếu/lỗi và độ dài lịch sử:** bất kỳ dòng nào thiếu đủ $k$ video hợp lệ trước đó, hoặc có `view_count` thiếu (`NaN`), âm hay không hữu hạn, đều nhận `label = NaN` (tuyệt đối không gán mặc định `0`). Vì `H-maj` đòi hỏi đủ $k$ nhãn quá khứ hợp lệ (`require_full_history=True`) và mỗi nhãn quá khứ lại cần $k$ video trước nó, video sớm nhất đủ điều kiện đưa vào đánh giá là video thứ $2k + 1$ của chuỗi sạch liên tiếp (với $k = 10$ là video thứ **21**, khớp §6.1).
+- **Trùng ngày đăng:** do `yt_metadata_helper.feather` chỉ lưu `upload_date` ở mức ngày (`00:00:00`), thứ tự giữa hai video đăng cùng ngày của cùng một kênh không xác định được từ dữ liệu. Pipeline dùng `flag_same_day_uploads()` và loại mọi cửa sổ $2k + 1$ chứa ngày đăng trùng hoặc `video_id` trùng/thiếu, đồng thời ghi log số video và số kênh bị loại ở từng bước lọc.
+
+### 5.5. Số lần chạy và kiểm soát tính ngẫu nhiên
+
+- Chạy cố định **$K = 5$ seed** đã khóa trước cho mô hình ML (dãy liên tiếp từ seed gốc, ví dụ `20261228..20261232` như mini-pilot; cố định seed cho chia mẫu, bagging, chọn đặc trưng và `num_threads=1`). Các luật heuristic mang tính tất định nên không phụ thuộc seed.
+- Báo cáo **trung vị qua 5 seed** (kèm khoảng min–max) cho các đại lượng tổng hợp và chạy Wilcoxon riêng trong từng seed (khớp §6.4 và `mini-pilot.md`). Tuyệt đối **không** gộp 5 seed trên cùng tập kênh thành $5N$ cặp độc lập và không chọn seed theo p-value.
+
+### 5.6. Thứ tự chạy và quy trình thực thi
+
+Mọi cấu hình chạy trên cùng tập kênh/video đã qua bước lọc và kiểm toán độc lập theo đúng 4 bước nối tiếp:
+
+1. **Xác thực đầu vào và tạo nhãn:** kiểm tra SHA-256 của 3 file YouNiverse gốc (`data/raw/README.md`), ghép điều kiện tuần 10.000–100.000 subscriber, chạy `add_labels()` và `add_heuristics(require_full_history=True)`, lọc cửa sổ $2k+1$ sạch và chạy hàm kiểm toán độc lập `audit()` xác nhận lại từng nhãn và luật trên tập cuối.
+2. **Tách tập theo hai chế độ:**
+   - *Kênh đã thấy (`seen`):* tách theo thời gian nghiêm ngặt trong từng kênh ($\max t_{\text{train}} < \min t_{\text{test}}$).
+   - *Kênh chưa thấy (`unseen`):* tách theo `GroupKFold` trên `channel_id` (tập kênh huấn luyện và kiểm tra hoàn toàn rời nhau; mọi bước imputation, encoding, scaling và chọn siêu tham số chỉ khớp trên fold huấn luyện).
+3. **Huấn luyện và sinh dự đoán:** lần lượt huấn luyện mô hình chính (LightGBM) và mô hình phụ (RF, LR) qua đủ $K = 5$ seed; xuất dự đoán ngoài mẫu định dạng chuẩn (`split, channel_id, video_id, label, pred_ml, score_ml, h_maj, h_last, h_0`) vào thư mục chạy mới (từ chối ghi đè thư mục cũ).
+4. **Đánh giá và lưu nhật ký:** chạy `scripts/compute_metric.py` để sinh `channels.csv`, `summary.csv`, `comparisons.csv`; ghi phiên bản thư viện, tham số, thời gian chạy và thống kê loại bỏ vào log và `notes.md`.
+
+### 5.7. Đạo đức nghiên cứu
+
+- Nghiên cứu không có người tham gia thí nghiệm và không can thiệp lên hệ thống YouTube đang vận hành.
+- Toàn bộ dữ liệu sử dụng là tập công khai YouNiverse v1.1 (Zenodo 4650046, giấy phép CC BY 4.0, trích dẫn đầy đủ Horta Ribeiro & West, 2021); không thu thập bình luận hay dữ liệu định danh cá nhân người xem, không vượt cơ chế bảo vệ nền tảng.
+- Cam kết công bố đầy đủ cả kết quả âm (nếu không bác bỏ $H_0$ hoặc ML kém hơn luật heuristic) và công khai mã nguồn/danh sách kênh để tái lập.
+
+### 5.8. Đối chứng công bằng (thống nhất với §6.1–§6.2 và `scripts/compute_metric.py`)
+
+Mọi mô hình ML và luật heuristic được chấm trên **cùng tập video kiểm tra hợp lệ** (đủ $2k$ video lịch sử sạch) trong cùng chế độ `seen`/`unseen`, không truy cập bất kỳ biến tương lai nào:
+
+- **`H-maj` (đối chứng chính — khóa trước cho 2 phép kiểm định khẳng định + Holm ở §6.2–§6.3):** đoán `1` nếu có ít nhất $50\%$ trong đúng $k$ nhãn liền trước của chính kênh bằng `1` ($2 \sum_{j=1}^{k} y_{c,t-j} \ge k$, tính bằng tổng nguyên trong `labels_and_heuristics.py` để tránh sai số dấu phẩy động), ngược lại đoán `0`. Được chọn làm đối chứng chính vì dùng cùng độ dài lịch sử $k$ với định nghĩa nhãn.
+- **`H-last` (đối chứng phụ, chỉ mô tả):** lặp lại nhãn của video liền trước cùng kênh ($\hat{y}_{c,t} = y_{c,t-1}$).
+- **`H-0` (đối chứng phụ, chỉ mô tả — đã thống nhất với §6.1 và `compute_metric.py`):** luật hằng số **luôn đoán `0`** ("không vượt median"). Quy ước này nhất quán hoàn toàn với kiểm tra `h_0 == 0` trong `scripts/compute_metric.py`, tránh mơ hồ khi lớp đa số biến thiên theo từng kênh/fold, và phù hợp bản chất bất đẳng thức chặt `>` trên phân phối lượt xem lệch phải (mini-pilot ghi nhận tỷ lệ lớp `1` là 43,6% trên seen và 45,0% trên unseen). Nếu cần so thêm luật lớp đa số học từ tập huấn luyện, sẽ tách thành phân tích thăm dò riêng.
+
+### 5.9. Metric không tự xác nhận và hàng rào chống rò rỉ đặc trưng
+
+- Accuracy theo kênh (metric chính), F1 lớp 1 và ROC-AUC (metric phụ) đều tính trên nhãn suy trực tiếp từ `view_count` thật trong dữ liệu gốc, không dùng mô hình hay LLM làm giám khảo.
+- **Hàng rào kiểm tra tự động trước khi huấn luyện:** assert loại bỏ tuyệt đối mọi trường sau khi đăng của video đích (`view_count`, `like_count`, `dislike_count`, `comment_count`), không dùng `subscribers_cc` lúc crawl làm đặc trưng hay bộ lọc, và không dùng thống kê tính trên cả tập kiểm tra.
+- **Minh bạch tính hồi cứu (retrospective scope):** do `view_count` của cả video đích lẫn $k$ video lịch sử trong YouNiverse đều là ảnh chụp tại ngày crawl cuối 2019 (thiếu chuỗi lượt xem theo ngày của từng video), mọi đặc trưng lịch sử lượt xem và nhãn quá khứ đều được báo cáo rõ là **đánh giá hồi cứu** (khớp §6.1 và `mini-pilot.md`), không diễn giải quá mức thành hiệu quả triển khai thời gian thực trước khi đăng.
+
+### 5.10. Phân loại thất bại (`fail_type`) và quy tắc dừng
+
+- **Phân loại thất bại:** mọi lỗi hoặc ngoại lệ loại bỏ bản ghi trong quá trình chạy được gán mã `fail_type` cố định trong log và tóm tắt ở `notes.md`:
+  - `DATA_INTEGRITY`: sai SHA-256 file gốc, thiếu cột bắt buộc, lỗi parse ngày, hoặc `view_count` thiếu/âm/không hữu hạn.
+  - `HISTORY_INCOMPLETE`: kênh hoặc video không đủ $2k$ video lịch sử liên tiếp đạt điều kiện 10k–100k subscriber.
+  - `AMBIGUOUS_ORDER`: trùng `upload_date` giữa các video trong cùng cửa sổ $2k+1$ của cùng kênh (phát hiện bởi `flag_same_day_uploads()`).
+  - `SPLIT_LEAKAGE`: vi phạm mốc thời gian (`max_train >= min_test`), trùng `video_id`, hoặc có kênh giao nhau giữa train và unseen test — chương trình dừng ngay bằng `ValueError`.
+  - `MODEL_RUNTIME`: lỗi huấn luyện, tràn bộ nhớ (OOM) hoặc vượt giới hạn thời gian chạy.
+  - `METRIC_UNDEFINED`: kênh kiểm tra chỉ có một lớp (ROC-AUC không xác định) hoặc $2\text{TP}+\text{FP}+\text{FN}=0$ (F1 để trống `N/A` theo §6.2, không thay bằng 0).
+- **Quy tắc dừng:** thực thi trọn vẹn toàn bộ $N$ kênh hợp lệ (sau khi chốt cỡ mẫu và $\delta$ theo §6.4) $\times$ $K = 5$ seed cho cả hai chế độ `seen` và `unseen`. Không dừng sớm khi quan sát thấy $p < 0{,}05$ và không bổ sung/lược bớt kênh hay seed sau khi đã xem kết quả kiểm định. Mọi điều chỉnh phạm vi do giới hạn phần cứng (như lấy mẫu phân tầng) phải ghi thành amendment trong `notes.md` trước khi chạy lại.
 
 ## §6 Evaluation Plan
 
@@ -107,14 +170,20 @@ Báo độ nhạy với k = 5, 10, 20 trên tập video chung đủ lịch sử 
 
 ## §7 Threats to Validity
 
-*Người phụ trách: Cao Trần Anh Khoa (LR), Đặng Hồng Phước (DG)*
+*Người phụ trách: Cao Trần Anh Khoa (LR — đã hoàn thiện 29/12/2026), Đặng Hồng Phước (DG — chờ rà soát bổ sung phần dữ liệu §5.3)*
 
-| Loại | Threat | Mitigation |
-|---|---|---|
-| Construct | Lượt xem là ảnh chụp lúc crawl, video mới chưa bão hoà | Chỉ dùng video đăng trước 08/2019; so với video liền trước cùng kênh |
-| Internal | Rò rỉ thông tin tương lai qua đặc trưng kênh | Chỉ tính đặc trưng từ video đăng trước video mục tiêu; subscriber theo tuần đăng |
-| External | Chỉ kênh tiếng Anh, 2015–2019, lệch về kênh xếp hạng cao | Ghi rõ giới hạn suy rộng; báo theo category |
-| Conclusion | Nhiều phép thử | Hiệu chỉnh Holm; định nghĩa nhóm con trước khi chạy |
+| Loại | Threat (Nguy cơ đe dọa) | Cơ chế ảnh hưởng | Mitigation (Biện pháp giảm thiểu) |
+|---|---|---|---|
+| **Construct** | **Lượt xem là ảnh chụp lúc crawl cuối 2019 (retrospective snapshot)** | Video đăng trước vẫn có thể tích lũy lượt xem sau ngày dự đoán video đích; video mới đăng gần ngày crawl chưa bão hòa lượt xem. Cả nhãn $y$, đặc trưng lịch sử lượt xem lẫn `H-maj`/`H-last` đều chịu ảnh hưởng. | Giới hạn video đích đến hết `31/07/2019` (tối thiểu ~3 tháng trước đợt crawl 10–11/2019); so sánh trên cùng tập video giữa ML và heuristic; **khai báo rõ phạm vi đánh giá hồi cứu** và không suy rộng thành dự báo triển khai thời gian thực trước khi đăng. |
+| **Construct** | **Độ lệch mốc tuần subscriber trong `df_timeseries_en.tsv.gz`** | Mốc thời gian tuần rơi vào 23:00 Chủ nhật hoặc 00:00–01:00 thứ Hai, chưa xác minh tuyệt đối đại diện đầu tuần hay cuối tuần; nếu là cuối tuần có thể chứa vài ngày sau ngày đăng. | Chuẩn hóa khóa tuần về thứ Hai gần nhất, không tự điền tuần thiếu; kiểm tra độ nhạy bằng mốc tuần đã kết thúc hoàn toàn trước ngày đăng (`t - 1 tuần`) khi dùng `subs` làm đặc trưng. |
+| **Construct** | **Độ nhạy với độ dài cửa sổ $k$ và quy ước nhãn nhị phân** | Lựa chọn $k = 10$ và bất đẳng thức chặt `>` có thể làm thay đổi độ nhiễu nhãn và lợi thế của luật lịch sử. | Khóa $k = 10$ cho phân tích chính trước khi chạy và báo cáo bắt buộc phân tích độ nhạy với $k \in \{5, 10, 20\}$ trên cùng tập video đủ lịch sử (§6.4). |
+| **Internal** | **Rò rỉ thông tin tương lai qua đặc trưng, chia tập hoặc tiền xử lý** | Dùng likes/comments/views của video đích, dùng `subscribers_cc` lúc crawl, để cùng kênh xuất hiện ở train và unseen test, hoặc chuẩn hóa/tinh chỉnh siêu tham số trên toàn dữ liệu sẽ thổi phồng ảo accuracy của ML. | Tách nghiêm ngặt theo thời gian (`max_train < min_test`) cho `seen` và `GroupKFold` theo `channel_id` cho `unseen`; khóa tiền xử lý và chọn siêu tham số bên trong fold huấn luyện; kiểm tra tự động qua `audit()` và bộ unit test (`scripts/tests/`). |
+| **Internal** | **Thứ tự đăng mơ hồ khi nhiều video đăng cùng ngày** | `yt_metadata_helper.feather` chỉ có ngày đăng (`00:00:00`); sắp xếp theo `video_id` không bảo đảm thứ tự đăng thật giữa hai video cùng ngày, dễ làm lệch `ref_median` và `h_last`. | Dùng `flag_same_day_uploads()` phát hiện và loại mọi cửa sổ $2k + 1$ chứa ngày đăng trùng trong cùng kênh; báo cáo rõ số dòng/kênh bị loại. |
+| **Internal** | **Thiếu đặc trưng văn bản/hình ảnh trong file metadata nhẹ** | `yt_metadata_helper.feather` không chứa tiêu đề, mô tả, tag hay thumbnail; mô hình ML có thể yếu thế hơn mức tối ưu nếu chỉ dùng đặc trưng cấu trúc và lịch sử kênh. | Nêu rõ phạm vi đặc trưng phi văn bản là cấu hình cơ sở công bằng và khả tái lập; nếu mở rộng sang độ dài tiêu đề/mô tả/số tag từ `yt_metadata_en.jsonl.gz` (13,6 GB), đăng ký trước thành nhánh đối chiếu riêng trên cùng tập kênh. |
+| **External** | **Giới hạn ngôn ngữ, thời kỳ (2017–2019) và định dạng nền tảng** | YouNiverse chỉ gồm kênh tiếng Anh giai đoạn trước cuối 2019 (trước sự phổ biến của YouTube Shorts và thay đổi thuật toán gợi ý sau 2020) và có thiên lệch theo danh sách kênh xếp hạng SocialBlade. | Giới hạn rõ phạm vi kết luận cho kênh tiếng Anh 10k–100k giai đoạn 2017–2019 (không suy rộng sang Shorts hay hệ sinh thái hiện tại); báo cáo phân rã theo nhóm con `category_cc` định nghĩa trước. |
+| **External** | **Thiên lệch sống sót và kênh hoạt động đều (activity bias)** | Yêu cầu chuỗi sạch $\ge 21$ video trong khoảng 10k–100k subscriber (và đủ số video ở cả hai kỳ cho `seen`) loại bỏ kênh mới lập, kênh đăng thưa hoặc kênh đã bị xóa trước ngày crawl. | Công bố đầy đủ phễu lọc số kênh/video qua từng bước (từ 136.470 → 110.999 → 73.041 → $N$ cuối) và giới hạn diễn giải cho nhóm kênh hoạt động ổn định. |
+| **Conclusion** | **Đa kiểm định và nguy cơ chọn lọc kết quả sau khi xem số liệu** | Kiểm định đồng thời nhiều luật heuristic, nhiều mô hình phụ, nhiều seed và nhiều nhóm con làm tăng sai lầm loại I. | Khóa trước đúng **2 phép kiểm định khẳng định** (LightGBM vs `H-maj` cho `seen` và `unseen`), áp dụng hiệu chỉnh **Holm** ($\alpha = 0{,}05$); mọi so sánh khác (`H-last`, `H-0`, RF/LR, `category_cc`) chỉ mô tả/thăm dò; chạy cố định 5 seed và báo trung vị qua seed, không gộp thành $5N$ cặp độc lập. |
+| **Conclusion** | **Thiếu lực mẫu (low power), bất đối xứng chênh lệch $d_i$ và ngưỡng $\delta$** | Cỡ mẫu nhỏ (như mini-pilot 5 kênh/nhóm chỉ đạt p tối thiểu 0,0625) không đủ lực phát hiện khác biệt thực; phân phối $d_i$ lệch mạnh làm giảm hiệu lực diễn giải trung vị Wilcoxon. | Chốt $\delta > 0$ và mô phỏng lực mẫu (nhắm power $\ge 0{,}80$, có tính tỷ lệ hòa) trước thực nghiệm chính (§6.4); đối chiếu thêm bằng kiểm định dấu nếu $d_i$ bất đối xứng rõ; báo độ nhạy ở $\delta \pm \varepsilon$ và xếp loại thăm dò nếu không đủ cỡ mẫu. |
 
 ## §8 Timeline, phân công, chi phí
 
