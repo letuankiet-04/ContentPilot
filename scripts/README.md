@@ -4,7 +4,7 @@ Công cụ cho proposal §5–§6. Người phụ trách: Cao Trần Anh Khoa (L
 
 | File | Việc | Người phụ trách |
 |---|---|---|
-| `labels_and_heuristics.py` | Tạo nhãn "vượt median của k video trước cùng kênh"; dự đoán của luật H-maj, H-last | LR |
+| `labels_and_heuristics.py` | Tạo nhãn "vượt median của k video trước cùng kênh"; dự đoán của luật H-maj, H-last, H-0 và cờ trùng ngày đăng `flag_same_day_uploads` (8 unit test ở `scripts/tests/test_labels_and_heuristics.py`) | LR |
 | `compute_metric.py` | Accuracy/F1/AUC theo kênh, Wilcoxon ghép cặp, rank-biserial r, hiệu chỉnh Holm | MS |
 
 Yêu cầu: Python ≥ 3.10, pandas, numpy, scipy (ghi version vào proposal §5.1).
@@ -34,7 +34,7 @@ Dùng một thư mục kết quả mới cho mỗi lần chạy. Các ca kiểm 
 
 Mỗi dòng CSV là một dự đoán ngoài mẫu, gồm `split` (seen hoặc unseen), `channel_id`, `video_id`, `label`, `pred_ml`, `h_maj`, `h_last`. Bốn cột cuối chỉ nhận 0 hoặc 1. H-0 tự sinh. Có thể thêm `score_ml` liên tục (điểm càng cao càng thiên về lớp 1) để tính AUC. Giữ một dòng cho mỗi cặp split và video_id. Không trộn các mô hình, k hoặc lần lặp trong một file.
 
-Đổi tên channel_id từ cột channel khi ghép bảng kênh, đổi display_id thành video_id. Dùng upload_date theo thời gian và kiểm tra thứ tự khi nhiều video đăng cùng ngày. Trước khi chia tập, kiểm tra số nhãn hợp lệ từ lịch sử cùng kênh. Hàm add_heuristics hiện cho phép cửa sổ chưa đủ k. Để thực hiện §6, trên dữ liệu đã sắp thứ tự, chọn hàng có đủ k nhãn trước bằng `df.groupby("channel_id")["label"].transform(lambda s: s.shift().rolling(k).count()).eq(k)`. Chỉ dùng nhãn và đặc trưng đã có tại thời điểm dự đoán. Script đánh giá không kiểm chứng được điều này từ file dự đoán.
+Đổi tên channel_id từ cột channel khi ghép bảng kênh, đổi display_id thành video_id. Dùng upload_date theo thời gian và kiểm tra thứ tự khi nhiều video đăng cùng ngày (dùng `flag_same_day_uploads()` trong `labels_and_heuristics.py`). Từ bản chuẩn hóa 29/12/2026, `add_heuristics(..., require_full_history=True)` mặc định đòi hỏi đủ `k` nhãn hợp lệ liền trước để tính `h_maj` và sinh sẵn cột `h_0` (hằng số `0.0`), khớp §5.8 và §6.1 (chỉ khi cần kiểm tra cửa sổ chưa đủ `k` như ví dụ tính tay 8 dòng mới truyền `require_full_history=False`). Chỉ dùng nhãn và đặc trưng đã có tại thời điểm dự đoán. Script đánh giá không kiểm chứng được điều này từ file dự đoán.
 
 - `channels.csv` ghi số video, số nhãn dương, accuracy, F1 từng phương pháp và AUC của ML nếu có điểm. Ô trống chỉ metric không xác định.
 - `comparisons.csv` ghi sáu cặp split × luật. Chênh lệch = ML trừ luật, làm tròn 12 chữ số trước khi xếp hạng để tránh tách các giá trị hòa vì sai số dấu phẩy động. Chỉ hai hàng primary có p_holm. Các p khác chỉ để thăm dò. Xem [proposal §6](../team-synthesis/proposal.md).

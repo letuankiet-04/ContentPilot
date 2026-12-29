@@ -94,7 +94,7 @@ YouNiverse (Horta Ribeiro & West, ICWSM 2021; Zenodo 4650046; version 1.1, licen
 ### 5.5. Số lần chạy và kiểm soát tính ngẫu nhiên
 
 - Chạy cố định **$K = 5$ seed** đã khóa trước cho mô hình ML (dãy liên tiếp từ seed gốc, ví dụ `20261228..20261232` như mini-pilot; cố định seed cho chia mẫu, bagging, chọn đặc trưng và `num_threads=1`). Các luật heuristic mang tính tất định nên không phụ thuộc seed.
-- Báo cáo **trung vị qua 5 seed** (kèm khoảng min–max) cho các đại lượng tổng hợp và chạy Wilcoxon riêng trong từng seed (khớp §6.4 và `mini-pilot.md`). Tuyệt đối **không** gộp 5 seed trên cùng tập kênh thành $5N$ cặp độc lập và không chọn seed theo p-value.
+- Ở mini-pilot, báo cáo **trung vị qua 5 seed** (kèm khoảng min–max) và kiểm tra độ ổn định theo từng seed (`mini-pilot.md`). Ở thực nghiệm chính, lấy **trung vị accuracy qua 5 seed trên cùng tập video của từng kênh** trước khi tính chênh lệch ghép cặp $d_i$ để mỗi chế độ chỉ kiểm định Wilcoxon đúng một lần (khớp §6.2). Tuyệt đối **không** gộp 5 seed trên cùng tập kênh thành $5N$ cặp độc lập và không chọn seed theo p-value.
 
 ### 5.6. Thứ tự chạy và quy trình thực thi
 
