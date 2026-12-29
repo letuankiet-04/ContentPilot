@@ -77,7 +77,7 @@ Nhóm chia 34 bài trong `evidence-table-merged.md` thành 4 hướng. Không h�
 
 **Đối chứng chính:** H-maj, chốt trước khi chạy thực nghiệm chính vì dùng cùng độ dài lịch sử với nhãn (xem §6). H-last và H-0 chỉ báo cáo mô tả, không dùng để chọn kết quả có lợi.
 
-**Kết quả mini-pilot ảnh hưởng đến RQ (29/12).** Trên 10 kênh, LightGBM tối giản đạt accuracy 54,3% (đã thấy) và 41,5% (chưa thấy), thấp hơn H-last (60,1% và 55,2%). Mẫu quá nhỏ để kiểm định: với 5 cặp, Wilcoxon hai phía không thể đạt p < 0,05. Nhóm giữ nguyên RQ và H0/H1; mini-pilot chỉ dùng để chốt δ, N và kiểm tra quy trình.
+**Kết quả mini-pilot ảnh hưởng đến RQ (29/12).** Trên 10 kênh, LightGBM tối giản đạt accuracy 54,3% (đã thấy) và 41,5% (chưa thấy), thấp hơn H-last (60,1% và 55,2%). Mẫu quá nhỏ để kiểm định: với 5 cặp, Wilcoxon hai phía không thể đạt p < 0,05. Nhóm giữ nguyên RQ và H0/H1. Mini-pilot dùng để kiểm tra quy trình và làm cơ sở chốt δ = 0,05 và N = 200 kênh mỗi chế độ (power ≈ 88,8% theo mô phỏng ở §6), không dùng để kết luận.
 
 **Giới hạn diễn giải:** lượt xem trong YouNiverse là ảnh chụp lúc crawl (10–11/2019), không phải lượt xem tại thời điểm dự đoán. Kết quả là **đánh giá hồi cứu**, chưa phải bằng chứng cho dự báo trước khi đăng trong thực tế.
 
@@ -216,7 +216,7 @@ Báo độ nhạy với k = 5, 10, 20 trên tập video chung đủ lịch sử 
 | Giai đoạn | Việc | Người phụ trách | Mốc |
 |---|---|---|---|
 | 2 | rq-check từng người, rq-validation, tải YouNiverse, mini-pilot 10 kênh | Cả nhóm; Đơn tải dữ liệu và chạy mini-pilot | Xong 29/12/2026 |
-| 3 | Chốt δ, N (power analysis) và H-0; proposal.md v1.0; proposal_en.docx (≤ 10 trang, template GVHD); 6 slide; trang cam kết AI; tag `proposal-v1` | PL ghép và nộp; MS chốt δ, N; RW + PL làm slide | 30/12/2026 (nội bộ) · *[hạn GVHD]* |
+| 3 | Chốt δ = 0,05, N = 200 kênh/chế độ, H-0 luôn đoán 0 (xong 29/12); proposal.md v1.0; proposal_en.docx (≤ 10 trang, template GVHD); 6 slide; trang cam kết AI; tag `proposal-v1` | PL ghép và nộp; MS chốt δ, N; RW + PL làm slide | 30/12/2026 (nội bộ) · *[hạn GVHD]* |
 | 4 | Dựng tập dữ liệu đầy đủ, đặc trưng trước khi đăng, chạy LightGBM/RF/LR và 3 luật trên kênh đã thấy và chưa thấy | DG (dữ liệu), LR (mô hình) | *[mốc GVHD]* |
 | 5 | Thống kê (Wilcoxon, Holm, r), phân tích độ nhạy k = 5, 20 | MS | *[mốc GVHD]* |
 | 6 | Viết báo cáo, slide bảo vệ cuối | RW, PL | *[mốc GVHD]* |
