@@ -55,3 +55,7 @@ python scripts/mini_pilot.py --out results/replay01
 Có thể chỉ định `--raw` nếu dữ liệu ở nơi khác. Khi bỏ `--out`, mặc định là `results/mini-pilot`. Script từ chối ghi đè thư mục có sẵn. Dùng thư mục mới khi chạy lại. So sánh ba file cùng tên bằng `Get-FileHash` trên cùng môi trường.
 
 [Báo cáo mini-pilot](../team-synthesis/mini-pilot.md) mô tả chọn mẫu, ngưỡng và giới hạn hồi cứu. `channel_results.csv` chứa metric theo kênh và seed. `summary.csv` tổng hợp theo seed và nhóm, với `n_train` là kích thước tập huấn luyện chung, `median_delta` và `sd_delta` tính cho ML trừ H-maj theo kênh. `statistical_tests.csv` có p Holm cho H-maj trong từng seed. Không cộng dồn số quan sát giữa các seed.
+
+## Cỡ mẫu cho §6.4
+
+Chạy `python scripts/power_analysis.py` từ thư mục gốc. Script chỉ tạo mô phỏng thiết kế, không sử dụng quan sát thực nghiệm. Mỗi dòng là 10.000 lần lặp với seed gốc 20261229. N tính theo kênh trong mỗi chế độ. Hai cột chênh lệch được sinh độc lập, cột thứ nhất có dịch chuyển `shift`, cột kia có dịch chuyển 0. `sigma` là SD trước làm tròn theo `step`. `zero_rate` là tỷ lệ cặp hòa của cột thứ nhất. `rejection` là tỷ lệ bác bỏ ở cột thứ nhất sau Holm (α gia đình 0,05), `mc_se` là sai số chuẩn Monte Carlo. Khi shift = 0, rejection đo sai lầm loại I của riêng cột thứ nhất. Kết quả chỉ áp dụng dưới các giả định đã nêu.

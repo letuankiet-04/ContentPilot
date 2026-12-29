@@ -54,7 +54,7 @@ Tổng hợp theo 4 nhóm (34 bài, chi tiết ở `evidence-table-merged.md`): 
 
 **H0 (kênh chưa thấy):** Accuracy theo kênh của mô hình ML **không khác** luật heuristic. **H1:** có khác. Kiểm định: Wilcoxon signed-rank ghép cặp theo kênh, hai phía, α = 0,05; lặp lại cho kênh đã thấy, hiệu chỉnh Holm cho 2 phép thử.
 
-**Ngưỡng chấp nhận thực tiễn:** [Mini-pilot Case 3](mini-pilot.md) đã chạy, nhóm cần chốt chênh lệch median accuracy tối thiểu δ.
+**Ngưỡng chấp nhận thực tiễn:** δ = 0,05 cho trung vị chênh lệch accuracy ghép cặp (ML trừ H-maj). Mức tăng 5 điểm phần trăm tương ứng thêm một dự đoán đúng trên 20 video ở kênh điển hình. Đây là tiêu chí thiết kế trước thực nghiệm chính, chưa được khảo sát với người dùng.
 
 **Mục tiêu:** đo mức chênh lệch dự đoán giữa mô hình chung và luật đơn giản, tách theo kênh đã thấy / chưa thấy.
 **Phạm vi:** kênh tiếng Anh 10k–100k subscriber trong YouNiverse, video 2017–2019; **không** gồm thumbnail, nội dung video, likes/comments, YouTube Shorts.
@@ -70,7 +70,7 @@ Tổng hợp theo 4 nhóm (34 bài, chi tiết ở `evidence-table-merged.md`): 
 - **5.5 Số lần chạy:** K = 5 seed; báo median.
 - **5.6 Thứ tự chạy:** mọi điều kiện chạy trên cùng các fold, ghi log.
 - **5.7 Đạo đức:** Không có người tham gia; dữ liệu công khai.
-- **5.8 Đối chứng công bằng:** luật heuristic và ML dùng cùng tập kênh/video/fold. Luật đề xuất *[chờ chốt]*: **H-maj** đoán "vượt" nếu ≥ 50% trong k video gần nhất đã vượt median trước đó của chúng; **H-last** lặp lại nhãn video liền trước; **H-0** luôn đoán lớp đa số.
+- **5.8 Đối chứng công bằng:** luật heuristic và ML dùng cùng tập kênh/video/fold. Các luật: **H-maj** đoán "vượt" nếu ≥ 50% trong k video gần nhất đã vượt median trước đó của chúng; **H-last** lặp lại nhãn video liền trước; **H-0** luôn đoán 0 (không vượt median).
 - **5.9 Metric không tự xác nhận:** accuracy/F1 tính trên nhãn từ lượt xem thật, không dùng đặc trưng sau khi đăng.
 - **5.10 Phân loại thất bại:** ghi `fail_type` (parse, thiếu dữ liệu, timeout…).
 - **Quy tắc dừng:** chạy đủ N kênh × K seed đã chốt, không dừng sớm.
@@ -83,13 +83,13 @@ Tổng hợp theo 4 nhóm (34 bài, chi tiết ở `evidence-table-merged.md`): 
 
 Mỗi video có một dự đoán ngoài mẫu cho từng phương pháp trong từng chế độ. Với kênh đã thấy, chỉ kiểm tra trên phần thời gian sau tập huấn luyện của chính kênh. Với kênh chưa thấy, ghép các dự đoán ngoài fold từ GroupKFold theo kênh. Không dùng video của kênh kiểm tra để khớp mô hình, tiền xử lý hay chọn siêu tham số. Lịch sử kênh mới chỉ dùng làm đầu vào khi thật sự quan sát được tại thời điểm dự đoán.
 
-Giữ cùng tập video cho LightGBM, H-maj, H-last và H-0. Script dùng H-0 luôn đoán 0 theo báo cáo 28/12. Cần thống nhất với §5.8 vì lớp đa số có thể là 1. Phân tích chính dùng k = 10. Cần đủ k nhãn quá khứ để tính H-maj, mỗi nhãn lại cần k video trước đó. Nếu lịch sử đầy đủ, video sớm nhất đủ điều kiện là video thứ 21. Loại các hàng chưa đủ lịch sử trước khi tính điểm và báo số video, số kênh bị loại. Kiểm tra thời điểm khả dụng của từng đặc trưng và nhãn quá khứ. Lượt xem tại ngày crawl có thể chứa thông tin sau ngày đăng video đích. Khi thiếu mốc quan sát lịch sử, ghi rõ đây là đánh giá hồi cứu và không suy ra hiệu quả triển khai trước đăng.
+Giữ cùng tập video cho LightGBM, H-maj, H-last và H-0. H-0 cố định ở 0 như trong mini-pilot, đo hiệu quả của việc luôn dự đoán không vượt median mà không cần ước lượng tỷ lệ lớp. Phân tích chính dùng k = 10. Cần đủ k nhãn quá khứ để tính H-maj, mỗi nhãn lại cần k video trước đó. Nếu lịch sử đầy đủ, video sớm nhất đủ điều kiện là video thứ 21. Loại các hàng chưa đủ lịch sử trước khi tính điểm và báo số video, số kênh bị loại. Kiểm tra thời điểm khả dụng của từng đặc trưng và nhãn quá khứ. Lượt xem tại ngày crawl có thể chứa thông tin sau ngày đăng video đích. Khi thiếu mốc quan sát lịch sử, ghi rõ đây là đánh giá hồi cứu và không suy ra hiệu quả triển khai trước đăng.
 
 ### 6.2. Metric và đối chứng
 
 Accuracy của mỗi kênh bằng số dự đoán đúng chia số video kiểm tra của kênh đó. Mỗi kênh đóng góp một cặp điểm, bất kể số video. Báo số kênh, số video, trung bình và trung vị accuracy theo kênh của từng phương pháp. Báo F1 lớp 1 theo kênh (N/A nếu 2TP + FP + FN = 0). AUC của ML dùng điểm liên tục trên kênh có cả hai lớp. Báo số kênh tính được mỗi metric phụ, không thay N/A bằng 0.
 
-Để giữ hai phép thử ở §3, đề xuất chốt H-maj làm đối chứng chính trước khi xem kết quả vì luật dùng cùng độ dài lịch sử với nhãn. H-last, H-0 và các mô hình phụ dùng để mô tả, không chọn đối chứng theo p-value. Nếu nhóm muốn kiểm định khẳng định cả ba luật, phải sửa §3 và script trước khi phân tích, áp dụng Holm cho sáu phép so sánh.
+H-maj là đối chứng chính vì dùng cùng độ dài lịch sử với nhãn. Với thực nghiệm chính, lấy trung vị accuracy qua 5 seed trên cùng video của từng kênh trước khi tính chênh lệch. Mỗi chế độ chỉ kiểm định một lần. H-last, H-0 và các mô hình phụ dùng để mô tả, không chọn đối chứng theo p-value. Nếu nhóm muốn kiểm định khẳng định cả ba luật, phải sửa §3 và script trước khi phân tích, áp dụng Holm cho sáu phép so sánh.
 
 ### 6.3. Kiểm định và ý nghĩa thực tiễn
 
@@ -101,7 +101,9 @@ Bác bỏ H0 khi p Holm < 0,05. Chỉ kết luận ML cải thiện có ý nghĩ
 
 ### 6.4. Cỡ mẫu và độ nhạy
 
-Kiểm tra dữ liệu ngày 28/12 cho 110.999 kênh có ít nhất một video thỏa điều kiện tuần và 73.041 kênh có từ 21 dòng như vậy ([cách đếm](../data/raw/README.md)). Hai số này là giới hạn sơ bộ theo quy ước lọc trong kỳ, chưa phải số cặp kiểm định. [Mini-pilot hồi cứu](mini-pilot.md) dùng 381 video huấn luyện, 236 video kiểm tra trên 5 kênh đã thấy và 151 trên 5 kênh chưa thấy. Với 5 seed trên cùng mẫu, trung vị qua seed của trung vị chênh lệch accuracy từng kênh (LightGBM trừ H-maj) lần lượt là 0 và −5 điểm phần trăm. Độ lệch chuẩn mẫu của chênh lệch có trung vị 11,68 và 3,27 điểm phần trăm, số cặp hòa có trung vị 1 và 0. Mẫu nhỏ và lượt xem tại ngày crawl chỉ cho phép đánh giá khả thi hồi cứu. Nhóm chốt δ theo mức cải thiện có ích với người dùng, tính theo chênh lệch accuracy tuyệt đối. Trước thực nghiệm chính, mô phỏng nhiều cỡ mẫu kênh với các giả định về độ phân tán, tỷ lệ hòa và mức cải thiện δ. Dùng cùng quy tắc kiểm định và Holm, ước lượng tỷ lệ bác bỏ đúng cho mỗi chế độ, nhắm power ≥ 0,80. Dùng G*Power (Wilcoxon matched pairs) để tham chiếu N sau khi xác định δ và độ phân tán, rồi kiểm tra lại qua mô phỏng có hòa. So N yêu cầu với số kênh thực có theo từng chế độ sau lọc. Khi chưa tính được power hoặc không đủ kênh, báo nghiên cứu ở mức thăm dò.
+Kiểm tra dữ liệu ngày 28/12 cho 110.999 kênh có ít nhất một video thỏa điều kiện tuần và 73.041 kênh có từ 21 dòng như vậy ([cách đếm](../data/raw/README.md)). Hai số này là giới hạn sơ bộ theo quy ước lọc trong kỳ, chưa phải số cặp kiểm định. [Mini-pilot hồi cứu](mini-pilot.md) dùng 381 video huấn luyện, 236 video kiểm tra trên 5 kênh đã thấy và 151 trên 5 kênh chưa thấy. Với 5 seed trên cùng mẫu, trung vị qua seed của trung vị chênh lệch accuracy từng kênh (LightGBM trừ H-maj) lần lượt là 0 và −5 điểm phần trăm. Độ lệch chuẩn mẫu của chênh lệch có trung vị 11,68 và 3,27 điểm phần trăm, số cặp hòa có trung vị 1 và 0. Mẫu nhỏ và lượt xem tại ngày crawl chỉ cho phép đánh giá khả thi hồi cứu. Mục tiêu **N = 200 kênh đánh giá hợp lệ mỗi chế độ**, gồm cả cặp hòa. Không nhân N với số seed. Chốt danh sách bằng seed cố định trước khi xem điểm, báo số kênh đủ điều kiện từng chế độ. Nếu thiếu, dùng toàn bộ kênh hợp lệ và ghi rõ phân tích thăm dò.
+
+[Mô phỏng power](../scripts/power_analysis.py) gồm 10.000 lần mỗi kịch bản, Wilcoxon hai phía và Holm cho hai chế độ. Giả định chênh lệch giữa các kênh độc lập, phân phối chuẩn trước làm tròn theo bước 0,05 và giới hạn trong [−1, 1]. Một chế độ dịch +0,05, chế độ còn lại dịch 0. Với SD giả định 0,20 (cao hơn cả hai SD pilot), tỷ lệ bác bỏ giả thuyết không ở chế độ có dịch chuyển lần lượt là 46,70%, 66,66%, 79,62% và 88,76% cho N = 80, 120, 160 và 200. Chọn 200 để vượt mục tiêu 80% trên lưới này. Sai số chuẩn Monte Carlo tại N = 200 khoảng 0,32 điểm phần trăm. Nếu SD tăng lên 0,25, power giảm còn 70,22%. Power này đo khả năng phát hiện khác biệt thống kê, không bảo đảm trung vị quan sát đạt δ. Phụ thuộc do dùng chung mô hình giữa các kênh có thể làm thay đổi power.
 
 Báo độ nhạy với k = 5, 10, 20 trên tập video chung đủ lịch sử và với hai ngưỡng δ − ε, δ + ε, trong đó ε = min(0,05, δ/2, (1 − δ)/2) với 0 < δ < 1. Nêu rõ nếu kết luận đảo chiều. Xác định trước nhóm con theo category_cc của kênh (thiếu giá trị xếp nhóm riêng), báo số kênh và trung vị chênh lệch theo từng nhóm. Mọi phân tích ngoài kế hoạch đều ghi nhãn thăm dò. Không dùng kết quả phụ để thay kết luận chính.
 
