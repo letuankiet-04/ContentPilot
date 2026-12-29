@@ -25,7 +25,7 @@ Lịch sử commit là bằng chứng đối chiếu khi có tranh chấp.
 |---|---|
 | Lê Tuấn Kiệt | |
 | Đặng Hồng Phước | |
-| Cao Trần Anh Khoa | |
+| Cao Trần Anh Khoa | 2026-12-29 |
 | Vũ Tiến Đơn | |
 | Nguyễn Phan Huy Bách | |
 
