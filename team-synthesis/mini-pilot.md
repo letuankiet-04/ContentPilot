@@ -15,7 +15,7 @@ Dùng [YouNiverse v1.1](https://zenodo.org/records/4650046) của Ribeiro và We
 
 ## Thiết kế
 
-Nhãn bằng 1 khi lượt xem vượt trung vị của 10 video trước. H-maj đoán 1 khi ít nhất 5 trong 10 nhãn trước bằng 1. H-last lặp nhãn trước. H-0 luôn đoán 0 theo §6, cần thống nhất với quy tắc lớp đa số ở §5.8. Mọi phương pháp dùng chung đích kiểm tra.
+Nhãn bằng 1 khi lượt xem vượt trung vị của 10 video trước. H-maj đoán 1 khi ít nhất 5 trong 10 nhãn trước bằng 1. H-last lặp nhãn trước. H-0 luôn đoán 0 theo §6, thống nhất với §5.8 ngày 29/12. Mọi phương pháp dùng chung đích kiểm tra.
 
 LightGBM nhị phân dùng thời lượng, số ngày từ video trước và thứ trong tuần. Không đưa lượt xem, nhãn lịch sử hay subscriber vào mô hình. Dùng 50 vòng, 7 lá tối đa, learning rate 0,05, bagging 80% mỗi vòng, một luồng, ngưỡng 0,5. Năm seed 20261228–20261232 thay đổi huấn luyện trên cùng mẫu. Đây là mô hình tối giản, chưa khảo sát toàn bộ đặc trưng §5.
 
@@ -45,7 +45,7 @@ Trung vị chênh lệch ghép cặp có thể bằng 0 dù hai accuracy trung b
 
 - Lượt xem ghi khi crawl cuối 2019. Video đăng trước vẫn có thể tích lũy lượt xem sau ngày dự đoán. Cả nhãn, H-maj và H-last đều chịu ảnh hưởng. Tách thời gian và cắt ở tháng 7 không khôi phục lượt xem tại ngày đăng. Chuỗi tuần cấp kênh không cung cấp lịch sử từng video. Nếu muốn tuyên bố dự báo trước đăng, cần số đo theo thời điểm cho từng video hoặc điều chỉnh thiết kế với GVHD.
 - Cần xác minh ý nghĩa đầu/cuối tuần của subscriber. Có thể thử tuần hoàn tất gần nhất để kiểm tra độ nhạy. Mẫu hiện tại không đại diện toàn bộ kênh 10k–100k.
-- Chốt δ theo lợi ích tối thiểu trước thực nghiệm chính. Ví dụ nếu nhóm coi thêm một lần đoán đúng trên 20 video là hữu ích thì δ = 0,05. Đây chỉ là minh họa. Dùng nhiều kịch bản về độ phân tán và tỷ lệ hòa để tính power theo §6.4. Chưa chốt δ hoặc N từ 10 kênh.
+- Chốt δ theo lợi ích tối thiểu trước thực nghiệm chính. Ví dụ nếu nhóm coi thêm một lần đoán đúng trên 20 video là hữu ích thì δ = 0,05. Đây chỉ là minh họa. Dùng nhiều kịch bản về độ phân tán và tỷ lệ hòa để tính power theo §6.4. Xem [§6.4 cập nhật 29/12](proposal.md) cho quyết định sau pilot.
 
 ## Tái lập
 

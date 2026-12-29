@@ -40,8 +40,8 @@ ACM + OpenAlex (Kiệt), IEEE Xplore (Phước), Semantic Scholar thay Scopus (K
 |---|---|---|
 | Metric chính | Accuracy theo kênh (gộp từng kênh), phụ: F1, AUC | ✅ tính tự động |
 | Kiểm định | Wilcoxon signed-rank ghép cặp theo kênh (ML vs heuristic trên cùng kênh), hai phía, α = 0,05; effect size rank-biserial r | ✅ |
-| Threshold | Case 3 (chưa có paper cùng metric, cùng bài toán) → mini-pilot 5–10 kênh | [Đã chạy 10 kênh](mini-pilot.md), chờ nhóm chốt δ |
-| N | [73.041 kênh có ≥ 21 dòng đạt điều kiện tuần](../data/raw/README.md) | Chưa chốt N sau kiểm tra lịch sử, phân tập và power |
+| Threshold | Case 3 (chưa có paper cùng metric, cùng bài toán) → mini-pilot 5–10 kênh | [Đã chạy 10 kênh](mini-pilot.md), δ = 0,05 (5 điểm phần trăm) |
+| N | [73.041 kênh có ≥ 21 dòng đạt điều kiện tuần](../data/raw/README.md) | Mục tiêu 200 kênh hợp lệ mỗi chế độ theo [§6.4](proposal.md), cần xác nhận số thực sau lọc |
 
 ### Phần B — đủ nguồn lực không (≈ 2 tuần thực nghiệm)
 
