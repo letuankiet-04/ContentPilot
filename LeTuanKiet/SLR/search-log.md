@@ -108,3 +108,7 @@ Seed: chỉ bài INCLUDE vòng 2, khớp ≥ 3/4 P/I/C/O (cột near_rq), citati
 Người chạy: Lê Tuấn Kiệt (PL), dùng Claude soạn nháp rq-check.md từ evidence-table của Kiệt: bảng P/I/C/O, câu khoảng trống ban đầu, kết luận. Kiệt duyệt, sửa bằng lời của mình và ghi ngày duyệt: ……
 
 Người chạy: Lê Tuấn Kiệt (PL), dùng Claude soạn nháp team-synthesis/rq-validation.md, proposal.md v0.5, scripts/labels_and_heuristics.py, scripts/compute_metric.py, data/raw/README.md; tra dung lượng file YouNiverse trên Zenodo. Người phụ trách từng phần ghi ở đầu file; mỗi người duyệt phần của mình.
+
+Người chạy: Lê Tuấn Kiệt (PL), 28/12/2026, dùng Claude soạn nháp proposal §2 (câu lợi ích) và §3 (tổng hợp 4 hướng từ evidence-table-merged.md) thay Bách. Kiệt đối chiếu số liệu với evidence table trước khi gửi GVHD.
+
+Người chạy: Lê Tuấn Kiệt (PL), 29/12/2026, dùng Claude soạn nháp proposal §1 (tóm tắt), bổ sung §4 (đối chứng chính, kết quả mini-pilot, giới hạn hồi cứu), §8 (timeline, phân công) và team-synthesis/ai-commitment.md. Số liệu mini-pilot lấy từ team-synthesis/mini-pilot.md của Đơn. Kiệt đọc và duyệt trước khi nộp.
