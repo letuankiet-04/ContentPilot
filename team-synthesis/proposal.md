@@ -54,7 +54,7 @@ Tổng hợp theo 4 nhóm (34 bài, chi tiết ở `evidence-table-merged.md`): 
 
 **H0 (kênh chưa thấy):** Accuracy theo kênh của mô hình ML **không khác** luật heuristic. **H1:** có khác. Kiểm định: Wilcoxon signed-rank ghép cặp theo kênh, hai phía, α = 0,05; lặp lại cho kênh đã thấy, hiệu chỉnh Holm cho 2 phép thử.
 
-**Ngưỡng chấp nhận thực tiễn:** *[chờ mini-pilot — Case 3]* chênh lệch median accuracy tối thiểu δ.
+**Ngưỡng chấp nhận thực tiễn:** [Mini-pilot Case 3](mini-pilot.md) đã chạy, nhóm cần chốt chênh lệch median accuracy tối thiểu δ.
 
 **Mục tiêu:** đo mức chênh lệch dự đoán giữa mô hình chung và luật đơn giản, tách theo kênh đã thấy / chưa thấy.
 **Phạm vi:** kênh tiếng Anh 10k–100k subscriber trong YouNiverse, video 2017–2019; **không** gồm thumbnail, nội dung video, likes/comments, YouTube Shorts.
@@ -101,7 +101,7 @@ Bác bỏ H0 khi p Holm < 0,05. Chỉ kết luận ML cải thiện có ý nghĩ
 
 ### 6.4. Cỡ mẫu và độ nhạy
 
-Kiểm tra dữ liệu ngày 28/12 cho 110.999 kênh có ít nhất một video thỏa điều kiện tuần và 73.041 kênh có từ 21 dòng như vậy ([cách đếm](../data/raw/README.md)). Hai số này là giới hạn sơ bộ theo quy ước lọc trong kỳ, chưa phải số cặp kiểm định. Mini-pilot 5–10 kênh để kiểm tra quy trình, tỷ lệ hòa, phân bố số video và độ biến thiên. Nhóm chốt δ theo mức cải thiện có ích với người dùng, tính theo chênh lệch accuracy tuyệt đối. Trước thực nghiệm chính, mô phỏng nhiều cỡ mẫu kênh với các giả định về độ phân tán, tỷ lệ hòa và mức cải thiện δ. Dùng cùng quy tắc kiểm định và Holm, ước lượng tỷ lệ bác bỏ đúng cho mỗi chế độ, nhắm power ≥ 0,80. Dùng G*Power (Wilcoxon matched pairs) để tham chiếu N sau khi xác định δ và độ phân tán, rồi kiểm tra lại qua mô phỏng có hòa. So N yêu cầu với số kênh thực có theo từng chế độ sau lọc. Khi chưa tính được power hoặc không đủ kênh, báo nghiên cứu ở mức thăm dò.
+Kiểm tra dữ liệu ngày 28/12 cho 110.999 kênh có ít nhất một video thỏa điều kiện tuần và 73.041 kênh có từ 21 dòng như vậy ([cách đếm](../data/raw/README.md)). Hai số này là giới hạn sơ bộ theo quy ước lọc trong kỳ, chưa phải số cặp kiểm định. [Mini-pilot hồi cứu](mini-pilot.md) dùng 381 video huấn luyện, 236 video kiểm tra trên 5 kênh đã thấy và 151 trên 5 kênh chưa thấy. Với 5 seed trên cùng mẫu, trung vị qua seed của trung vị chênh lệch accuracy từng kênh (LightGBM trừ H-maj) lần lượt là 0 và −5 điểm phần trăm. Độ lệch chuẩn mẫu của chênh lệch có trung vị 11,68 và 3,27 điểm phần trăm, số cặp hòa có trung vị 1 và 0. Mẫu nhỏ và lượt xem tại ngày crawl chỉ cho phép đánh giá khả thi hồi cứu. Nhóm chốt δ theo mức cải thiện có ích với người dùng, tính theo chênh lệch accuracy tuyệt đối. Trước thực nghiệm chính, mô phỏng nhiều cỡ mẫu kênh với các giả định về độ phân tán, tỷ lệ hòa và mức cải thiện δ. Dùng cùng quy tắc kiểm định và Holm, ước lượng tỷ lệ bác bỏ đúng cho mỗi chế độ, nhắm power ≥ 0,80. Dùng G*Power (Wilcoxon matched pairs) để tham chiếu N sau khi xác định δ và độ phân tán, rồi kiểm tra lại qua mô phỏng có hòa. So N yêu cầu với số kênh thực có theo từng chế độ sau lọc. Khi chưa tính được power hoặc không đủ kênh, báo nghiên cứu ở mức thăm dò.
 
 Báo độ nhạy với k = 5, 10, 20 trên tập video chung đủ lịch sử và với hai ngưỡng δ − ε, δ + ε, trong đó ε = min(0,05, δ/2, (1 − δ)/2) với 0 < δ < 1. Nêu rõ nếu kết luận đảo chiều. Xác định trước nhóm con theo category_cc của kênh (thiếu giá trị xếp nhóm riêng), báo số kênh và trung vị chênh lệch theo từng nhóm. Mọi phân tích ngoài kế hoạch đều ghi nhãn thăm dò. Không dùng kết quả phụ để thay kết luận chính.
 

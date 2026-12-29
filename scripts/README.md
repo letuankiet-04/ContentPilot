@@ -41,3 +41,17 @@ Mỗi dòng CSV là một dự đoán ngoài mẫu, gồm `split` (seen hoặc u
 - `summary.csv` ghi số kênh hợp lệ, trung bình và trung vị theo từng metric và chế độ. Các kênh có trọng số bằng nhau.
 
 Tham khảo [Wilcoxon trong SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html).
+
+## Mini-pilot YouNiverse
+
+Chạy từ gốc repo với Python 3.11.9. Chuẩn bị [ba file gốc và kiểm tra SHA-256](../data/raw/README.md). Cài dependencies trong môi trường ảo đang kích hoạt.
+
+```powershell
+python -m pip install -r scripts/requirements.txt
+python -m unittest discover -s scripts/tests -v
+python scripts/mini_pilot.py --out results/replay01
+```
+
+Có thể chỉ định `--raw` nếu dữ liệu ở nơi khác. Khi bỏ `--out`, mặc định là `results/mini-pilot`. Script từ chối ghi đè thư mục có sẵn. Dùng thư mục mới khi chạy lại. So sánh ba file cùng tên bằng `Get-FileHash` trên cùng môi trường.
+
+[Báo cáo mini-pilot](../team-synthesis/mini-pilot.md) mô tả chọn mẫu, ngưỡng và giới hạn hồi cứu. `channel_results.csv` chứa metric theo kênh và seed. `summary.csv` tổng hợp theo seed và nhóm, với `n_train` là kích thước tập huấn luyện chung, `median_delta` và `sd_delta` tính cho ML trừ H-maj theo kênh. `statistical_tests.csv` có p Holm cho H-maj trong từng seed. Không cộng dồn số quan sát giữa các seed.
