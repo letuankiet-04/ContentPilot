@@ -35,32 +35,47 @@ Nhóm so LightGBM với ba luật (H-maj, H-last, H-0) trên cùng tập video, 
 
 ## §3 Related Work
 
-*Người phụ trách: Nguyễn Phan Huy Bách (RW). Từ 28/12 Lê Tuấn Kiệt viết thay theo quy tắc 48 giờ (notes.md); Bách duyệt lại khi quay lại.*
+*Người phụ trách: Nguyễn Phan Huy Bách (RW).*
 
-Nhóm chia 34 bài trong `evidence-table-merged.md` thành 4 hướng. Không hướng nào đánh giá trên kênh chưa có trong tập huấn luyện.
+### 3.1. Dự đoán mức độ phổ biến của video YouTube
 
-**(a) Dự báo từ lượt xem sớm sau khi đăng.** LARM (Ma et al. 2017), Trzciński & Rokita 2017, F7NML 2020, RNN-MAS (Mishra et al. 2018) và HIP (Rizoiu et al. 2017; Rizoiu & Xie 2017) dự báo lượt xem tương lai từ chuỗi lượt xem của chính video trong vài giờ hoặc vài ngày đầu. Hướng này có so với luật đơn giản: luật log-tuyến tính Szabo–Huberman (Trzciński 2017, F7NML 2020) hoặc baseline heuristic giữ nguyên phân vị (Rizoiu & Xie 2017). Nhưng cả mô hình lẫn luật đều cần dữ liệu sau khi đăng, nên không dùng được lúc creator đang chuẩn bị đăng video.
+[Shaikh et al. (2022)](https://doi.org/10.1007/s11192-022-04574-5) phân loại video khoa học theo việc lượt xem có vượt trung vị của tập B hay không (Table 2). ContentPilot hỏi liệu video kế tiếp có vượt mức thường lệ của chính kênh, nên ngưỡng so sánh thay đổi theo kênh và thời điểm.
 
-**(b) Học máy dạng bảng trên metadata và tương tác.** Manikandan et al. 2022 (RFR R² 94,6%), Prachi et al. 2024 (RF R² 0,91), Endait et al. 2025 (XGBoost R² 0,96), Chang & Chien 2025 (accuracy 99,24%) và Sangwan & Bhatnagar 2021, 2025 (R² 0,97–0,986) đạt số rất cao. Các bài này dùng likes, comments hoặc lượt xem trung bình ngày làm đầu vào, và chia ngẫu nhiên theo video. Endait et al. 2025 cho thấy khi chỉ dùng đặc trưng có trước khi đăng, R² còn 0,036. Đối chứng thường chỉ là mô hình khác (Linear Regression, Decision Tree), không phải luật theo lịch sử kênh.
+### 3.2. Dự đoán trước đăng và dự báo từ quan sát sớm
 
-**(c) Nội dung, thumbnail và văn bản.** ViViD (Sarkar et al. 2023, accuracy 56,71%), Jang et al. 2024 (thumbnail, 137 kênh thương hiệu), Kesharwani et al. 2025 (BERT + metadata), FUSEPOP (Şencan et al. 2026, YouTube Shorts Hàn Quốc) và Huang et al. 2025 (72 YouTuber Đài Loan, accuracy 65,77%) dùng đặc trưng có trước khi đăng. Kết quả thấp hơn hẳn hướng (b), và không bài nào so với luật lịch sử kênh hay tách kênh khi đánh giá.
+[Le et al. (2025)](https://doi.org/10.1016/j.entcom.2025.100934) xây dựng EnTube từ 23.738 video của 72 kênh YouTube Việt Nam. Mô hình kết hợp tiêu đề, âm thanh, ảnh thu nhỏ, nội dung video và thẻ để dự đoán ba mức tương tác trước khi đăng. Khi mới chọn chủ đề, độ dài và ngày đăng, người sáng tạo có thể chưa có bản dựng để phân tích.
 
-**(d) Nhiều kênh, có đặc trưng kênh.** Hoiles et al. 2017 dùng khoảng 6 triệu video từ 25 nghìn kênh (R² 0,80). Sargsyan et al. 2025 so mô hình với half-life trung bình của kênh trên 71 kênh tin tức, nhưng biến đích là độ trễ đạt nửa lượt xem, không phải video có vượt mức thường lệ hay không. Tyulemissova et al. 2026 dùng YouNiverse và so LightGBM với baseline chỉ dùng subscriber, nhưng dự đoán ở cấp kênh và chia ngẫu nhiên.
+[Hoiles et al. (2017)](https://doi.org/10.1109/TKDE.2017.2682858) so sánh cấu hình dùng lượt xem ngày đầu với cấu hình bỏ biến này để ước lượng trước đăng (Fig. 3). [Mishra et al. (2018)](https://doi.org/10.1609/icwsm.v12i1.15030) quan sát 90 ngày đầu của chính video rồi dự báo lượt xem ngày 91–120 với giả định biết hoạt động quảng bá trong kỳ dự báo (§5.2).
 
-**Nhận xét chung.** Hướng (a) có đối chứng đơn giản nhưng cần dữ liệu sau khi đăng. Hướng (b) có số cao nhờ dữ liệu sau khi đăng và chia ngẫu nhiên. Hướng (c) dùng được trước khi đăng nhưng không có đối chứng theo kênh. Hướng (d) gần nhất nhưng chưa ai hỏi mô hình có dùng được cho kênh mới hay không. Đề tài nằm ở giao của (c) và (d): chỉ dùng thông tin trước khi đăng, so với luật lịch sử kênh, đánh giá riêng kênh chưa thấy.
+### 3.3. Lịch sử kênh và khả năng tổng quát hóa
 
-**Bảng khác biệt với công trình gần nhất**
+[Huang et al. (2025)](https://doi.org/10.18178/joebm.2025.13.4.896) gần RQ về nhiệm vụ dự đoán trước đăng. Họ dùng lượt xem trung bình của ba video trước làm đầu vào và chia lượt xem đích thành ba lớp có tần suất tương đương. Với tập huấn luyện tháng 1–11 và tập kiểm tra tháng 12, Table 2 báo độ chính xác 65,77%. Phép so sánh ở Table 3 ghi 65,48% khi dùng đủ đặc trưng và 57,14% khi bỏ đặc trưng video đích.
 
-| Yếu tố | Tyulemissova et al. 2026 | Nhóm | Khác ở đâu |
-|---|---|---|---|
-| Dữ liệu | YouNiverse, 131.105 kênh > 10k subscriber | YouNiverse, kênh 10k–100k tại tuần đăng | Giới hạn cỡ kênh; subscriber lấy theo tuần, không theo lúc crawl |
-| Đơn vị dự đoán | Kênh (peak weekly view growth; viral top 10%) | Video kế tiếp của kênh | Cấp video |
-| Nhãn | Toàn cục theo category | Vượt median k video trước của chính kênh | Ngưỡng tương đối theo kênh |
-| Đặc trưng | Thống kê chuỗi theo tuần (gồm time-to-peak, decay) | Chỉ thông tin có trước khi đăng + lịch sử kênh | Tránh rò rỉ |
-| Đối chứng | Baseline tuyến tính chỉ subscriber | Luật heuristic theo lịch sử kênh | Đối chứng gần thực tế creator |
-| Đánh giá | Ngẫu nhiên 80/20 + 5-fold; temporal split theo thời điểm peak | Theo thời gian (kênh đã thấy) và theo kênh — GroupKFold (kênh chưa thấy) | Có kênh chưa thấy |
+[Wu et al. (2018)](https://doi.org/10.1609/icwsm.v12i1.15031) so sánh mô hình chung với mô hình riêng từng kênh, dùng dữ liệu của 30 ngày đầu của video. Mức tương tác tương đối được hiệu chỉnh theo độ dài video. Trung vị tương tác lịch sử là một đặc trưng (Table 3), còn trong §4 trung vị lượt xem gần đây xác định nhãn. Khi chia theo ngày đăng, 66% kênh kiểm tra đã có trong tập huấn luyện (§4.1). Để đánh giá riêng trên kênh mới, [Muttakee (2026)](https://doi.org/10.65136/ejbm.v11i4.296) lần lượt giữ lại từng kênh khi phân loại tương tác của video dạy tiếng Anh (Table 7).
 
-*Còn làm trước khi chốt §3: tìm thêm theo tên chuẩn của hiện tượng (cold-start, data leakage, group/entity split) để kiểm tra lĩnh vực khác đã xử lý vấn đề tách theo thực thể chưa. Người làm: Kiệt (thay Bách).*
+### 3.4. Đánh giá theo thời gian và rủi ro rò rỉ dữ liệu
+
+[Tyulemissova et al. (2026)](https://doi.org/10.3390/make8090272) cũng dùng YouNiverse nhưng hồi quy log₁₀ của mức tăng lượt xem tuần lớn nhất **ở cấp kênh**. Trên tập kiểm tra chia ngẫu nhiên 80/20, LightGBM đạt R² = 0,776 và đối chứng tuyến tính chỉ dùng log₁₀ số người đăng ký đạt 0,548 (Table 9). Khi huấn luyện trên các kênh đạt đỉnh trước năm 2018 và kiểm tra từ năm 2018, R² của Random Forest, LightGBM và đối chứng lần lượt là 0,703, 0,683 và 0,482 (Table 13). Đây là đánh giá hồi cứu vì đặc trưng gồm cả mức suy giảm sau đỉnh và số người đăng ký đo tháng 10/2019 (Table 3, §3.6).
+
+Theo [Kapoor & Narayanan (2023)](https://doi.org/10.1016/j.patter.2023.100804), dùng đầu vào chưa thể biết lúc dự đoán hoặc đánh giá sai trật tự thời gian có thể làm kết quả quá lạc quan. Lượt xem video cũ đo tại ảnh chụp tháng 11/2019 có thể gồm cả lượt phát sinh sau thời điểm dự đoán video đích. Kết quả của video đích được quan sát sau đăng, nhưng từng đầu vào phải được đo và sẵn có trước quyết định. Chỉ sắp xếp theo ngày đăng, dùng `shift(1)` hoặc tách kênh bằng `GroupKFold` đều chưa đủ để bảo đảm điều này.
+
+### 3.5. So sánh các nghiên cứu gần RQ
+
+| Nghiên cứu | Đơn vị và đích | Mốc dự đoán | Lịch sử kênh | Cách đánh giá và điểm khác RQ |
+|---|---|---|---|---|
+| Huang (2025) | Video, lớp lượt xem | Trước đăng | Ba video trước | Theo tháng, ngưỡng theo phân bố mẫu |
+| EnTube (2025) | Video, lớp tương tác | Trước đăng | Chưa rõ | Chưa xác minh cách chia trong bài |
+| Wu (2018) | Video, tỷ lệ xem | Khi chưa có phản hồi | Thống kê kênh | Theo ngày đăng, lẫn kênh cũ và mới |
+| Tyulemissova (2026) | Kênh, đỉnh tăng trưởng | Hồi cứu | Chuỗi tuần | Ngẫu nhiên và theo đỉnh, mỗi kênh một hàng |
+| Mishra (2018) | Video, lượt xem | Sau 90 ngày | Chưa rõ | Chia trong chuỗi video, giả định biết quảng bá |
+| Muttakee (2026) | Video, tương tác | Tại lúc thu thập | Chưa rõ | Giữ lại từng kênh, dữ liệu cắt ngang |
+| **ContentPilot (đề xuất)** | Video kế tiếp, vượt trung vị | Trước đăng, cần kiểm chứng | Video gần nhất | Theo thời gian trên kênh cũ và tách riêng kênh mới |
+
+### 3.6. Khoảng trống nghiên cứu và hướng mở rộng
+
+Trong [bản thảo của Sargsyan et al. (2025)](https://arxiv.org/abs/2507.21187), §6.1 dùng tập A để phân loại video tin tức đạt một nửa tổng lượt xem 24 giờ sớm hay muộn, với đối chứng là thời gian trung bình của kênh. Tập B dùng để phân tích các kênh Đức và Mỹ. Đích ở đây là thời gian đạt mốc, khác với số lượt xem ở một tuổi video cố định.
+
+Trong phạm vi các bài đã đối chiếu, hướng mở rộng của ContentPilot là kiểm chứng liệu mô hình học chung có dự đoán video kế tiếp vượt trung vị gần đây của kênh tốt hơn các luật lịch sử đủ mạnh hay không. Cần so sánh trên cùng video, cùng thông tin sẵn có lúc quyết định và báo cáo riêng cho kênh đã thấy và chưa thấy. Khả năng tái dựng lịch sử hợp lệ và đo lượt xem ở cùng tuổi video vẫn cần xác minh.
 
 ## §4 Research Questions
 
