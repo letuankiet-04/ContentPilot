@@ -112,3 +112,5 @@ Người chạy: Lê Tuấn Kiệt (PL), dùng Claude soạn nháp team-synthesi
 Người chạy: Lê Tuấn Kiệt (PL), 28/12/2026, dùng Claude soạn nháp proposal §2 (câu lợi ích) và §3 (tổng hợp 4 hướng từ evidence-table-merged.md) thay Bách. Kiệt đối chiếu số liệu với evidence table trước khi gửi GVHD.
 
 Người chạy: Lê Tuấn Kiệt (PL), 29/12/2026, dùng Claude soạn nháp proposal §1 (tóm tắt), bổ sung §4 (đối chứng chính, kết quả mini-pilot, giới hạn hồi cứu), §8 (timeline, phân công) và team-synthesis/ai-commitment.md. Số liệu mini-pilot lấy từ team-synthesis/mini-pilot.md của Đơn. Kiệt đọc và duyệt trước khi nộp.
+
+Người chạy: Lê Tuấn Kiệt (PL), 29/12/2026, dùng Claude dịch team-synthesis/proposal.md v0.6 sang tiếng Anh (team-synthesis/proposal_en.md) và xuất PDF/DOCX gửi GVHD. Nội dung giữ nguyên bản tiếng Việt; bỏ các dòng người phụ trách nội bộ và ghi chú việc còn làm ở §3. Kiệt đọc lại trước khi gửi.
