@@ -177,35 +177,33 @@ Mọi mô hình ML và luật heuristic được chấm trên **cùng tập vide
 
 ## §6 Evaluation Plan
 
-*Người phụ trách: Vũ Tiến Đơn (MS)*
+*Vũ Tiến Đơn (MS) · G3, dự thảo 31/12 theo [scope-traceability](scope-traceability.md) dòng 6–12, chờ thống nhất với §4–5 và GVHD trước khi chạy.*
 
-### 6.1. Đơn vị so sánh và tập kiểm tra
+### 6.1. Đại lượng chính và chọn đối chứng
 
-Mỗi video có một dự đoán ngoài mẫu cho từng phương pháp trong từng chế độ. Với kênh đã thấy, chỉ kiểm tra trên phần thời gian sau tập huấn luyện của chính kênh. Với kênh chưa thấy, ghép các dự đoán ngoài fold từ GroupKFold theo kênh. Không dùng video của kênh kiểm tra để khớp mô hình, tiền xử lý hay chọn siêu tham số. Lịch sử kênh mới chỉ dùng làm đầu vào khi thật sự quan sát được tại thời điểm dự đoán.
+Dùng **ROC-AUC macro theo kênh**. Trong từng chế độ, tính AUC từ điểm số trước ngưỡng trên cùng video, hòa hạng tính 0,5. Lấy trung vị AUC qua 5 seed trên từng kênh cho mỗi phương pháp, rồi trung bình đều các kênh có cả hai lớp. Báo tổng số kênh, số hợp lệ, số video và số dương. Kênh một lớp có AUC không xác định. Không gộp seed thành quan sát mới.
 
-Giữ cùng tập video cho LightGBM, H-maj, H-last và H-0. H-0 cố định ở 0 như trong mini-pilot, đo hiệu quả của việc luôn dự đoán không vượt median mà không cần ước lượng tỷ lệ lớp. Phân tích chính dùng k = 10. Cần đủ k nhãn quá khứ để tính H-maj, mỗi nhãn lại cần k video trước đó. Nếu lịch sử đầy đủ, video sớm nhất đủ điều kiện là video thứ 21. Loại các hàng chưa đủ lịch sử trước khi tính điểm và báo số video, số kênh bị loại. Kiểm tra thời điểm khả dụng của từng đặc trưng và nhãn quá khứ. Lượt xem tại ngày crawl có thể chứa thông tin sau ngày đăng video đích. Khi thiếu mốc quan sát lịch sử, ghi rõ đây là đánh giá hồi cứu và không suy ra hiệu quả triển khai trước đăng.
+Đề xuất chọn một P trong P1/P2 và một R trong R1/R2 trên validation độc lập bằng trung bình đều hai macro-AUC seen và unseen. Hòa chọn P1 hoặc R1. Khóa cùng một cặp cho cả hai chế độ và mọi biến thể trước khi mở final test. Validation unseen phải dùng kênh riêng với test unseen. Khi cross-validation lồng nhau, cần khóa cách chọn trong từng vòng ngoài trước khi áp dụng. R1/R2 phải cho điểm từng đích, định nghĩa chiều điểm, quy tắc hòa và fallback. Không coi phương án chưa đăng là quan sát có nhãn. Nhánh A chỉ đánh giá hồi cứu. Nhánh B chỉ dùng đối chứng khả dụng đúng thời điểm. Nhánh C phụ thuộc dữ liệu.
 
-### 6.2. Metric và đối chứng
+### 6.2. So sánh ghép cặp và tiêu chí dùng scorer
 
-Accuracy của mỗi kênh bằng số dự đoán đúng chia số video kiểm tra của kênh đó. Mỗi kênh đóng góp một cặp điểm, bất kể số video. Báo số kênh, số video, trung bình và trung vị accuracy theo kênh của từng phương pháp. Báo F1 lớp 1 theo kênh (N/A nếu 2TP + FP + FN = 0). AUC của ML dùng điểm liên tục trên kênh có cả hai lớp. Báo số kênh tính được mỗi metric phụ, không thay N/A bằng 0.
+Với từng kênh i, dᵢ = AUC(P) − AUC(R). Báo Δ = trung bình dᵢ, trung vị dᵢ và số hòa. Bootstrap 10.000 lần lấy có hoàn lại các kênh trong từng chế độ, giữ nguyên cặp P/R và mọi seed. CI 95% là phân vị 2,5% và 97,5% của Δ. Đây là CI có điều kiện trên các mô hình đã fit. Kiểm tra độ nhạy bằng sai số chuẩn cụm theo fold và phân tích theo giai đoạn. Khi ít fold hoặc tập huấn luyện chồng lấn, chưa thể giả định cụm độc lập. Nếu kết luận thiếu ổn định, báo chưa đủ bằng chứng.
 
-H-maj là đối chứng chính vì dùng cùng độ dài lịch sử với nhãn. Với thực nghiệm chính, lấy trung vị accuracy qua 5 seed trên cùng video của từng kênh trước khi tính chênh lệch. Mỗi chế độ chỉ kiểm định một lần. H-last, H-0 và các mô hình phụ dùng để mô tả, không chọn đối chứng theo p-value. Nếu nhóm muốn kiểm định khẳng định cả ba luật, phải sửa §3 và script trước khi phân tích, áp dụng Holm cho sáu phép so sánh.
+Theo v2, từng chế độ phải đồng thời đạt **Δ ≥ 0,03 và cận dưới CI 95% > 0**. Không diễn giải thành chứng minh Δ thật vượt 0,03. Chỉ đề nghị dùng scorer nếu cả hai chế độ đạt và đa số biến thể đã khóa cũng đạt trên cả hai. Nếu thiếu bằng chứng, giữ rule-based hoặc từ chối gợi ý. Chốt danh sách biến thể và mẫu số trước test theo dòng 11 của bảng scope. Không đổi đối chứng theo kết quả test. Ngưỡng accuracy 0,05 thuộc thiết kế cũ.
 
-### 6.3. Kiểm định và ý nghĩa thực tiễn
+### 6.3. Phân tích phụ
 
-Trong mỗi chế độ, đặt dᵢ = accuracy ML − accuracy H-maj trên cùng kênh i. Kiểm tra tính độc lập giữa các kênh và độ đối xứng của chênh lệch. Dưới giả định đối xứng, H0 là phân phối chênh lệch có tâm 0, H1 là tâm khác 0. Dùng Wilcoxon signed-rank hai phía. Nếu chênh lệch bất đối xứng rõ, báo giới hạn diễn giải và đối chiếu bằng kiểm định dấu. Các kênh dùng chung mô hình theo fold nên kết quả suy luận có điều kiện trên cách chia và huấn luyện.
+Báo accuracy, balanced accuracy, F1 lớp 1, AUPRC, precision trong top 20%, Brier và calibration khi có xác suất hợp lệ. Ghi mẫu số cho từng metric, để trống nếu không xác định. H-maj, H-last, H-0 và tỷ lệ lịch sử có smoothing là đối chứng bổ sung. H-0 không xếp hạng ứng viên. Kiểm định phụ trên dᵢ dùng Wilcoxon hai phía khi giả định đối xứng hợp lý, đối chiếu sign test và báo effect size, số hòa. Hiệu chỉnh Holm cho hai chế độ của cặp đã khóa. Không dùng p-value phụ để chọn scorer.
 
-Báo trung vị d trên toàn bộ kênh, số cặp khác 0, W, p gốc, p hiệu chỉnh Holm và r rank-biserial ghép cặp = (T⁺ − T⁻)/(T⁺ + T⁻). Bỏ d = 0 khi xếp hạng, dùng hạng trung bình khi hòa. Khi tất cả bằng 0, ghi W = 0, p = 1 theo quy ước và r không xác định. Dùng hoán đổi dấu đầy đủ đến 16 cặp khác 0, sau đó xấp xỉ chuẩn có điều chỉnh hạng hòa. Báo rõ xấp xỉ khi mẫu nhỏ.
+### 6.4. Power và tính khả thi
 
-Bác bỏ H0 khi p Holm < 0,05. Chỉ kết luận ML cải thiện có ý nghĩa thực tiễn trong chế độ tương ứng khi hiệu ứng cùng chiều dương và trung vị d đạt ngưỡng δ > 0 đã chốt trước. Nếu không bác bỏ H0, báo chưa đủ bằng chứng về khác biệt. Kết luận tương đương cần biên và phép kiểm định riêng.
+[Mô phỏng tổng hợp](../scripts/auc_power.py) xét N = 100, 200, 400, 800 kênh có AUC hợp lệ mỗi chế độ. Trong [54 kịch bản](../results/auc_power_synthetic.csv), 36 kịch bản cơ sở giả định 10 fold cân bằng, SD/ICC lần lượt 0,15/0, 0,15/0,05 và 0,20/0,10. Sinh dᵢ chuẩn với hiệu ứng fold chung, chặn trong [−1, 1], tương quan hai chế độ 0,5, dịch chuyển 0, 0,03 hoặc 0,05. Mỗi kịch bản dùng 2.000 lần mô phỏng và 499 lượt bootstrap mỗi lần để lập kế hoạch. Không ước lượng các tham số này từ mini-pilot.
 
-### 6.4. Cỡ mẫu và độ nhạy
+Với N = 200, SD = 0,15, ICC = 0,05 và dịch chuyển 0,03, xác suất cận dưới dương ở cả hai chế độ là 60,70%. Khi yêu cầu thêm Δ quan sát ≥ 0,03 ở cả hai, còn 34,15%. Khi dịch chuyển 0, xác suất cận dưới dương ở một chế độ là 8,45%, cao hơn mức danh nghĩa 2,5%. Ở N = 400, dịch chuyển 0,03, xác suất hai cận dưới dương đạt 81,60% theo bootstrap kênh nhưng chỉ 38,70% theo kiểm tra cụm. Không chốt N từ CI có dấu hiệu quá hẹp. Đây là xác suất theo kịch bản cho một cặp cố định, chưa tính điều kiện đa số biến thể.
 
-Kiểm tra dữ liệu ngày 28/12 cho 110.999 kênh có ít nhất một video thỏa điều kiện tuần và 73.041 kênh có từ 21 dòng như vậy ([cách đếm](../data/raw/README.md)). Hai số này là giới hạn sơ bộ theo quy ước lọc trong kỳ, chưa phải số cặp kiểm định. [Mini-pilot hồi cứu](mini-pilot.md) dùng 381 video huấn luyện, 236 video kiểm tra trên 5 kênh đã thấy và 151 trên 5 kênh chưa thấy. Với 5 seed trên cùng mẫu, trung vị qua seed của trung vị chênh lệch accuracy từng kênh (LightGBM trừ H-maj) lần lượt là 0 và −5 điểm phần trăm. Độ lệch chuẩn mẫu của chênh lệch có trung vị 11,68 và 3,27 điểm phần trăm, số cặp hòa có trung vị 1 và 0. Mẫu nhỏ và lượt xem tại ngày crawl chỉ cho phép đánh giá khả thi hồi cứu. Mục tiêu **N = 200 kênh đánh giá hợp lệ mỗi chế độ**, gồm cả cặp hòa. Không nhân N với số seed. Chốt danh sách bằng seed cố định trước khi xem điểm, báo số kênh đủ điều kiện từng chế độ. Nếu thiếu, dùng toàn bộ kênh hợp lệ và ghi rõ phân tích thăm dò.
+Thêm 18 kịch bản thay số cụm giả định ở N = 400 và 800. Với N = 400, SD = 0,15, ICC = 0,05 và dịch chuyển 0,03, tỷ lệ hai cận dưới theo cụm cùng dương là 12,65%, 38,70%, 64,75% và 84,00% ở 5, 10, 20 và 40 cụm độc lập. Đây là kiểm tra độ nhạy. Tăng số fold trên dữ liệu có tập train chồng lấn không tạo ra số cụm độc lập tương ứng.
 
-[Mô phỏng power](../scripts/power_analysis.py) gồm 10.000 lần mỗi kịch bản, Wilcoxon hai phía và Holm cho hai chế độ. Giả định chênh lệch giữa các kênh độc lập, phân phối chuẩn trước làm tròn theo bước 0,05 và giới hạn trong [−1, 1]. Một chế độ dịch +0,05, chế độ còn lại dịch 0. Với SD giả định 0,20 (cao hơn cả hai SD pilot), tỷ lệ bác bỏ giả thuyết không ở chế độ có dịch chuyển lần lượt là 46,70%, 66,66%, 79,62% và 88,76% cho N = 80, 120, 160 và 200. Chọn 200 để vượt mục tiêu 80% trên lưới này. Sai số chuẩn Monte Carlo tại N = 200 khoảng 0,32 điểm phần trăm. Nếu SD tăng lên 0,25, power giảm còn 70,22%. Power này đo khả năng phát hiện khác biệt thống kê, không bảo đảm trung vị quan sát đạt δ. Phụ thuộc do dùng chung mô hình giữa các kênh có thể làm thay đổi power.
-
-Báo độ nhạy với k = 5, 10, 20 trên tập video chung đủ lịch sử và với hai ngưỡng δ − ε, δ + ε, trong đó ε = min(0,05, δ/2, (1 − δ)/2) với 0 < δ < 1. Nêu rõ nếu kết luận đảo chiều. Xác định trước nhóm con theo category_cc của kênh (thiếu giá trị xếp nhóm riêng), báo số kênh và trung vị chênh lệch theo từng nhóm. Mọi phân tích ngoài kế hoạch đều ghi nhãn thăm dò. Không dùng kết quả phụ để thay kết luận chính.
+Trước khi khóa N cần số đích tối thiểu từng kỳ, số kênh đủ hai lớp, cấu trúc fold và cutoff thực từ G1/G3. Tính lại độ nhạy theo các giả định đó và kiểm tra sai số dưới giả thuyết không. Không chuyển power của accuracy sang AUC. Giữ pilot tách biệt với final test.
 
 ## §7 Threats to Validity
 
