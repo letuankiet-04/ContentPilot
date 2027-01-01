@@ -114,3 +114,7 @@ Người chạy: Lê Tuấn Kiệt (PL), 28/12/2026, dùng Claude soạn nháp p
 Người chạy: Lê Tuấn Kiệt (PL), 29/12/2026, dùng Claude soạn nháp proposal §1 (tóm tắt), bổ sung §4 (đối chứng chính, kết quả mini-pilot, giới hạn hồi cứu), §8 (timeline, phân công) và team-synthesis/ai-commitment.md. Số liệu mini-pilot lấy từ team-synthesis/mini-pilot.md của Đơn. Kiệt đọc và duyệt trước khi nộp.
 
 Người chạy: Lê Tuấn Kiệt (PL), 29/12/2026, dùng Claude dịch team-synthesis/proposal.md v0.6 sang tiếng Anh (team-synthesis/proposal_en.md) và xuất PDF/DOCX gửi GVHD. Nội dung giữ nguyên bản tiếng Việt; bỏ các dòng người phụ trách nội bộ và ghi chú việc còn làm ở §3. Kiệt đọc lại trước khi gửi.
+
+Người chạy: Lê Tuấn Kiệt (PL), 01/01/2027, dùng Claude soạn nháp team-synthesis/feature-dictionary.md (G1) thay Phước, dựa trên data/raw/README.md, bản đăng ký v2 và review GVHD 30/12. Các ô [kiểm] chưa xác minh trên dữ liệu thật.
+
+Người chạy: Lê Tuấn Kiệt (PL), 01/01/2027, dùng Consensus + Claude (WebSearch, WebFetch) tìm phản chứng bổ sung cho G4 (7 truy vấn, xem team-synthesis/counter-search.md), kiểm DOI qua Crossref. 9 ứng viên; 4 bài đọc toàn văn qua công cụ tóm tắt (cần đối chiếu số liệu với PDF). Chưa sàng theo ie_criteria; Bách sàng và đưa vào PRISMA.
