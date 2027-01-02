@@ -29,7 +29,7 @@ def verify(path):
     return sha.hexdigest()
 
 
-def prepare(db, helper):
+def prepare(db, helper, include_views=False):
     db.execute("""CREATE TABLE channels AS SELECT channel, row_number() over ()::INTEGER AS cid
         FROM read_csv(?, delim='\t', header=true, all_varchar=true)""",
                [str(RAW / "df_channels_en.tsv.gz")])
@@ -45,6 +45,8 @@ def prepare(db, helper):
         raise ValueError("Duplicate channel/week")
     db.execute("""CREATE TABLE videos(cid INTEGER NOT NULL, vid VARCHAR, day_id DATE NOT NULL,
                 good BOOLEAN, crawl DATE NOT NULL, title_ok BOOLEAN, tags_ok BOOLEAN)""")
+    if include_views:
+        db.execute("ALTER TABLE videos ADD COLUMN view_count DOUBLE")
     if helper:
         stream = pa.memory_map(str(RAW / "yt_metadata_helper.feather"), "r")
         reader = pa.ipc.open_file(stream)
@@ -58,6 +60,8 @@ def prepare(db, helper):
             view_count:'DOUBLE', crawl_date:'TIMESTAMP', title:'VARCHAR', tags:'VARCHAR'})"""
         extra = """crawl_date::DATE, coalesce(length(trim(title))>0,false),
                    coalesce(length(trim(tags, ', '))>0,false)"""
+    if include_views:
+        extra += ", view_count"
     db.execute(f"""INSERT INTO videos SELECT cid, nullif(trim(display_id),''),
         upload_date::DATE, coalesce(isfinite(view_count) AND view_count>=0,false), {extra}
         FROM {source} LEFT JOIN channels ON channel_id=channel""", [] if helper else [str(M)])

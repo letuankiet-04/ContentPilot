@@ -201,7 +201,15 @@ Với N = 200, SD = 0,15, ICC = 0,05 và dịch chuyển 0,03, xác suất cận
 
 Thêm 18 kịch bản thay số cụm giả định ở N = 400 và 800. Với N = 400, SD = 0,15, ICC = 0,05 và dịch chuyển 0,03, tỷ lệ hai cận dưới theo cụm cùng dương là 12,65%, 38,70%, 64,75% và 84,00% ở 5, 10, 20 và 40 cụm độc lập. Đây là kiểm tra độ nhạy. Tăng số fold trên dữ liệu có tập train chồng lấn không tạo ra số cụm độc lập tương ứng.
 
-Trước khi khóa N cần số đích tối thiểu từng kỳ, số kênh đủ hai lớp, cấu trúc fold và cutoff thực từ G1/G3. Tính lại độ nhạy theo các giả định đó và kiểm tra sai số dưới giả thuyết không. Không chuyển power của accuracy sang AUC. Giữ pilot tách biệt với final test.
+### 6.5. Kiểm tra khả thi ngày 02/01/2027 · chờ xác nhận split
+
+[Đếm từ metadata thật](../results/auc_feasibility.csv) trên 43.605 kênh có đích đủ title và tags theo G1, k = 20. Tạm yêu cầu ít nhất 20/5/10 đích theo ba kỳ. Với validation từ 01/10/2018 và test từ 01/01/2019, 6.265 kênh đủ số đích. Trong kỳ test có 11 kênh chỉ lớp 0, 6 chỉ lớp 1 và **6.248 kênh đủ hai lớp** (176.627 đích). Khi tăng tối thiểu test lên 20, còn 3.585 kênh đủ hai lớp. Với 70/10/20 từng kênh, mức 20/5/10 cho 16.157 kênh đủ hai lớp nhưng không bảo đảm cutoff lịch chung. Ưu tiên cutoff chung để kiểm soát thời gian. Các mốc là kịch bản khả thi, chưa khóa.
+
+Các số trên là trần ứng viên cho tập đích chung trước tách kênh validation, loại pilot và kiểm tra dữ liệu đặc trưng. Không chọn ID theo nhãn test. Báo số kênh một lớp và mọi trường hợp thiếu điểm. Ở unseen, loại lịch sử của kênh test khỏi fit và tuning. N đếm kênh có AUC xác định mỗi chế độ, không cộng hai chế độ hoặc nhân 5 seed.
+
+**Đề xuất lập kế hoạch N = 1.200 kênh đánh giá hợp lệ mỗi chế độ**, dùng cùng kênh khi thiết kế cho phép. [Tính độ nhạy](../results/auc_n_planning.csv) theo t không trung tâm trên trung bình cụm chuẩn, cân bằng, độc lập. Với Δ thật 0,03, SD 0,15 và ICC 0,05 giả định, cần tối thiểu 1.040 / 510 / 440 kênh cho 20 / 30 / 40 cụm để mỗi chế độ đạt xác suất ≥ 90% có cận dưới CI t 95% dương. Mốc 1.200 chia đều cho cả ba cấu hình và có dự phòng so với ngưỡng cao nhất. Cận dưới xác suất cả hai chế độ cùng dương ở 20 cụm là 82,14% theo bất đẳng thức hợp. Đây không phải xác suất đạt toàn bộ điều kiện adoption.
+
+Nếu SD = 0,20 và ICC = 0,10, ngay cả 6.240 kênh chia đều cho 40 cụm cũng không đạt mục tiêu 90% mỗi chế độ. Số fold không tự xác lập số cụm độc lập. Chỉ khóa N sau khi đối chiếu split, mức phụ thuộc, kích thước cụm và số kênh khả dụng thật. Chạy lại kiểm tra độ nhạy nếu thiết kế thay đổi. [Cách tái lập](../scripts/README.md).
 
 ## §7 Threats to Validity
 
