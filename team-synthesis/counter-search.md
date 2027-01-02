@@ -1,14 +1,14 @@
 # Tìm phản chứng bổ sung (G4 / P0.6)
 
-**Người chạy:** Lê Tuấn Kiệt (PL), 01/01/2027, làm bổ sung cho phần G4 của Nguyễn Phan Huy Bách (RW) theo yêu cầu của GVHD ngày 30/12/2026. Bách đối chiếu và đưa vào PRISMA nhóm (nhánh "nguồn khác").
-**Công cụ:** Consensus (connector, gói Free), WebSearch và WebFetch qua Claude; DOI kiểm qua Crossref.
-**Trạng thái:** nháp. Chưa sàng hai vòng theo `ie_criteria.md`; bảng dưới chỉ là ứng viên phản chứng.
+**Bàn giao ngày 01/01/2027.** Lê Tuấn Kiệt (PL) tìm bổ sung sau góp ý GVHD 30/12/2026 bằng Consensus, WebSearch và WebFetch qua Claude, kiểm DOI qua Crossref. Nguyễn Phan Huy Bách phụ trách G4. Lượt đối chiếu sau bàn giao do Codex hỗ trợ, chờ người kiểm.
 
-## 1. Kết luận chính
+**Tra cứu.** [Sổ sàng và lý do loại](../NguyenPhanHuyBach/SLR/counter-screening.csv) · [Ma trận theo từng bài](../NguyenPhanHuyBach/SLR/counter-evidence.md) · [Truy vấn, lỗi và danh mục theo hạng](../NguyenPhanHuyBach/SLR/search-log.md#g4-log) · [Nhánh nguồn khác](prisma-team.md#g4-flow).
 
-Nhận định "0/34 bài đánh giá trên kênh chưa thấy" chỉ đúng trong 34 bài INCLUDE; ngoài tập đó đã có ít nhất ba bài 2026 đánh giá trên creator hoặc kênh chưa thấy. Chưa thấy bài nào kết hợp đủ bốn điểm của đề tài: kênh YouTube cỡ vừa, nhãn tương đối theo chính kênh, đối chứng là luật lịch sử kênh, và so sánh kênh đã thấy với kênh held-out theo thời gian. Vì vậy proposal không được viết "chưa ai làm"; chỉ được nói khoảng trống nằm ở sự kết hợp này.
+## 1. Kết luận trong phạm vi đã kiểm
 
-Hosain et al. 2026 là đối chiếu gần nhất về phương pháp: tách theo thời gian, có CV nhóm theo creator, có baseline heuristic. Bài này còn có snapshot tương tác theo ngày và lượt xem ngày 30, nên đáng kiểm tra làm dữ liệu cho nhánh C (tuổi video cố định), dù là TikTok chứ không phải YouTube.
+Chưa xác minh một nghiên cứu thỏa đồng thời cả bốn điều kiện. Có tiền lệ so theo kênh, so theo thời gian và dùng lịch sử kênh. Con số 0/34 trong tổng hợp cũ chỉ mô tả tập INCLUDE đã gộp và định nghĩa đánh giá của nhóm. Chưa thể suy rộng ra toàn bộ tài liệu.
+
+> **Lưu vết.** §2–§3 ngay dưới là bản bàn giao nguyên trạng của Kiệt. Cột đọc, khớp RQ và ghi chú truy vấn ở đây mô tả thời điểm bàn giao. Dùng §4–§5 và sổ G4 cho kết quả kiểm lại. Thứ tự 9 hàng tương ứng CE-01 đến CE-09, không phải ánh xạ với Q1–Q7.
 
 ## 2. Nhật ký tìm kiếm
 
@@ -40,17 +40,23 @@ Hai truy vấn Consensus khác bị giới hạn tốc độ và chưa chạy l�
 | [Liu, Padmanabhan & Viswanathan 2026](https://arxiv.org/abs/2608.26584) (preprint) | Instagram, 232.088 post, 1.527 creator | Tương tác | — | Hệ số gộp nhiều creator so với hiệu ứng trong creator | Creator held-out | Dùng hệ số gộp cho creator held-out bỏ lỡ 31% mức cải thiện có thể đạt | Cảnh báo về mô hình gộp nhiều kênh | abstract (not read in full) |
 | [Tariq 2026](https://arxiv.org/abs/2609.32925) (preprint) | YouTube vlogger, 56.419 video | Lượt xem | — | — | Trong kênh | 36 đặc trưng nội dung giải thích tối đa 1,1% chênh lệch lượt xem trong cùng kênh; hit đầu tiên nâng lượt xem về sau trung bình 164% | Giải thích vì sao luật lịch sử (H-last) mạnh | abstract (not read in full) |
 
-## 4. Tác động lên proposal
+## 4. Hiệu chỉnh sau khi mở nguồn gốc
 
-1. **§2–§3:** bỏ các câu dạng "không bài nào đánh giá trên kênh chưa thấy". Viết lại thành: trong 34 bài INCLUDE không bài nào làm; ngoài tập đó có Hosain et al. 2026, Wu et al. 2026, Malegaonkar et al. 2026, nhưng khác nền tảng hoặc đích và không dùng luật lịch sử kênh làm đối chứng.
-2. **Đối chứng:** Hosain et al. 2026 dùng heuristic theo follower và đạt ROC-AUC 0,882, tức baseline đơn giản rất mạnh. Điều này củng cố yêu cầu của GVHD về đối chứng đủ mạnh (R1/R2, H-last, baseline tỷ lệ nhãn).
-3. **Nhánh C:** kiểm tính sẵn có và license của dữ liệu Hosain et al. 2026 (snapshot theo ngày, lượt xem ngày 30) và SMTPD. Cả hai không phải kênh YouTube 10k–100k, nên chỉ dùng làm kiểm chứng phụ nếu dùng.
-4. **Diễn giải H-last:** Tariq 2026 cho thấy lượt xem trong cùng kênh phụ thuộc mạnh vào lịch sử hit của kênh, khớp với việc H-last thắng trong mini-pilot.
-5. **Mô hình gộp:** Liu et al. 2026 cảnh báo hệ số gộp có thể sai hướng với creator held-out; thêm vào §7 (Threats).
+- **CE-01 và CE-02.** Cả hai chỉ dùng TikTok. Hosain §8.7 báo CV nhóm creator riêng với 112 bài của creator mới tự nhiên trong test thời gian. TimePop §3.5 và §4.5 tách chia 80/10/10 và LOCO, có nhắc chia ngẫu nhiên. Không có căn cứ ghép hai phép thử thành một.
+- **CE-03 và CE-04.** Socially bảng 10 tách theo tên kênh trong mẫu trending, đích like/view. Ebbing §3 dùng hiệu suất tương đối để giải thích khoảng cách tới lần đăng sau.
+- **CE-05 đến CE-07.** Đã đọc lại bản tác giả Wu và Shulman, bản CVPR của Xu. Wu §4.1 có tách thời gian, đích chuẩn theo độ dài. Shulman thuộc ICWSM 2016. SMTPD (1) dùng điểm biến đổi theo tuổi, EP có đầu vào D1. Còn thiếu xác nhận khả năng dùng dữ liệu D7/D30 đúng mốc đăng và quyền sử dụng.
+- **CE-08 và CE-09.** DIRECT bảng 2 ước lượng phần cải thiện bỏ lỡ của hai quy tắc trên Instagram. Tariq bảng 3 dùng 1.262 video từ 319 kênh chia nhóm theo kênh. Bảng 4 xét sự kiện breakout trong phân tích khác. Không dùng để giải thích kết quả H-last.
+- **Đầu mối §3 proposal.** SEC-01 EnTube còn thiếu toàn văn. SEC-02 Muttakee bảng 7 kiểm LOCO trên YouTube cắt ngang. SEC-03 Kapoor và Narayanan làm căn cứ kiểm rò rỉ. Wu là CE-05, không lập hồ sơ mới.
 
-## 5. Việc còn lại
+## 5. Phạm vi bổ sung đã rà ngày 01/01/2027
 
-- [ ] Bách sàng hai vòng các ứng viên trên theo `ie_criteria.md`, ghi vào PRISMA nhóm (nguồn khác) và evidence table nếu INCLUDE
-- [ ] Chạy lại hai truy vấn bị giới hạn tốc độ; thêm truy vấn "group held-out", "time-aware evaluation", "same-age views" trên Semantic Scholar/OpenAlex
-- [ ] Đọc toàn văn Wu, Rizoiu & Xie 2018; SMTPD 2025; Liu et al. 2026; Tariq 2026
-- [ ] Kiểm dữ liệu Hosain et al. 2026 và SMTPD cho nhánh C
+| Cụm | Semantic Scholar | OpenAlex | Web thay thế và phát hiện |
+|---|---|---|---|
+| Nhóm thực thể | SG3 xem 2 | OG3 xem 1 | WG xem 5. Tìm lại CE-02, CE-03 và SEC-02 qua các nguồn. Chưa thấy LOCO đi kèm so sánh tương lai trên cùng tập |
+| Thời gian | ST3 xem 5 | OT4 xem 5 | WT xem 5, W8 xem 5. NEW-01 phân tích mốc thời gian, NEW-05 dự báo trong video. CS-0001 đã có trong tập chính |
+| Cùng tuổi | SA3 xem 2 | OA4 xem 2 | WA xem 5. CE-07 được tìm lại qua cụm thời gian. CTAK-S2-0012 còn cần phân biệt 7 ngày đầu và 7 ngày tiếp |
+| Chuẩn lịch sử | — | — | W9 xem 5. CE-05 đã có trong PL9. WEB-01 có đích vượt trung bình 5 video trước, là tài liệu phần mềm |
+
+Q8/Q9 chưa lấy được kết quả trực tiếp từ Consensus. Không thay số cũ bằng lượt web. Chưa tìm thấy bản review gốc trong repo để đối chiếu thêm cụm khác. Chỉ báo độ phủ cho hai câu và ba cụm chỉ định. Mức phủ vẫn hữu hạn do số kết quả, trường tìm, quyền tải và phiên bản.
+
+Bước chờ người kiểm gồm xác nhận IC/EC cùng đối chiếu nguồn, xử lý hai trường hợp còn Unsure và thống nhất cách ghi nguồn sau cutoff. Chưa sửa proposal, evidence table, protocol hoặc các CSV chính.
