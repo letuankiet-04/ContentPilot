@@ -73,3 +73,20 @@ Từ gốc repo, cài `python -m pip install -r scripts/requirements.txt`. Cần
 - `python scripts/filter_v2.py --helper` dùng H, Ch, TS, xuất `results/v2_filter_helper.csv` (sơ bộ).
 - `python scripts/filter_v2.py` dùng M, Ch, TS, xác minh byte và MD5 của M, xuất `results/v2_filter_full.csv` có SHA-256. Không giải nén ra đĩa. Chạy lại thay bảng cùng tên.
 - `lag_days=7` là tuần trước, `0` là tuần đăng. Các dòng 5 là phương án song song trên bước 4, gồm `5_both` (đủ tiêu đề và tag), `5_title` (có tiêu đề), `5_either` (ít nhất một trường). Chỉ kiểm văn bản của video đích. Kết quả là số đếm khả thi, chưa phải tập huấn luyện hoặc kiểm tra.
+
+## G3 · Kiểm tra khả thi trước khi khóa split
+
+Chạy từ gốc repo trong môi trường .venv với dependencies của scripts/requirements.txt. Cần file M đã xác minh, Ch, TS và kết quả G1. Hai lệnh chỉ đếm điều kiện dữ liệu và tính cỡ mẫu theo giả định.
+
+```powershell
+python -B scripts/auc_targets.py
+python -B scripts/auc_feasibility.py
+```
+
+Bước đầu dùng lại bộ lọc G1 tuần đã kết thúc, k = 20. Tính nhãn snapshot trước khi lọc video đích theo subscriber, title hoặc tag để không làm thay đổi 20 video lịch sử. Đối chiếu SHA-256, tổng số kênh và video với cả hai dòng 5_title và 5_both. File .venv/v2_targets.parquet chỉ dùng cục bộ. Chạy lại bước đầu khi đổi dữ liệu hoặc bộ lọc. Không công bố ID hay nhãn.
+
+[Phân bố khả thi](../results/auc_feasibility.csv) có hai điều kiện văn bản và ba thiết kế tạm. within dùng các biên floor(0,7n), floor(0,8n) theo thứ tự thời gian từng kênh. calendar bắt đầu validation 01/10/2018, test 01/01/2019. earlier bắt đầu tương ứng 01/07/2018 và 01/10/2018. Các ngày biên thuộc kỳ sau. Ngày dựa trên thời điểm đăng, không đảm bảo lượt xem snapshot đã có trước cutoff. Các mức tối thiểu train/validation/test là 1/1/2 (kiểm tra biên), 20/5/10 và 20/5/20. Đây là tiền kiểm trên lịch sử từng kênh để tìm tập đích chung. Với unseen, lịch sử trước cutoff của kênh test không được dùng để fit hoặc tuning. Validation unseen phải dành kênh khác.
+
+enough đếm kênh đủ số đích. test_zero và test_one đếm kênh test chỉ có lớp 0 hoặc chỉ lớp 1. auc_valid đếm kênh test có hai lớp. test_videos đếm đích test của các kênh này. val_and_test_mixed là thông tin bổ sung về độ phủ cho seen. Không lấy mẫu dựa trên nhãn test. Chọn ID theo điều kiện lịch sử, giữ kênh một lớp trong báo cáo mẫu số và các metric tính được. Phải loại kênh pilot khỏi final test trước khi khóa ID. Các số đếm chưa trừ pilot hay kênh dành riêng cho validation.
+
+[Bảng cỡ mẫu](../results/auc_n_planning.csv) lấy available từ both/calendar/20–5–10. required_n là số kênh có AUC xác định cần cho từng chế độ, theo bội số cụm cân bằng. Khi không đạt mục tiêu, để trống required_n và báo kết quả ở evaluated_n lớn nhất khả thi. Với G cụm độc lập, m = N/G và ICC = ρ, SE = SD × sqrt((ρ + (1−ρ)/m)/G). Giả sử trung bình cụm chuẩn độc lập, dùng t không trung tâm G−1 bậc tự do, tham số Δ/SE. positive_one là xác suất cận dưới CI t 95% vượt 0 khi Δ = 0,03. null_one kiểm tra cùng xác suất khi Δ = 0. joint_lower = max(0, 2 × positive_one − 1) là cận dưới xác suất cả hai chế độ có cận dưới dương dưới cùng giả định biên. Không cần giả định hai chế độ độc lập. Cách tính này bổ sung kiểm tra độ nhạy theo cụm, không đánh giá xác suất đạt toàn bộ điều kiện adoption hay thay thế bootstrap kênh. Không coi các fold có train chồng lấn là cụm độc lập mặc định. Hai cột at_1200_one và at_1200_joint_lower dùng N kế hoạch 1.200 khi khả dụng.

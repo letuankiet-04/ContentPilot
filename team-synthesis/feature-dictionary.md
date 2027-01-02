@@ -1,7 +1,7 @@
 # Feature dictionary và audit thời gian (G1 / P0.1)
 
 **Người phụ trách:** Đặng Hồng Phước (DG). Từ 01/01/2027 Lê Tuấn Kiệt (PL) làm thay phần tài liệu theo quy tắc 48 giờ (`notes.md`); Phước rà soát khi quay lại.
-**Trạng thái:** nháp 01/01/2027. Các ô *[kiểm]* phải xác minh trên dữ liệu thật trước khi khoá protocol (G5).
+**Trạng thái:** nháp cập nhật 02/01/2027. Các ô *[kiểm]* phải xác minh trên dữ liệu thật trước khi khoá protocol (G5).
 **Căn cứ:** Capstone Register v2.1, review GVHD 30/12/2026, `data/raw/README.md`, `team-synthesis/scope-traceability.md`.
 
 ## 1. Mốc thời gian dùng trong audit
@@ -28,7 +28,7 @@ YouNiverse không có chuỗi lượt xem theo ngày cho từng video, nên khô
 
 ## 3. Bảng trường dữ liệu
 
-Nguồn: **Ch** = `df_channels_en.tsv.gz`, **TS** = `df_timeseries_en.tsv.gz`, **H** = `yt_metadata_helper.feather`, **M** = `yt_metadata_en.jsonl.gz` (đang tải, đã kiểm tra mẫu). Thời điểm crawl: khoảng 29/10–23/11/2019.
+Nguồn: **Ch** = `df_channels_en.tsv.gz`, **TS** = `df_timeseries_en.tsv.gz`, **H** = `yt_metadata_helper.feather`, **M** = `yt_metadata_en.jsonl.gz` (đã xác minh MD5 và SHA-256, xem [manifest](../data/raw/README.md)). Thời điểm crawl: khoảng 29/10–23/11/2019.
 
 | Trường / đặc trưng | Đơn vị | Nguồn (cột) | Đo lúc nào | Biết trước khi đăng? | Nhánh | Dùng làm gì / lý do loại |
 |---|---|---|---|---|---|---|
@@ -65,18 +65,22 @@ Nguồn: **Ch** = `df_channels_en.tsv.gz`, **TS** = `df_timeseries_en.tsv.gz`, *
 - Loại: `view_count` thiếu, âm hoặc không hữu hạn; `display_id` trùng hoặc thiếu; cửa sổ có nhiều video cùng ngày đăng (không xác định được thứ tự).
 - Nhãn luôn dựa trên snapshot lúc crawl, nên thuộc nhánh A. Ở nhánh B nhãn vẫn như vậy, chỉ đầu vào bị giới hạn.
 
-## 5. Lọc kênh v2 · sơ bộ từ helper, 01/01/2027
+## 5. Lọc kênh v2 · metadata đầy đủ, 02/01/2027
 
-Chưa dùng để chốt N. [Bảng đếm sơ bộ](../results/v2_filter_helper.csv) dùng mốc crawl quy ước 29/10/2019. Khi có đủ file M, tính lại theo ngày crawl từng video và kiểm tra văn bản.
+[Bảng từ M](../results/v2_filter_full.csv) dùng ngày crawl từng video và điều kiện ngày đăng cộng 6 tháng lịch không muộn hơn ngày crawl. [Bảng helper](../results/v2_filter_helper.csv) dùng mốc chung 29/10/2019, chỉ giữ để đối chiếu. Hai bảng khớp bước 0–2 ở cả hai cách ghép tuần.
 
 | Bước | Điều kiện tích lũy | Kênh tuần trước | Video tuần trước | Kênh cùng tuần | Video cùng tuần |
 |---|---|---:|---:|---:|---:|
 | 0 | Toàn bộ metadata video | 136.470 | 72.924.794 | 136.470 | 72.924.794 |
 | 1 | Subscriber 10k–100k tại tuần xét của đích | 116.340 | 18.345.710 | 116.568 | 18.493.668 |
 | 2 | Kênh có ≥ 100 dòng video trong toàn bộ metadata | 75.953 | 17.612.965 | 76.066 | 17.746.855 |
-| 3 | Đích ≥ 6 tháng và đủ 20 video trước, lượt xem hợp lệ cả cửa sổ | 69.166 | 14.376.183 | 69.516 | 14.521.965 |
-| 4 | Bỏ cửa sổ có ngày đăng mơ hồ hoặc ID thiếu/trùng | 44.595 | 2.371.971 | 44.793 | 2.392.658 |
-| 5 | Có title/tag | chờ M | chờ M | chờ M | chờ M |
+| 3 | Đích ≥ 6 tháng và đủ 20 video trước, lượt xem hợp lệ cả cửa sổ | 69.690 | 14.601.188 | 70.027 | 14.748.117 |
+| 4 | Bỏ cửa sổ có ngày đăng mơ hồ hoặc ID thiếu/trùng | 44.992 | 2.408.348 | 45.182 | 2.429.203 |
+| 5_both | Có cả title và tags | 43.605 | 2.279.843 | 43.784 | 2.299.200 |
+| 5_title | Có title, bất kể tags | 44.992 | 2.408.348 | 45.182 | 2.429.203 |
+| 5_either | Có ít nhất một trong hai trường | 44.992 | 2.408.348 | 45.182 | 2.429.203 |
+
+Ba dòng 5 áp dụng song song trên cùng bước 4, chỉ xét văn bản của video đích. Không cộng ba dòng. Nếu cần đủ hai trường, dùng 5_both. Nếu cho phép gom topic chỉ bằng tiêu đề, dùng 5_title. Cần khóa quy tắc xử lý thiếu văn bản với Khoa trước khi chia tập. Dữ liệu có văn bản lúc crawl không chứng minh nội dung đã có nguyên trạng trước đăng.
 
 Quy ước tạm trong khi chờ cutoff G3: xét toàn kỳ có dữ liệu tuần, không áp mốc bắt đầu 2017 của pilot. Làm tròn timestamp tuần về thứ Hai gần nhất, coi là đầu tuần. Dùng khóa thứ Hai tuần đăng trừ 7 ngày cho tuần đã kết thúc, không nội suy. Cột cùng tuần chỉ để kiểm độ nhạy. Cần Phước xác nhận ý nghĩa timestamp.
 
@@ -92,8 +96,8 @@ Số cũ của Đơn (110.999 và 73.041 kênh) dùng điều kiện v0.6 (cùng
 
 ## 7. Việc còn lại của G1
 
-- [ ] Tải `yt_metadata_en.jsonl.gz` (13,6 GB), ghi byte, MD5 Zenodo, SHA-256 vào `data/raw/README.md`
+- [x] Tải `yt_metadata_en.jsonl.gz` (13,6 GB), ghi byte, MD5 Zenodo, SHA-256 vào `data/raw/README.md`
 - [ ] Xác minh tên cột của file M và các ô *[kiểm]*
-- [ ] Chạy bảng lọc kênh ở mục 5
-- [ ] Kiểm độ nhạy subscriber: tuần đã kết thúc trước ngày đăng so với cùng tuần
+- [x] Chạy bảng lọc kênh ở mục 5
+- [x] Kiểm độ nhạy subscriber: tuần đã kết thúc trước ngày đăng so với cùng tuần
 - [ ] Phước rà soát toàn bộ file khi quay lại

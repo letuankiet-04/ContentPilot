@@ -16,11 +16,11 @@ Không sửa file trong thư mục này. Không commit file dữ liệu lớn l�
 | `df_timeseries_en.tsv.gz` | 571,1 MB | Chuỗi theo tuần (views, subscribers, số video) → lọc kênh 10k–100k **tại tuần đăng** |
 | `yt_metadata_helper.feather` | 2.831,0 MB | Metadata video không có văn bản (channel, upload_date, view_count, duration, …) → nhãn và luật heuristic |
 
-## Metadata văn bản v2 · bắt đầu tải 01/01/2027
+## Metadata văn bản v2 · đã tải và xác minh 01/01/2027
 
-Đơn phụ trách tải [yt_metadata_en.jsonl.gz](https://zenodo.org/records/4650046/files/yt_metadata_en.jsonl.gz?download=1). Zenodo công bố **13.636.127.630 byte**, MD5 `0514b2ee52ffaa2c9c27c539038feb60`. Chưa xác nhận tải đủ hoặc SHA-256 cục bộ. Không dùng file đang tải để gom topic. Script kiểm tra số byte và MD5 trước khi đọc toàn bộ, in SHA-256 và lưu cùng bảng kết quả. Không đưa dữ liệu raw vào Git.
+Đơn phụ trách tải [yt_metadata_en.jsonl.gz](https://zenodo.org/records/4650046/files/yt_metadata_en.jsonl.gz?download=1). Zenodo công bố **13.636.127.630 byte**, MD5 `0514b2ee52ffaa2c9c27c539038feb60`. File cục bộ đã khớp số byte và MD5 lúc 23:28 ngày 01/01/2027. SHA-256 tính tại máy là `c9a354dd67d1591fdccfd0e3831646bd4975bfe84a08a91627e8342a20dee49d`. Script kiểm tra số byte và MD5 trước khi đọc toàn bộ, in SHA-256 và lưu cùng bảng kết quả. Không đưa dữ liệu raw vào Git.
 
-Đọc thử 10.000 dòng đầu cho thấy `crawl_date` có timestamp riêng từng video, `tags` là chuỗi phân cách bằng dấu phẩy. Kết quả mẫu không thay cho kiểm tra toàn bộ. Dữ liệu comments và các file `_raw_*` nằm ngoài phạm vi.
+Đọc thử 10.000 dòng đầu cho thấy `crawl_date` có timestamp riêng từng video, `tags` là chuỗi phân cách bằng dấu phẩy. Ngày 02/01/2027 đã chạy [lọc v2](../team-synthesis/feature-dictionary.md) trên toàn bộ file M. [CSV](../../results/v2_filter_full.csv) lưu SHA-256 của đầu vào. Dữ liệu comments và các file `_raw_*` nằm ngoài phạm vi.
 
 Bảng ba file và số đếm v0.6 dưới đây dành cho việc tái lập pilot cũ.
 
