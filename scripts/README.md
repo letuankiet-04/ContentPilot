@@ -65,3 +65,11 @@ Chạy `python scripts/power_analysis.py` từ thư mục gốc. Script chỉ t�
 Giữ nguyên script accuracy để tái lập pilot v0.6. Xem [§6](../team-synthesis/proposal.md) cho thiết kế mới. Kiểm thử bằng `python -m unittest discover -s scripts/tests`. Chạy `python scripts/auc_power.py` để in lại [bảng mô phỏng](../results/auc_power_synthetic.csv), seed 20261231. Không cần dữ liệu thật. Các cột positive_one/both là tỷ lệ cận dưới bootstrap vượt 0 ở một/cả hai chế độ. margin_both yêu cầu thêm Δ ≥ 0,03 ở cả hai. fold_positive_both kiểm tra hai cận dưới t trên trung bình fold. margin_and_fold_both đòi hỏi cả margin_both và fold_positive_both. Các kịch bản cùng N và số fold dùng lại nhiễu khi thay đổi shift. Trọng số bootstrap dùng chung trong từng lô 100 lần mô phỏng. Kết quả là ước lượng thăm dò.
 
 Giao diện sau khi mở gate: `python scripts/auc_evaluation.py predictions.csv results/auc-run01`. Một file cho một cấu hình chính, với cột `phase,split,channel_id,video_id,seed,fold,label,p1,p2,r1,r2`. phase là validation hoặc test, split là seen hoặc unseen. Mỗi video cần 5 seed giống nhau, nhãn 0/1 và 4 điểm hữu hạn (cao hơn nghĩa là khả năng vượt median cao hơn). Hai luật cố định qua seed. Cần xác minh ID tách tập, cutoff và provenance upstream. Chạy với validation cố định khi phân tích độ nhạy để giữ cùng cặp. Script sinh channels.csv và auc.csv trong thư mục mới. meets_split chỉ kiểm tra điều kiện của một chế độ. fold_low/high dùng sai số chuẩn cụm với hiệu chỉnh G/(G−1) và t với G−1 bậc tự do, bỏ trống nếu chỉ một cụm. Không tự quyết định adoption.
+
+## G1 · lọc kênh v2
+
+Từ gốc repo, cài `python -m pip install -r scripts/requirements.txt`. Cần dung lượng tạm cho DuckDB, ưu tiên ổ chứa thư mục .venv. Xem [điều kiện từng bước](../team-synthesis/feature-dictionary.md).
+
+- `python scripts/filter_v2.py --helper` dùng H, Ch, TS, xuất `results/v2_filter_helper.csv` (sơ bộ).
+- `python scripts/filter_v2.py` dùng M, Ch, TS, xác minh byte và MD5 của M, xuất `results/v2_filter_full.csv` có SHA-256. Không giải nén ra đĩa. Chạy lại thay bảng cùng tên.
+- `lag_days=7` là tuần trước, `0` là tuần đăng. Các dòng 5 là phương án song song trên bước 4, gồm `5_both` (đủ tiêu đề và tag), `5_title` (có tiêu đề), `5_either` (ít nhất một trường). Chỉ kiểm văn bản của video đích. Kết quả là số đếm khả thi, chưa phải tập huấn luyện hoặc kiểm tra.
